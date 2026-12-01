@@ -1633,6 +1633,50 @@ neuen Commits.
 
 ---
 
+## 36. Prompt — Neue Farben für die Präsentation (01.12.2026)
+
+> Passe die Farben von unser Präsentation an. Nutze Folgende Farben:
+>
+> Hintergrund: Full Black
+> Mitternachtsindigo, welches in Gletscherminze übergeht: #582EFF, #52FFA5
+> Dazu ein Polarlicht blauer schimmer: 38B6FF
+
+### Antwort
+
+- Die Farben stehen als CSS-Variablen oben in `praesentation/src/deck.css`:
+  `--indigo` #582EFF, `--mint` #52FFA5, `--aurora` #38B6FF und der Verlauf
+  `--grad` (Indigo → Minze). Die alten Namen `--navy`, `--blue`,
+  `--blue-hi` zeigen jetzt auf die neuen Farben, damit nichts übersehen wird.
+  Hintergrund bleibt reines Schwarz.
+- **Verlauf Indigo → Minze:** Aufzählungspunkte, Fortschrittsbalken unten,
+  linker Rand von Code-Blöcken und Zitaten, großer Titel auf Deckblatt und
+  „Fragen?“-Folie (dort Indigo → Polarlicht-Blau → Minze als Schriftfarbe).
+- **Indigo:** Tabellenköpfe, Kapitelnummer oben links, Nummernkreise,
+  Pfeile im Zustandsdiagramm, Rahmen und Flächen (dunkle Indigo-Töne statt
+  Blaugrau).
+- **Minze:** Häkchen, „ok“ in Tabellen, freier SRAM im Speicherbalken
+  (dunkle Schrift, weil Weiß auf Minze schlecht lesbar ist), Zahlen im Code.
+- **Polarlicht-Blau:** Zwischenüberschriften, Punkte an den 3D-Beschriftungen,
+  Zeitleiste, Schlüsselwörter im Code, aktiver Zustand. Dazu ein weicher
+  Schimmer am oberen Rand, der langsam hin und her zieht (aus bei
+  „Bewegung reduzieren“ im System und mit Taste M).
+- 3D-Modell: blaues Streiflicht auf Polarlicht-Blau, Reflexion hinten auf
+  Indigo, Druck auf der RFID-Karte in den neuen Farben. Bauteilfarben
+  (Keypad-Tasten, Platinen, OLED-Hellblau) bleiben echt.
+- Referentenansicht (Taste P) auf Schwarz/Indigo umgestellt.
+- Beide HTML-Dateien neu gebaut, mit Playwright mehrere Folien angesehen,
+  keine Fehler in der Konsole. `CLAUDE.md` angepasst (Farben nicht mehr wie
+  die Word-Doku).
+
+**Offene Punkte:**
+
+- Am Beamer prüfen, ob Indigo auf Schwarz hell genug ist (Beamer schlucken
+  oft dunkle Blau- und Violetttöne). Falls nicht: `--indigo` in `deck.css`
+  etwas heller stellen und neu bauen.
+- `praesentation/vorschau.jpg` (Bild im Wiki) zeigt noch die alten Farben.
+
+---
+
 ## Anhang — Stand der Dateien
 
 | Datei | Zweck |

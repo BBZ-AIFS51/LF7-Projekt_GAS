@@ -81,9 +81,11 @@ Bewegungssensor erkennt Anwesenheit.
   Modulpositionen mit denselben Formeln wie `gehaeuse.scad`), `oled.js`
   (Display-Symbole wie im Sketch), `deck.js`/`deck.css`. Gebaut mit
   `node praesentation/build.mjs` (bettet Schriften, Fotos aus `Fotos/`, three.js
-  und `enclosure.js` ein). Stil wie die Word-Doku: Calibri (Carlito eingebettet),
-  Dunkelblau #0B3D6E, Blau #0969DA, schwarzer Hintergrund, keine
-  Gedankenstriche. Person A = Jan, Person B = Hugo. **Ändert sich Verhalten,
+  und `enclosure.js` ein). Schrift wie die Word-Doku: Calibri (Carlito eingebettet), keine
+  Gedankenstriche. Farben (seit 01.12.2026, eigene Palette, nicht mehr wie
+  die Word-Doku): schwarzer Hintergrund, Mitternachtsindigo #582EFF mit
+  Verlauf in Gletscherminze #52FFA5, Polarlicht-Blau #38B6FF für Akzente und
+  den Schimmer oben (alle als CSS-Variablen in `deck.css`). Person A = Jan, Person B = Hugo. **Ändert sich Verhalten,
   Zeit, Pin oder Code in der Firmware, Folien und `scenes.js` mitziehen und neu
   bauen.**
 - `.claude/skills/frontend-design/` — Gestaltungs-Skill von Anthropic (Apache 2.0),

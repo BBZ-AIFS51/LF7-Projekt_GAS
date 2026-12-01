@@ -43,8 +43,8 @@
     };
     box(22, 8, 0, 13, 9, 3.2);              // overhead soft box, slightly in front
     box(6, 16, -22, 4, 6, 1.6);             // left strip
-    box(6, 16, 22, 5, -6, 2.4, 0x8fb8ff);   // right strip, cool
-    box(30, 4, 0, 3, -24, 0.9, 0x5a8fe0);   // back, blue
+    box(6, 16, 22, 5, -6, 2.4, 0x9adcff);   // right strip, aurora
+    box(30, 4, 0, 3, -24, 0.9, 0x582eff);   // back, indigo
     box(14, 3, 0, -6, 20, 0.5);             // floor bounce
     const pm = new T.PMREMGenerator(renderer);
     scene.environment = pm.fromScene(env, 0.03).texture;
@@ -60,7 +60,7 @@
   keyLight.shadow.normalBias = 0.02;
   keyLight.shadow.radius = 4;
   scene.add(keyLight, keyLight.target);
-  const rimBlue = new T.DirectionalLight(0x3d8bff, 2.2);
+  const rimBlue = new T.DirectionalLight(0x38b6ff, 2.2);
   rimBlue.position.set(-40, 25, -50);
   scene.add(rimBlue);
   const rimWhite = new T.DirectionalLight(0xdfe8ff, 1.0);
@@ -746,9 +746,9 @@
     const g = new T.Group();
     const tex = canvasTex(856, 540, (c, w, h) => {
       c.fillStyle = '#f4f5f7'; c.fillRect(0, 0, w, h);
-      c.strokeStyle = '#0969DA'; c.lineWidth = 10;
+      c.strokeStyle = '#38B6FF'; c.lineWidth = 10;
       for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(140, h / 2, 40 + i * 34, -0.9, 0.9); c.stroke(); }
-      c.fillStyle = '#0B3D6E'; c.font = 'bold 64px Carlito, Arial'; c.fillText('RFID', 330, h / 2 + 22);
+      c.fillStyle = '#582EFF'; c.font = 'bold 64px Carlito, Arial'; c.fillText('RFID', 330, h / 2 + 22);
     });
     const m = mesh(slab(8.56, 5.4, 0.08, 0.32, 0.01), [phys(0xffffff, { map: tex, roughness: 0.3, clearcoat: 0.7 }), phys(0xe9eaec, { roughness: 0.4 })], 0, 0, 0, g);
     m.position.y = -0.04;

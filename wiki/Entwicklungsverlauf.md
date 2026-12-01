@@ -12,7 +12,7 @@ dabei herauskam.
 > [MDs/entwicklungsverlauf.md](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md).
 > Unter jeder Karte führt ein Link direkt zum passenden Eintrag.
 
-| **35** | **11** | **5** | **2** |
+| **36** | **12** | **5** | **2** |
 |:---:|:---:|:---:|:---:|
 | Arbeitsschritte | Sitzungen | Fehler gefunden und behoben | Anregungen der Lehrkraft umgesetzt |
 
@@ -63,6 +63,7 @@ timeline
                : S33 Nur Stichpunkte
                : S34 Vortragsversion
                : S35 Stoppuhr-Fix
+        01.12. : S36 Neue Farben
 ```
 
 ### Wie die Schritte aufeinander aufbauen
@@ -108,6 +109,7 @@ flowchart LR
     P33["🎨 S33<br/>Stichpunkte"]
     P34["🎨 S34<br/>Vortragsversion"]
     P35["🐞 S35<br/>Stoppuhr"]
+    P36["🎨 S36<br/>Farben"]
 
     P1 -- "Test am Gerät" --> P2 -- "zu wenig SRAM" --> P4
     P1 -. "Lehrkraft" .-> P5 --> P6
@@ -129,6 +131,7 @@ flowchart LR
     P27 -- "Test am Gerät" --> P28 --> P29
     P27 --> P30 --> P31 --> P32 --> P33 --> P34
     P34 -- "Test am Notebook" --> P35
+    P34 --> P36
     P13 --> P32
 
     classDef fw fill:#d0e7ff,stroke:#0969da,color:#0a3069
@@ -140,7 +143,7 @@ flowchart LR
     class P1,P6,P7,P28 fw
     class P2,P4,P16,P21,P35 bug
     class P5 info
-    class P8,P9,P13,P14,P15,P32,P33,P34 vis
+    class P8,P9,P13,P14,P15,P32,P33,P34,P36 vis
     class P10,P11,P12,P20 box
     class P3,P17,P18,P19,P22,P23,P24,P25,P26,P27,P29,P30,P31 doc
 ```
@@ -158,7 +161,7 @@ flowchart LR
 | 💻 | Firmware-Funktionen | 1, 6, 7, 28 |
 | 🐞 | Fehlerbehebung | 2, 4, 16, 21, 35 |
 | 💡 | Erklärung / Wissen | 5 |
-| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34 |
+| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36 |
 | 📦 | Gehäuse | 10, 11, 12, 20 |
 | 📝 | Dokumentation | 3, 17, 18, 19, 22, 23, 24, 25, 26, 27, 29, 30, 31 |
 
@@ -170,7 +173,7 @@ pie
     "Firmware" : 4
     "Fehlerbehebung" : 5
     "Erklärung" : 1
-    "Darstellung" : 8
+    "Darstellung" : 9
     "Gehäuse" : 4
     "Dokumentation" : 13
 ```
@@ -696,6 +699,23 @@ Bewusst nur erklärt, nicht umgesetzt. Die Umsetzung folgte in Schritt 6.
 > **Offen:** am Notebook noch einmal ausprobieren.
 
 <sub>📄 [`deck.js`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/praesentation/src/deck.js) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#35-prompt--stoppuhr-in-der-referentenansicht-steht-still-24112026)</sub>
+
+## 📆 01.12.2026 · Neue Farben
+
+### 🎨 Schritt 36 — Neue Farben für die Präsentation
+
+**Anlass:** Die Präsentation sollte eigene Farben bekommen statt der blauen Töne aus der Word-Doku: schwarzer Hintergrund, Mitternachtsindigo, das in Gletscherminze übergeht, und ein blauer Polarlicht-Schimmer.
+
+**Ergebnis**
+- Neue Palette: Indigo #582EFF, Minze #52FFA5, Polarlicht-Blau #38B6FF, Hintergrund reines Schwarz
+- Verlauf Indigo → Minze bei Aufzählungspunkten, Fortschrittsbalken, Code-Rand und dem großen Titel
+- Polarlicht-Blau für Akzente und als weicher Schimmer am oberen Rand
+- Im 3D-Modell Streiflicht und RFID-Karte angepasst, echte Bauteilfarben bleiben
+
+> [!WARNING]
+> **Offen:** am Beamer prüfen, ob Indigo auf Schwarz hell genug ist.
+
+<sub>📄 [`deck.css`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/praesentation/src/deck.css) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#36-prompt--neue-farben-für-die-präsentation-01122026)</sub>
 
 ---
 
