@@ -1674,6 +1674,62 @@ neuen Commits.
   oft dunkle Blau- und Violetttöne). Falls nicht: `--indigo` in `deck.css`
   etwas heller stellen und neu bauen.
 - `praesentation/vorschau.jpg` (Bild im Wiki) zeigt noch die alten Farben.
+- Abgelöst durch Schritt 37.
+
+---
+
+## 37. Prompt — Drei Farbvarianten nach Apples Gestaltungsregeln (01.12.2026)
+
+> dadurch sieht es jetzt irgendwie nach ai slop aus.Lade diesen skill: https://github.com/dickwu/apple-design-skill.
+>
+> Passe damit die Präsentation an und wähle ein professionell aber dennoch aufregenes colorscheme aus. hintergrund soll am besten schwarz bleiben. die farbe des Modells kannst du gerne anpassen, es muss nicht schwarz sein. Erstelle 2-3 varianten der präsentation
+
+### Antwort
+
+- Skill geladen (Design-Review nach Apples Human Interface Guidelines, MIT,
+  nur für diese Sitzung, nicht ins Repository übernommen). Gelesen:
+  `color.md`, `dark-mode.md`, `branding.md`, `typography.md`, `motion.md`
+  und der „Design improvement mode“.
+- **Befund zu Schritt 36:** Drei Akzentfarben plus Verlauf für dieselbe
+  Rolle widersprechen „Avoid using the same color to mean different
+  things“ (`color.md › Best practices`). Verlaufstext im Titel,
+  Verlaufs-Aufzählungspunkte und der Glow sind genau die Muster, die der
+  Skill als Template-Look nennt. #582EFF hat auf Schwarz nur 3,3:1 und ist
+  damit für Text zu dunkel (gefordert 4,5:1).
+- **Neues System** (`praesentation/src/deck.css`): schwarzer Hintergrund,
+  Text und Flächen in neutralen Grautönen (#F5F5F7 mit 19,3:1, #A1A1A6 mit
+  8,2:1, #86868B mit 5,8:1), **eine** Akzentfarbe für „aktuell/wichtig“
+  (Kapitelnummer, aktueller Abschnitt im Fortschrittsbalken,
+  Zwischenüberschriften, aktiver Zustand, markierte Codezeilen,
+  Schlüsselwörter). Rot steht nur für Alarm, Grün nur für ok. Tabellenköpfe
+  ohne Farbfläche, Aufzählungspunkte grau, Titel weiß. Verläufe und Glow
+  sind entfernt.
+- **Das Gehäuse ist das eine auffällige Element:** Im 3D-Modell hat es die
+  Farbe der Variante, die Akzentfarbe der Folien passt dazu. Streiflicht,
+  Reflexionen, Erfassungsfächer des Melders und RFID-Karte folgen der
+  Variante. Die Tastenfarben bleiben, sie zeigen das echte Keypad.
+- **Drei Varianten** in `praesentation/src/themes.js`:
+  - **Signal:** Gehäuse orange, Akzent #FF8A1F (8,9:1). Farbe von Warn- und
+    Alarmtechnik.
+  - **Polar:** Gehäuse hellgrau-weiß, Akzent #7FD7FF (13,1:1), das Eisblau
+    der OLED-Pixel.
+  - **Indigo:** Gehäuse Mitternachtsindigo, Akzent #9D8CFF (7,6:1), „ok“ in
+    Gletscherminze #52FFA5. Nimmt die Farben aus Schritt 36 auf, aber
+    sparsam.
+- `build.mjs` baut die beiden Hauptdateien in der Variante `DEFAULT_THEME`
+  (zurzeit Signal) und jede Variante mit Sprechernotizen nach
+  `praesentation/varianten/`. Die Referentenansicht übernimmt die Variante.
+- Mit Playwright je Variante mehrere Folien angesehen, keine Fehler in der
+  Konsole. Indigo-Gehäuse dabei zweimal dunkler gestellt (wirkte zuerst wie
+  Spielzeug-Blau), das weiße Gehäuse leicht abgedunkelt, damit es auf
+  Schwarz nicht strahlt (`dark-mode.md`).
+
+**Offene Punkte:**
+
+- Variante auswählen, in `build.mjs` als `DEFAULT_THEME` eintragen, neu
+  bauen und die beiden anderen Dateien in `varianten/` löschen.
+- Am Beamer prüfen.
+- `praesentation/vorschau.jpg` (Bild im Wiki) zeigt noch die alten Farben.
 
 ---
 

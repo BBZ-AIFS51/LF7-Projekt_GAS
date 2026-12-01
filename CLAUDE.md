@@ -79,13 +79,18 @@ Bewegungssensor erkennt Anwesenheit.
   `aside.notes`), `scenes.js` (was das 3D-Modell pro Folie zeigt), `scene.js`
   (detaillierte 3D-Modelle aller Bauteile, Gehäuse aus `docs/viewer/enclosure.js`,
   Modulpositionen mit denselben Formeln wie `gehaeuse.scad`), `oled.js`
-  (Display-Symbole wie im Sketch), `deck.js`/`deck.css`. Gebaut mit
+  (Display-Symbole wie im Sketch), `themes.js` (Farbvarianten), `deck.js`/`deck.css`. Gebaut mit
   `node praesentation/build.mjs` (bettet Schriften, Fotos aus `Fotos/`, three.js
   und `enclosure.js` ein). Schrift wie die Word-Doku: Calibri (Carlito eingebettet), keine
-  Gedankenstriche. Farben (seit 01.12.2026, eigene Palette, nicht mehr wie
-  die Word-Doku): schwarzer Hintergrund, Mitternachtsindigo #582EFF mit
-  Verlauf in Gletscherminze #52FFA5, Polarlicht-Blau #38B6FF für Akzente und
-  den Schimmer oben (alle als CSS-Variablen in `deck.css`). Person A = Jan, Person B = Hugo. **Ändert sich Verhalten,
+  Gedankenstriche. Farben (seit 01.12.2026, nicht mehr wie die Word-Doku):
+  schwarzer Hintergrund, Oberfläche in neutralen Grautönen, **genau eine
+  Akzentfarbe**, passend zur Gehäusefarbe im 3D-Modell; Rot heißt nur Alarm,
+  Grün nur ok; keine Verläufe, kein Glow. Drei Farbvarianten in
+  `src/themes.js` (Signal = Orange, Polar = Weiß/Eisblau, Indigo), `build.mjs`
+  baut die beiden Hauptdateien mit `DEFAULT_THEME` und zusätzlich jede
+  Variante nach `praesentation/varianten/`. Im Quellordner per
+  `index.html?theme=polar` umschalten. Die Tastenfarben (blau/rot) zeigen das
+  echte Keypad und bleiben. Person A = Jan, Person B = Hugo. **Ändert sich Verhalten,
   Zeit, Pin oder Code in der Firmware, Folien und `scenes.js` mitziehen und neu
   bauen.**
 - `.claude/skills/frontend-design/` — Gestaltungs-Skill von Anthropic (Apache 2.0),

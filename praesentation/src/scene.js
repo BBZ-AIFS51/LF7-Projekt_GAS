@@ -7,6 +7,7 @@
   const T = THREE;
   const V = (x, y, z) => new T.Vector3(x, y, z);
   const deg = Math.PI / 180;
+  const TH = window.GAS_THEME.gl; // colours of the chosen variant (themes.js)
   const mm = (v) => v / 10;
   const UP = V(0, 1, 0);
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -43,8 +44,8 @@
     };
     box(22, 8, 0, 13, 9, 3.2);              // overhead soft box, slightly in front
     box(6, 16, -22, 4, 6, 1.6);             // left strip
-    box(6, 16, 22, 5, -6, 2.4, 0x9adcff);   // right strip, aurora
-    box(30, 4, 0, 3, -24, 0.9, 0x582eff);   // back, indigo
+    box(6, 16, 22, 5, -6, 2.4, TH.envSide); // right strip, tinted to the variant
+    box(30, 4, 0, 3, -24, 0.9, TH.envBack); // back strip, tinted to the variant
     box(14, 3, 0, -6, 20, 0.5);             // floor bounce
     const pm = new T.PMREMGenerator(renderer);
     scene.environment = pm.fromScene(env, 0.03).texture;
@@ -60,13 +61,13 @@
   keyLight.shadow.normalBias = 0.02;
   keyLight.shadow.radius = 4;
   scene.add(keyLight, keyLight.target);
-  const rimBlue = new T.DirectionalLight(0x38b6ff, 2.2);
+  const rimBlue = new T.DirectionalLight(TH.rim, 2.2);
   rimBlue.position.set(-40, 25, -50);
   scene.add(rimBlue);
   const rimWhite = new T.DirectionalLight(0xdfe8ff, 1.0);
   rimWhite.position.set(50, 20, -35);
   scene.add(rimWhite);
-  scene.add(new T.HemisphereLight(0x9fb6d8, 0x050505, 0.35));
+  scene.add(new T.HemisphereLight(0xb4b8be, 0x050505, 0.35));
   const fillLight = new T.DirectionalLight(0xe8eeff, 0.55);
   scene.add(fillLight);
   const alarmLight = new T.PointLight(0xff2a2a, 0, 60, 1.2);
@@ -746,9 +747,9 @@
     const g = new T.Group();
     const tex = canvasTex(856, 540, (c, w, h) => {
       c.fillStyle = '#f4f5f7'; c.fillRect(0, 0, w, h);
-      c.strokeStyle = '#38B6FF'; c.lineWidth = 10;
+      c.strokeStyle = TH.cardWaves; c.lineWidth = 10;
       for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(140, h / 2, 40 + i * 34, -0.9, 0.9); c.stroke(); }
-      c.fillStyle = '#582EFF'; c.font = 'bold 64px Carlito, Arial'; c.fillText('RFID', 330, h / 2 + 22);
+      c.fillStyle = TH.cardInk; c.font = 'bold 64px Carlito, Arial'; c.fillText('RFID', 330, h / 2 + 22);
     });
     const m = mesh(slab(8.56, 5.4, 0.08, 0.32, 0.01), [phys(0xffffff, { map: tex, roughness: 0.3, clearcoat: 0.7 }), phys(0xe9eaec, { roughness: 0.4 })], 0, 0, 0, g);
     m.position.y = -0.04;
@@ -825,9 +826,9 @@
     g.computeBoundingSphere();
     return g;
   }
-  // matte black PLA; print layers (0.2 mm along the STL z axis) as a fine bump
+  // matte PLA in the variant's colour (the real case is black); print layers (0.2 mm along the STL z axis) as a fine bump
   function plaMaterial() {
-    const m = phys(0x16171a, { roughness: 0.62, sheen: 0.35, sheenRoughness: 0.7, sheenColor: new T.Color(0x4a5060), transparent: false });
+    const m = phys(TH.case, { roughness: TH.caseRough, sheen: 0.35, sheenRoughness: 0.7, sheenColor: new T.Color(TH.sheen), transparent: false });
     m.onBeforeCompile = (sh) => {
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;')
@@ -1106,7 +1107,7 @@ vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
   box(WALL.door0 - WALL.x0, WALL.h, WALL_T, wallMat, (WALL.x0 + WALL.door0) / 2, WALL.h / 2, -WALL_T / 2, wallG);
   box(WALL.x1 - WALL.door1, WALL.h, WALL_T, wallMat, (WALL.door1 + WALL.x1) / 2, WALL.h / 2, -WALL_T / 2, wallG);
   // bright top edge so the wall reads as a cut
-  const edgeMat = new T.MeshBasicMaterial({ color: 0x5f7fa8, transparent: true, opacity: 0.6, toneMapped: false });
+  const edgeMat = new T.MeshBasicMaterial({ color: 0x8e8e93, transparent: true, opacity: 0.6, toneMapped: false });
   box(WALL.door0 - WALL.x0, 0.15, WALL_T, edgeMat, (WALL.x0 + WALL.door0) / 2, WALL.h + 0.08, -WALL_T / 2, wallG).castShadow = false;
   box(WALL.x1 - WALL.door1, 0.15, WALL_T, edgeMat, (WALL.door1 + WALL.x1) / 2, WALL.h + 0.08, -WALL_T / 2, wallG).castShadow = false;
   // door leaf, hinge away from the sensor, opened into the room
@@ -1117,7 +1118,7 @@ vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
   leafPivot.rotation.y = 70 * deg;
   wallG.add(leafPivot);
   void leaf;
-  const fanMat = new T.MeshBasicMaterial({ color: 0x0969da, transparent: true, opacity: 0.0, depthWrite: false, side: T.DoubleSide, toneMapped: false, vertexColors: true });
+  const fanMat = new T.MeshBasicMaterial({ color: TH.fan, transparent: true, opacity: 0.0, depthWrite: false, side: T.DoubleSide, toneMapped: false, vertexColors: true });
   const fan = new T.Mesh(new T.BufferGeometry(), fanMat);
   world.add(fan);
   function layoutFan(alpha) {

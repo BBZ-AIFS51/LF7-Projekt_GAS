@@ -10,15 +10,23 @@ laufen. Schriften, Bilder, three.js und das 3D-Modell sind eingebettet.
 
 Beide werden aus `src/` gebaut, nicht von Hand ändern.
 
+**Farbvarianten** zum Vergleichen, jeweils mit Sprechernotizen, in
+[`varianten/`](varianten/): `Signal` (Gehäuse und Akzent orange), `Polar`
+(weißes Gehäuse, Akzent eisblau wie das Display) und `Indigo` (dunkles
+Indigo-Gehäuse, Akzent helles Indigo). Die beiden Dateien oben nutzen die
+Variante, die in `build.mjs` als `DEFAULT_THEME` steht. Sobald ihr euch
+entschieden habt, dort eintragen und neu bauen.
+
 | Quelle | Inhalt |
 |---|---|
 | `src/index.html` | Folien mit Stichpunkten, Sprechernotizen in `<aside class="notes">` |
 | `src/scenes.js` | was das 3D-Modell auf jeder Folie zeigt (Kamera, Display, Kabel) |
 | `src/scene.js` | 3D-Modelle aller Bauteile, Gehäuse aus den echten STL-Dateien |
 | `src/oled.js` | Display-Inhalte, gleiche Symbole wie in `alarm_system.ino` |
+| `src/themes.js` | Farbvarianten: Akzentfarbe und Gehäusefarbe im 3D-Modell |
 | `src/deck.js`, `src/deck.css` | Steuerung, Referentenansicht und Gestaltung |
 | `src/fonts/`, `src/img/` | Schriften (Carlito und JetBrains Mono, frei lizenziert), Schaltplan, QR-Codes |
-| `build.mjs` | baut beide HTML-Dateien |
+| `build.mjs` | baut beide HTML-Dateien und die Varianten |
 
 Die Fotos kommen beim Bauen aus [`../Fotos/`](../Fotos/), three.js und die
 Gehäusedaten aus [`../docs/viewer/`](../docs/viewer/).
