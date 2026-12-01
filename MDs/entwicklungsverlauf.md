@@ -1733,6 +1733,46 @@ neuen Commits.
 
 ---
 
+## 38. Prompt — Druckstruktur am 3D-Gehäuse (01.12.2026)
+
+> könne wir das 3d Objekt noch besser gestalten? Aktuell fehlt da irgendwie die textur bei dem ganzen
+
+### Antwort
+
+- **Ursache:** Das Gehäuse-Material hatte zwar Schichtlinien, blendete sie
+  aber aus, sobald eine Schicht kleiner als etwa 5 Pixel war. In allen
+  Folien, auch in den Nahaufnahmen, sah man deshalb nur glatten Kunststoff.
+- **Vorbild:** das Foto `Fotos/geraet_vorne.jpg`. Die Seiten zeigen
+  Schichtlinien, die Vorderseite die Bahnen der Druckschicht, die das Licht
+  streifig spiegeln.
+- **Neuer Shader** in `plaMaterial()` (`praesentation/src/scene.js`), ohne
+  Bilddateien, direkt aus der Lage im STL berechnet (STL-Achsen =
+  Druckachsen):
+  - Seitenwände: Schichtlinien alle 0,2 mm, einzelne Schichten leicht
+    unterschiedlich im Ton, dazu gerade Schichtbänder über einige Millimeter.
+  - Vorderseite (lag auf dem Druckbett): Bahnen der ersten Schicht diagonal
+    im Abstand von 0,42 mm, etwas glänzender. Oberseiten: Bahnen in der
+    anderen Diagonale.
+  - Glanzstreifen entlang der Bahnen, leichte Farbschwankungen im Filament,
+    feines Korn in Nahaufnahmen.
+  - Kanten fangen eine feine Aufhellung, wie die leicht runden Kanten eines
+    echten Drucks.
+  - Feine Linien werden nur gezeichnet, solange sie groß genug sind, sonst
+    würden sie flimmern. Weiter weg bleiben die gröberen Effekte (Streifen,
+    Bänder) sichtbar.
+- Indigo-Gehäuse mit neutralerem Glanz, wirkte vorher lila-blau.
+- Alle drei Varianten neu gebaut und in 1920 × 1080 angesehen (Deckblatt,
+  Zustände, Gehäuse, Nahaufnahme, Sensor-Keil), keine Fehler in der Konsole.
+  Die kantige Linse des Bewegungsmelders bleibt absichtlich so, sie zeigt
+  die Fresnel-Facetten.
+
+**Offene Punkte:**
+
+- Am Beamer prüfen, ob die Streifen dort flimmern (vor allem beim Drehen
+  des Modells).
+
+---
+
 ## Anhang — Stand der Dateien
 
 | Datei | Zweck |

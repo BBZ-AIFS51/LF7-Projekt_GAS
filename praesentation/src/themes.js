@@ -24,7 +24,7 @@
     indigo: {
       label: 'Indigo',
       css: { accent: '#9d8cff', 'accent-rgb': '157,140,255', 'on-accent': '#000', ok: '#52ffa5', 'ok-rgb': '82,255,165' },
-      gl: { case: 0x15113f, caseRough: 0.66, sheen: 0x7d6bff, rim: 0x7d6bff, envSide: 0xd8d0ff, envBack: 0x3a2aa0, fan: 0x9d8cff, cardInk: '#1d1d1f', cardWaves: '#582eff' }
+      gl: { case: 0x17123f, caseRough: 0.66, sheen: 0x4a4470, rim: 0x7d6bff, envSide: 0xd8d0ff, envBack: 0x3a2aa0, fan: 0x9d8cff, cardInk: '#1d1d1f', cardWaves: '#582eff' }
     }
   };
   let name = window.GAS_THEME_NAME;

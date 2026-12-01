@@ -77,7 +77,8 @@ Bewegungssensor erkennt Anwesenheit.
   Arduino-Code nicht selbst geschrieben hat) in den Notizen. Quelle in
   `praesentation/src/`: `index.html` (Folien, Sprechernotizen in
   `aside.notes`), `scenes.js` (was das 3D-Modell pro Folie zeigt), `scene.js`
-  (detaillierte 3D-Modelle aller Bauteile, Gehäuse aus `docs/viewer/enclosure.js`,
+  (detaillierte 3D-Modelle aller Bauteile, Gehäuse aus `docs/viewer/enclosure.js`
+  mit prozeduraler Druckstruktur in `plaMaterial()`: STL-z = Druckrichtung,
   Modulpositionen mit denselben Formeln wie `gehaeuse.scad`), `oled.js`
   (Display-Symbole wie im Sketch), `themes.js` (Farbvarianten), `deck.js`/`deck.css`. Gebaut mit
   `node praesentation/build.mjs` (bettet Schriften, Fotos aus `Fotos/`, three.js

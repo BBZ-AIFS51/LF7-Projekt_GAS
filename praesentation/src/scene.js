@@ -826,16 +826,39 @@
     g.computeBoundingSphere();
     return g;
   }
-  // matte PLA in the variant's colour (the real case is black); print layers (0.2 mm along the STL z axis) as a fine bump
+  // FDM-printed PLA in the variant's colour (the real case is black).
+  // The STL axes are the print axes, so the surface type follows the normal:
+  //   side walls (normal across z): layer lines every 0.2 mm
+  //   bed face (normal -z, the visible front): first-layer lines at 45 deg, a bit glossier
+  //   top faces (normal +z): top-skin lines at -45 deg
+  // Fine lines are only drawn while they are larger than a couple of pixels;
+  // further away they hand over to coarser cues that survive the distance:
+  // gloss streaks along the extrusion lines, slight z banding, filament mottling.
   function plaMaterial() {
     const m = phys(TH.case, { roughness: TH.caseRough, sheen: 0.35, sheenRoughness: 0.7, sheenColor: new T.Color(TH.sheen), transparent: false });
     m.onBeforeCompile = (sh) => {
       sh.vertexShader = sh.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObjPos = position;');
+        .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;\nvarying vec3 vObjN;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObjPos = position;\nvObjN = normal;');
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', `#include <common>
 varying vec3 vObjPos;
+varying vec3 vObjN;
+float gasRough = 0.0;
+float gasH(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float gasN(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(gasH(i), gasH(i + vec3(1, 0, 0)), f.x), mix(gasH(i + vec3(0, 1, 0)), gasH(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(gasH(i + vec3(0, 0, 1)), gasH(i + vec3(1, 0, 1)), f.x), mix(gasH(i + vec3(0, 1, 1)), gasH(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+// 0 = side wall, 1 = bed or top face
+float gasFace() { return smoothstep(0.55, 0.85, abs(normalize(vObjN).z)); }
+// coordinate across / along the extrusion lines on a face (cm)
+vec2 gasLine() {
+  float s = vObjN.z < 0.0 ? 1.0 : -1.0;
+  return vec2(vObjPos.x + s * vObjPos.y, vObjPos.x - s * vObjPos.y) * 0.70710678;
+}
+float gasFade(float f, float a, float b) { return 1.0 - smoothstep(a, b, fwidth(f)); }
 vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
   vec3 sx = dFdx(surfPos), sy = dFdy(surfPos);
   vec3 r1 = cross(sy, surfNorm), r2 = cross(surfNorm, sx);
@@ -844,12 +867,44 @@ vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
   vec3 grad = sign(det) * (dh.x * r1 + dh.y * r2);
   return normalize(abs(det) * surfNorm - grad);
 }`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+{
+  float wf = gasFace(), ws = 1.0 - wf;
+  vec2 L = gasLine();
+  // filament mottling, a few mm across
+  float mot = gasN(vObjPos * 1.3) * 0.6 + gasN(vObjPos * 3.1) * 0.4;
+  diffuseColor.rgb *= 1.0 + (mot - 0.5) * 0.10;
+  // z banding on the walls: groups of layers that came out a touch different
+  float zb = gasN(vec3(vObjPos.x * 0.05, vObjPos.y * 0.05, vObjPos.z * 9.0)); // straight bands, they follow z only
+  diffuseColor.rgb *= 1.0 + ws * (zb - 0.5) * 0.16;
+  // gloss streaks that run along the extrusion lines on the faces
+  float st = gasN(vec3(L.x * 14.0, L.y * 0.9, vObjN.z > 0.0 ? 3.7 : 0.0));
+  gasRough = wf * ((st - 0.5) * 0.30 + (vObjN.z < 0.0 ? -0.06 : 0.04));
+  diffuseColor.rgb *= 1.0 + wf * (st - 0.5) * 0.10;
+  // single layers differ a little in tone; only while they are big enough to see
+  float fl0 = vObjPos.z / 0.02;
+  diffuseColor.rgb *= 1.0 + ws * (gasH(vec3(floor(fl0), 1.7, 4.2)) - 0.5) * 0.08 * gasFade(fl0, 0.25, 0.55);
+  // creases of the printed part catch a thin highlight like real, slightly rounded edges
+  float edge = clamp(length(fwidth(vObjN)) * 1.4, 0.0, 1.0);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.35 + 0.035, edge * 0.55);
+  gasRough += ws * (zb - 0.5) * 0.12;
+  // where the fine lines are no longer drawn, the surface reads a bit rougher
+  gasRough += 0.06 * (1.0 - gasFade(vObjPos.z / 0.02, 0.25, 0.55)) * ws;
+}`)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + gasRough, 0.08, 1.0);')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 {
-  float f = vObjPos.z / 0.02;
-  float fw = fwidth(f);
-  float fade = 1.0 - smoothstep(0.18, 0.45, fw);
-  float h = sin(f * 6.2831853) * 0.0012 * fade;
+  float wf = gasFace(), ws = 1.0 - wf;
+  // layer lines: 0.2 mm, rounded bead profile
+  float fl = vObjPos.z / 0.02;
+  float layer = (1.0 - pow(abs(fract(fl) - 0.5) * 2.0, 2.0)) * gasFade(fl, 0.22, 0.5);
+  // extrusion lines on bed and top faces: 0.42 mm, flatter, slightly irregular
+  vec2 L = gasLine();
+  float fe = L.x / 0.042;
+  float ext = (1.0 - pow(abs(fract(fe) - 0.5) * 2.0, 3.0)) * gasFade(fe, 0.22, 0.5) * (0.75 + 0.5 * gasN(vec3(L.y * 4.0, fe * 0.5, 0.0)));
+  // fine grain (bed texture, tiny blobs), only up close
+  float gr = gasN(vObjPos * 90.0) * gasFade(vObjPos.x * 90.0, 0.3, 0.6);
+  float h = ws * layer * 0.0016 + wf * ext * 0.0008 + gr * 0.0004;
   normal = gasLayerBump(-vViewPosition, normal, h);
 }`);
     };
