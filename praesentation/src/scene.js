@@ -1205,7 +1205,7 @@ vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
     g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
     fan.geometry.dispose();
     fan.geometry = g;
-    fanMat.opacity = alpha;
+    fanMat.opacity = alpha * (TH.fanAlpha != null ? TH.fanAlpha : 1);
   }
 
   // floor: soft pool of light that fades into black

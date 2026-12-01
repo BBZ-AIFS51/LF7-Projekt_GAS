@@ -1,4 +1,6 @@
-// Colour variants of the presentation. The UI stays neutral grey on black with
+// Colour variants of the presentation. In use: storm (chosen 01.12.2026);
+// the others stay here so the deck can be switched back with ?theme=… in src/.
+// The UI stays neutral grey on black with
 // exactly one accent colour; the accent matches the colour of the printed case
 // in the 3D model, so the device is the one bold element on every slide.
 // Signal colours keep their meaning in every variant: red = alarm, green = ok.
@@ -38,9 +40,10 @@
         'th-bg': '#1c1d20', 'th-ink': '#ffffff', box: 'rgba(28,29,32,.95)', 'box-ink': '#ffffff', 'box-ink-2': '#c8ccd1',
         'code-bg': '#1c1d20', 'code-ink': '#d5d8dc', 'code-fn': '#ffffff', 'code-n': '#e6e8eb', 'code-s': '#c8ccd1', 'code-c': '#9399a1', 'code-k': '#ff5f00',
         'ram-fb': '#1c1d20', 'ram-used': '#3a3f45', 'ram-ink': '#ffffff',
-        'plan-wall': '#1c1d20', 'plan-line': 'rgba(255,255,255,.45)', 'plan-door': '#e6e8eb', 'plan-unit': '#1c1d20', scrim: 'rgba(90,96,104,.97)'
+        'plan-wall': '#1c1d20', 'plan-line': 'rgba(255,255,255,.45)', 'plan-door': '#e6e8eb', 'plan-unit': '#1c1d20',
+        'hi-bg': 'rgba(28,29,32,.55)', 'st-on-bg': 'rgba(28,29,32,.95)', 'fan-fill': 'rgba(255,95,0,.13)'
       },
-      gl: { bg: 0x5a6068, floor: 0x5a6068, shadow: 0.3, room: 0x15171a, case: 0x1c1d20, wedge: 0xff5f00, caseRough: 0.7, sheen: 0x5a6068, rim: 0xdfe6ee, envSide: 0xffffff, envBack: 0x5a6068, fan: 0xff5f00, cardInk: '#1c1d20', cardWaves: '#ff5f00' }
+      gl: { bg: 0x5a6068, floor: 0x5a6068, shadow: 0.2, fanAlpha: 0.45, room: 0x15171a, case: 0x1c1d20, wedge: 0xff5f00, caseRough: 0.7, sheen: 0x5a6068, rim: 0xdfe6ee, envSide: 0xffffff, envBack: 0x5a6068, fan: 0xff5f00, cardInk: '#1c1d20', cardWaves: '#ff5f00' }
     },
     // 60/30/10: polar white stage, glacier blue case and surfaces, racing red accent
     glacier: {
@@ -53,7 +56,7 @@
         'th-bg': '#9cc6e0', 'th-ink': '#1c1d20', box: 'rgba(156,198,224,.96)', 'box-ink': '#1c1d20', 'box-ink-2': '#2b3036',
         'code-bg': '#ffffff', 'code-ink': '#2b3036', 'code-fn': '#1c1d20', 'code-n': '#1c1d20', 'code-s': '#4a5058', 'code-c': '#6b7178', 'code-k': '#e4002b',
         'ram-fb': '#9cc6e0', 'ram-used': '#cfe0ec', 'ram-ink': '#1c1d20',
-        'plan-wall': '#9cc6e0', 'plan-line': '#5f666e', 'plan-door': '#4a5058', 'plan-unit': '#9cc6e0', scrim: 'rgba(241,243,244,.97)'
+        'plan-wall': '#9cc6e0', 'plan-line': '#5f666e', 'plan-door': '#4a5058', 'plan-unit': '#9cc6e0'
       },
       gl: { bg: 0xf1f3f4, floor: 0xf1f3f4, shadow: 0.16, room: 0x4a5058, case: 0x8dbad8, wedge: 0xe4002b, caseRough: 0.6, sheen: 0x9cc6e0, rim: 0xffffff, envSide: 0xffffff, envBack: 0x9cc6e0, fan: 0xe4002b, cardInk: '#1c1d20', cardWaves: '#e4002b' }
     }

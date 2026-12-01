@@ -264,6 +264,7 @@
   if (!HAS_NOTES) $$('[data-vortrag]').forEach((el) => el.remove());
   let pw = null, pdoc = null, mirror = null, mirrorN = 0;
   const ACC = (window.GAS_THEME && window.GAS_THEME.css.accent) || '#ff8a1f';
+  const STAGE = (window.GAS_THEME && window.GAS_THEME.css.bg) || '#000';
   const PRES_CSS = `
 body.pres { margin: 0; height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #000; color: #f5f5f7; overflow: hidden;
   font: 16px/1.4 "GAS Sans", Calibri, Carlito, "Segoe UI", Arial, sans-serif; }
@@ -283,7 +284,7 @@ body.pres { margin: 0; height: 100vh; display: grid; grid-template-rows: auto mi
 .pres .lab { font-size: 15px; color: #a1a1a6; }
 .pres .lab b { color: #f5f5f7; }
 .pres .lab .clicks { color: #e3b341; font-weight: 700; }
-.pres .pv { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 2px solid ${ACC}; border-radius: 4px; cursor: pointer; }
+.pres .pv { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: ${STAGE}; border: 2px solid ${ACC}; border-radius: 4px; cursor: pointer; }
 .pres .pv.next { width: 62%; border-color: #3a3a3c; }
 .pres .pv canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pres .pv .fr { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }

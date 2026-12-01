@@ -10,15 +10,10 @@ laufen. Schriften, Bilder, three.js und das 3D-Modell sind eingebettet.
 
 Beide werden aus `src/` gebaut, nicht von Hand ändern.
 
-**Farbvarianten** zum Vergleichen, jeweils mit Sprechernotizen, in
-[`varianten/`](varianten/): `Signal` (Gehäuse und Akzent orange), `Polar`
-(weißes Gehäuse, Akzent eisblau wie das Display), `Indigo` (dunkles
-Indigo-Gehäuse, Akzent helles Indigo), dazu nach der 60/30/10-Regel `Storm`
-(Hintergrund Storm Grey, Gehäuse Matte Black, Akzent Safety Orange) und
-`Glacier` (heller Hintergrund Polar White, Gehäuse Glacier Blue, Akzent Racing
-Red). Die beiden Dateien oben nutzen die
-Variante, die in `build.mjs` als `DEFAULT_THEME` steht. Sobald ihr euch
-entschieden habt, dort eintragen und neu bauen.
+Farben: Variante **Storm** (Hintergrund Storm Grey, Gehäuse und Flächen
+Matte Black, Akzent Safety Orange, 60/30/10). Die Farben stehen in
+`src/themes.js`, dort auch die verworfenen Varianten; `DEFAULT_THEME` in
+`build.mjs` legt fest, welche gebaut wird.
 
 | Quelle | Inhalt |
 |---|---|
@@ -29,7 +24,7 @@ entschieden habt, dort eintragen und neu bauen.
 | `src/themes.js` | Farbvarianten: Akzentfarbe und Gehäusefarbe im 3D-Modell |
 | `src/deck.js`, `src/deck.css` | Steuerung, Referentenansicht und Gestaltung |
 | `src/fonts/`, `src/img/` | Schriften (Carlito und JetBrains Mono, frei lizenziert), Schaltplan, QR-Codes |
-| `build.mjs` | baut beide HTML-Dateien und die Varianten |
+| `build.mjs` | baut beide HTML-Dateien |
 
 Die Fotos kommen beim Bauen aus [`../Fotos/`](../Fotos/), three.js und die
 Gehäusedaten aus [`../docs/viewer/`](../docs/viewer/).

@@ -1821,6 +1821,54 @@ neuen Commits.
 
 ---
 
+## 40. Prompt — Storm als Farbschema, Feinschliff, Maskottchen auf der KI-Folie (01.12.2026)
+
+> Wir nehmen storm. Geb storm nochmal nen feinschliff und check es durch. vergiss nicht die version mit dem 2. fenster mit den sprechernotizen usw.
+
+Während der Arbeit nachgeschoben:
+
+> Entferne auf der vorletzen folie (die KI folie) die tabelle und füg einfach das claude code maskottchen als grafik dort ein.
+
+### Antwort
+
+- **Storm ist Standard:** `DEFAULT_THEME = 'storm'` in
+  `praesentation/build.mjs`. Gebaut werden nur noch die beiden Hauptdateien,
+  der Ordner `praesentation/varianten/` ist gelöscht. Die verworfenen
+  Paletten bleiben in `src/themes.js`, falls doch noch umgeschaltet wird.
+- **Durchgesehen:** alle 34 Folien in 1920 × 1080 (jeweils mit allen
+  Klicks), dazu in der Vortragsversion die Referentenansicht (Taste P),
+  Notizen (N), Übersicht (O) und Hilfe (H). Die Abgabe-Datei hat keine
+  Notizen, P öffnet dort nichts. Keine Fehler in der Konsole.
+- **Feinschliff nach der Durchsicht:**
+  - Erfassungsbereich des Melders (Folien 3, 5, 28) war eine große
+    braun-orange Fläche, damit weit über den 10 % Akzent. Jetzt nur noch
+    angedeutet.
+  - Hervorgehobene Tabellenzeile (Folie 13) und aktiver Zustand (Folie 6)
+    waren bräunlich, weil Orange halbtransparent über Grau lag. Jetzt
+    schwarzer Grund mit orangem Rand.
+  - Wo das Modell unten in die Fortschrittsleiste ragt (Folien 6, 15, 21,
+    23 bis 25), blendet ein Verlauf es aus, damit „Fazit“ und „Demo“ lesbar
+    bleiben.
+  - Schatten der 3D-Teile leichter, auf Grau fielen weit entfernte Schatten
+    auf.
+  - Referentenansicht: Die Vorschau der nächsten Folie hatte noch einen
+    schwarzen Hintergrund, jetzt Storm Grey.
+  - Notizen und Übersicht sind jetzt deckend.
+- **KI-Folie (Folie 32):** Tabelle „Wir / Claude Code“ entfernt, an ihrer
+  Stelle das Maskottchen von Claude Code als Pixelgrafik (SVG direkt in der
+  Folie, Claude-Orange #D97757), nachgezeichnet nach der Blockgrafik im
+  Startbildschirm. Die Blockpixel im Terminal sind doppelt so hoch wie
+  breit, das ist übernommen. Die Aufteilung, wer was gemacht hat, steht
+  weiter in den Sprechernotizen.
+- `praesentation/vorschau.jpg` (Bild im Wiki) neu: Pin-Zuordnung in Storm.
+
+**Offene Punkte:**
+
+- Am Beamer prüfen (Storm Grey kann je nach Beamer heller oder bläulicher
+  wirken), einmal komplett mit Referentenansicht durchproben.
+
+---
+
 ## Anhang — Stand der Dateien
 
 | Datei | Zweck |

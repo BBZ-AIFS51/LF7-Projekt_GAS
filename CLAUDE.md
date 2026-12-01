@@ -84,18 +84,17 @@ Bewegungssensor erkennt Anwesenheit.
   `node praesentation/build.mjs` (bettet Schriften, Fotos aus `Fotos/`, three.js
   und `enclosure.js` ein). Schrift wie die Word-Doku: Calibri (Carlito eingebettet), keine
   Gedankenstriche. Farben (seit 01.12.2026, nicht mehr wie die Word-Doku):
-  schwarzer Hintergrund, Oberfläche in neutralen Grautönen, **genau eine
-  Akzentfarbe**, passend zur Gehäusefarbe im 3D-Modell; Rot heißt nur Alarm,
-  Grün nur ok; keine Verläufe, kein Glow. Fünf Farbvarianten in
-  `src/themes.js`: Signal, Polar, Indigo (schwarzer Hintergrund, eine Akzentfarbe)
-  sowie Storm und Glacier (60/30/10: Storm Grey/Matte Black/Safety Orange bzw.
-  Polar White/Glacier Blue/Racing Red, 60 % = Hintergrund, 30 % = Gehäuse und
-  Flächen, 10 % = Akzent und Sensor-Keil; Glacier ist hell, alle Farben im
-  Stylesheet laufen deshalb über Variablen), `build.mjs`
-  baut die beiden Hauptdateien mit `DEFAULT_THEME` und zusätzlich jede
-  Variante nach `praesentation/varianten/`. Im Quellordner per
-  `index.html?theme=polar` umschalten. Die Tastenfarben (blau/rot) zeigen das
-  echte Keypad und bleiben. Person A = Jan, Person B = Hugo. **Ändert sich Verhalten,
+  Variante **Storm** nach der 60/30/10-Regel: 60 % Storm Grey #5A6068
+  (Hintergrund), 30 % Matte Black #1C1D20 (Gehäuse im 3D-Modell, Tabellenköpfe,
+  Boxen, Code-Blöcke), 10 % Safety Orange #FF5F00 (Akzent und Sensor-Keil).
+  Orange nie als Schrift auf dem grauen Hintergrund (2,1:1), nur als Fläche
+  oder auf Schwarz; Rot heißt nur Alarm, Grün nur ok; keine Verläufe, kein
+  Glow. Alle Farben laufen über Variablen aus `src/themes.js`; dort stehen
+  noch die verworfenen Varianten (Signal, Polar, Indigo, Glacier), im
+  Quellordner per `index.html?theme=…` umschaltbar, `DEFAULT_THEME` in
+  `build.mjs` ist `storm`. Folie „KI-Einsatz“ zeigt das Claude-Code-Maskottchen
+  als Pixel-SVG. Die Tastenfarben (blau/rot) zeigen das echte Keypad und
+  bleiben. Person A = Jan, Person B = Hugo. **Ändert sich Verhalten,
   Zeit, Pin oder Code in der Firmware, Folien und `scenes.js` mitziehen und neu
   bauen.**
 - `.claude/skills/frontend-design/` — Gestaltungs-Skill von Anthropic (Apache 2.0),

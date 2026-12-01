@@ -12,7 +12,7 @@ dabei herauskam.
 > [MDs/entwicklungsverlauf.md](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md).
 > Unter jeder Karte führt ein Link direkt zum passenden Eintrag.
 
-| **39** | **12** | **5** | **2** |
+| **40** | **12** | **5** | **2** |
 |:---:|:---:|:---:|:---:|
 | Arbeitsschritte | Sitzungen | Fehler gefunden und behoben | Anregungen der Lehrkraft umgesetzt |
 
@@ -67,6 +67,7 @@ timeline
                : S37 Drei Farbvarianten
                : S38 Druckstruktur im 3D-Modell
                : S39 Varianten Storm und Glacier
+               : S40 Storm gewählt, Feinschliff
 ```
 
 ### Wie die Schritte aufeinander aufbauen
@@ -116,6 +117,7 @@ flowchart LR
     P37["🎨 S37<br/>Farbvarianten"]
     P38["🎨 S38<br/>Druckstruktur"]
     P39["🎨 S39<br/>60/30/10"]
+    P40["🎨 S40<br/>Storm"]
 
     P1 -- "Test am Gerät" --> P2 -- "zu wenig SRAM" --> P4
     P1 -. "Lehrkraft" .-> P5 --> P6
@@ -138,7 +140,7 @@ flowchart LR
     P27 --> P30 --> P31 --> P32 --> P33 --> P34
     P34 -- "Test am Notebook" --> P35
     P34 --> P36 -- "wirkte generisch" --> P37 --> P38
-    P37 --> P39
+    P37 --> P39 --> P40
     P13 --> P32
 
     classDef fw fill:#d0e7ff,stroke:#0969da,color:#0a3069
@@ -150,7 +152,7 @@ flowchart LR
     class P1,P6,P7,P28 fw
     class P2,P4,P16,P21,P35 bug
     class P5 info
-    class P8,P9,P13,P14,P15,P32,P33,P34,P36,P37,P38,P39 vis
+    class P8,P9,P13,P14,P15,P32,P33,P34,P36,P37,P38,P39,P40 vis
     class P10,P11,P12,P20 box
     class P3,P17,P18,P19,P22,P23,P24,P25,P26,P27,P29,P30,P31 doc
 ```
@@ -168,7 +170,7 @@ flowchart LR
 | 💻 | Firmware-Funktionen | 1, 6, 7, 28 |
 | 🐞 | Fehlerbehebung | 2, 4, 16, 21, 35 |
 | 💡 | Erklärung / Wissen | 5 |
-| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36, 37, 38, 39 |
+| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36, 37, 38, 39, 40 |
 | 📦 | Gehäuse | 10, 11, 12, 20 |
 | 📝 | Dokumentation | 3, 17, 18, 19, 22, 23, 24, 25, 26, 27, 29, 30, 31 |
 
@@ -180,7 +182,7 @@ pie
     "Firmware" : 4
     "Fehlerbehebung" : 5
     "Erklärung" : 1
-    "Darstellung" : 12
+    "Darstellung" : 13
     "Gehäuse" : 4
     "Dokumentation" : 13
 ```
@@ -738,7 +740,7 @@ Bewusst nur erklärt, nicht umgesetzt. Die Umsetzung folgte in Schritt 6.
 > [!WARNING]
 > **Offen:** Variante auswählen, am Beamer prüfen.
 
-<sub>📁 [`varianten/`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/tree/main/praesentation/varianten) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#37-prompt--drei-farbvarianten-nach-apples-gestaltungsregeln-01122026)</sub>
+<sub>📄 [`themes.js`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/praesentation/src/themes.js) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#37-prompt--drei-farbvarianten-nach-apples-gestaltungsregeln-01122026)</sub>
 
 ### 🎨 Schritt 38 — Druckstruktur am 3D-Gehäuse
 
@@ -769,7 +771,22 @@ Bewusst nur erklärt, nicht umgesetzt. Die Umsetzung folgte in Schritt 6.
 > [!WARNING]
 > **Offen:** Variante auswählen, helle Variante am Beamer prüfen.
 
-<sub>📁 [`varianten/`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/tree/main/praesentation/varianten) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#39-prompt--zwei-farbvarianten-nach-der-603010-regel-01122026)</sub>
+<sub>📄 [`themes.js`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/praesentation/src/themes.js) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#39-prompt--zwei-farbvarianten-nach-der-603010-regel-01122026)</sub>
+
+### 🎨 Schritt 40 — Storm als Farbschema, Feinschliff
+
+**Anlass:** Wir haben uns für die Variante Storm entschieden. Sie sollte noch einmal durchgesehen und verfeinert werden, auch die Vortragsversion mit Referentenansicht. Auf der KI-Folie sollte statt der Tabelle das Maskottchen von Claude Code stehen.
+
+**Ergebnis**
+- Storm ist jetzt Standard, die übrigen Varianten werden nicht mehr gebaut
+- Alle 34 Folien, Referentenansicht, Notizen und Übersicht durchgesehen
+- Feinschliff: weniger Orange beim Erfassungsbereich des Melders, ruhigere Hervorhebungen, Fortschrittsleiste bleibt lesbar, Vorschau in der Referentenansicht im richtigen Grau
+- KI-Folie: Maskottchen von Claude Code als Pixelgrafik statt Tabelle
+
+> [!WARNING]
+> **Offen:** am Beamer prüfen und einmal komplett mit Referentenansicht proben.
+
+<sub>📁 [`praesentation/`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/tree/main/praesentation) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#40-prompt--storm-als-farbschema-feinschliff-maskottchen-auf-der-ki-folie-01122026)</sub>
 
 ---
 

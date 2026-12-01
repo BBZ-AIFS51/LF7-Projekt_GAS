@@ -50,7 +50,9 @@
   --plan-line: #48484a;
   --plan-door: #aeaeb2;
   --plan-unit: #0b0c0f;
-  --scrim: rgba(0,0,0,.95);
+  --st-on-bg: rgba(var(--accent-rgb),.12); /* active state box */
+  --hi-bg: rgba(var(--accent-rgb),.12);  /* highlighted table row */
+  --fan-fill: rgba(var(--accent-rgb),.28); /* sensor coverage in the top view */
   --accent: #ff8a1f;    /* overridden by themes.js */
   --accent-rgb: 255,138,31;
   --on-accent: #000;
@@ -77,6 +79,8 @@ body { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: anti
 #shade.none { background: transparent; }
 
 #labels3d { position: absolute; inset: 0; pointer-events: none; }
+/* keeps the progress bar readable where the model reaches the bottom edge */
+#labels3d::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(0deg, rgba(var(--bg-rgb),.92) 0, rgba(var(--bg-rgb),.7) 45%, rgba(var(--bg-rgb),0) 100%); }
 .lbl { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transition: opacity .4s var(--ease); }
 .lbl.on { opacity: 1; }
 .lbl i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.25); }
@@ -153,7 +157,8 @@ table.t td { padding: 13px 20px; color: var(--ink); border-bottom: 1px solid var
 table.t.compact { font-size: 30px; }
 table.t.compact td { padding: 9px 20px; }
 table.t td b { color: var(--ink); }
-table.t tr.hi td { background: rgba(var(--accent-rgb),.12); color: var(--ink); }
+table.t tr.hi td { background: var(--hi-bg); color: var(--ink); }
+table.t tr.hi td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
 table.t .c { text-align: center; }
 table.t td.ok { color: var(--ok); font-weight: 700; text-align: center; }
 
@@ -196,7 +201,7 @@ pre.code .hl { display: inline-block; width: calc(100% + 56px); margin: 0 -28px;
 .st { position: absolute; width: 300px; height: 140px; padding: 18px 20px; border-radius: 12px; border: 1px solid var(--edge); background: var(--box); transition: border-color .4s, background .4s, box-shadow .4s; }
 .st b { display: block; font-size: 33px; color: var(--box-ink); }
 .st span { display: block; margin-top: 6px; font-size: 27px; line-height: 1.25; color: var(--box-ink-2); }
-.st.on { border-color: var(--accent); background: rgba(var(--accent-rgb),.12); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.14); }
+.st.on { border-color: var(--accent); background: var(--st-on-bg); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.14); }
 .st.on.alarm { border-color: var(--alarm); background: rgba(255,69,58,.2); box-shadow: 0 0 0 4px rgba(255,69,58,.16); }
 .st .ico { float: right; width: 36px; height: 28px; margin-top: 4px; }
 .st.wide { width: 340px; }
@@ -265,7 +270,7 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
 .pl-lens { fill: #f1f2f4; }
 .pl-wedge { fill: var(--plan-line); transition: all .8s var(--ease); }
 .pl-cable { fill: none; stroke: var(--code-c); stroke-width: 3; }
-.pl-fan { fill: rgba(var(--accent-rgb),.28); stroke: rgba(var(--accent-rgb),.7); stroke-width: 2; stroke-dasharray: 8 6; }
+.pl-fan { fill: var(--fan-fill); stroke: rgba(var(--accent-rgb),.7); stroke-width: 2; stroke-dasharray: 8 6; }
 .pl-rot { transition: transform .8s var(--ease); transform-box: view-box; }
 .pl-lab { font-size: 25px; fill: var(--ink); }
 .pl-ang { font-size: 25px; fill: var(--accent-ink); font-weight: 700; }
@@ -274,6 +279,11 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
 .schem { position: absolute; right: 100px; top: 140px; width: 830px; padding: 14px; background: #fff; border: 1px solid var(--edge); border-radius: 12px; }
 .schem img { display: block; width: 100%; }
 
+/* Claude Code mascot on the AI slide */
+.mascot { margin: 20px 0 46px; }
+.mascot svg { display: block; width: 396px; height: 220px; }
+.mascot figcaption { margin-top: 18px; font-size: 30px; color: var(--ink-2); }
+
 /* QR codes */
 .qr { display: grid; grid-template-columns: 200px 1fr; gap: 26px; align-items: center; margin-bottom: 30px; }
 .qr img { width: 200px; height: 200px; background: #fff; border-radius: 10px; padding: 10px; }
@@ -281,7 +291,7 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
 .qr span { font-size: 32px; color: var(--ink-2); }
 
 /* ---------- notes, overview, help ---------- */
-#notes { position: absolute; left: 0; right: 0; bottom: 0; height: 360px; padding: 28px 120px 30px; background: rgba(var(--bg-rgb),.97); border-top: 1px solid var(--edge); display: none; grid-template-columns: 1fr 360px; gap: 50px; }
+#notes { position: absolute; left: 0; right: 0; bottom: 0; height: 360px; padding: 28px 120px 30px; background: var(--bg); border-top: 1px solid var(--edge); display: none; grid-template-columns: 1fr 360px; gap: 50px; }
 #notes.on { display: grid; }
 #notes .txt { font-size: 27px; line-height: 1.38; color: var(--ink-2); overflow: auto; }
 #notes .txt ul { margin: 0; padding-left: 28px; }
@@ -289,14 +299,14 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
 #notes .clock { font-size: 64px; color: var(--ink); font-variant-numeric: tabular-nums; }
 #notes .next { margin-top: 18px; }
 #notes .next b { color: var(--ink-2); }
-#overview { position: absolute; inset: 0; padding: 90px 120px; background: var(--scrim); display: none; overflow: auto; }
+#overview { position: absolute; inset: 0; padding: 90px 120px; background: var(--bg); display: none; overflow: auto; }
 #overview.on { display: block; }
 #overview h2 { color: var(--ink-2); font-size: 30px; margin: 22px 0 12px; }
 #overview .g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 #overview button { text-align: left; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 24px var(--sans); cursor: pointer; }
 #overview button:hover, #overview button.cur { border-color: var(--accent); color: var(--ink); }
 #overview button i { font-style: normal; color: var(--muted); margin-right: 10px; }
-#help { position: absolute; right: 120px; bottom: 100px; padding: 24px 30px; background: rgba(var(--bg-rgb),.97); border: 1px solid var(--edge); border-radius: 12px; font-size: 24px; line-height: 1.7; color: var(--ink-2); display: none; }
+#help { position: absolute; right: 120px; bottom: 100px; padding: 24px 30px; background: var(--bg); border: 1px solid var(--edge); border-radius: 12px; font-size: 24px; line-height: 1.7; color: var(--ink-2); display: none; }
 #help.on { display: block; }
 #help kbd { background: var(--edge); box-shadow: none; }
 
@@ -304,9 +314,11 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
 
 @media print { #gl, #labels3d, #shade { display: none; } }
 </style>
-<script>window.GAS_THEME_NAME = "signal";</script>
+<script>window.GAS_THEME_NAME = "storm";</script>
 <script>
-// Colour variants of the presentation. The UI stays neutral grey on black with
+// Colour variants of the presentation. In use: storm (chosen 01.12.2026);
+// the others stay here so the deck can be switched back with ?theme=… in src/.
+// The UI stays neutral grey on black with
 // exactly one accent colour; the accent matches the colour of the printed case
 // in the 3D model, so the device is the one bold element on every slide.
 // Signal colours keep their meaning in every variant: red = alarm, green = ok.
@@ -346,9 +358,10 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
         'th-bg': '#1c1d20', 'th-ink': '#ffffff', box: 'rgba(28,29,32,.95)', 'box-ink': '#ffffff', 'box-ink-2': '#c8ccd1',
         'code-bg': '#1c1d20', 'code-ink': '#d5d8dc', 'code-fn': '#ffffff', 'code-n': '#e6e8eb', 'code-s': '#c8ccd1', 'code-c': '#9399a1', 'code-k': '#ff5f00',
         'ram-fb': '#1c1d20', 'ram-used': '#3a3f45', 'ram-ink': '#ffffff',
-        'plan-wall': '#1c1d20', 'plan-line': 'rgba(255,255,255,.45)', 'plan-door': '#e6e8eb', 'plan-unit': '#1c1d20', scrim: 'rgba(90,96,104,.97)'
+        'plan-wall': '#1c1d20', 'plan-line': 'rgba(255,255,255,.45)', 'plan-door': '#e6e8eb', 'plan-unit': '#1c1d20',
+        'hi-bg': 'rgba(28,29,32,.55)', 'st-on-bg': 'rgba(28,29,32,.95)', 'fan-fill': 'rgba(255,95,0,.13)'
       },
-      gl: { bg: 0x5a6068, floor: 0x5a6068, shadow: 0.3, room: 0x15171a, case: 0x1c1d20, wedge: 0xff5f00, caseRough: 0.7, sheen: 0x5a6068, rim: 0xdfe6ee, envSide: 0xffffff, envBack: 0x5a6068, fan: 0xff5f00, cardInk: '#1c1d20', cardWaves: '#ff5f00' }
+      gl: { bg: 0x5a6068, floor: 0x5a6068, shadow: 0.2, fanAlpha: 0.45, room: 0x15171a, case: 0x1c1d20, wedge: 0xff5f00, caseRough: 0.7, sheen: 0x5a6068, rim: 0xdfe6ee, envSide: 0xffffff, envBack: 0x5a6068, fan: 0xff5f00, cardInk: '#1c1d20', cardWaves: '#ff5f00' }
     },
     // 60/30/10: polar white stage, glacier blue case and surfaces, racing red accent
     glacier: {
@@ -361,7 +374,7 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
         'th-bg': '#9cc6e0', 'th-ink': '#1c1d20', box: 'rgba(156,198,224,.96)', 'box-ink': '#1c1d20', 'box-ink-2': '#2b3036',
         'code-bg': '#ffffff', 'code-ink': '#2b3036', 'code-fn': '#1c1d20', 'code-n': '#1c1d20', 'code-s': '#4a5058', 'code-c': '#6b7178', 'code-k': '#e4002b',
         'ram-fb': '#9cc6e0', 'ram-used': '#cfe0ec', 'ram-ink': '#1c1d20',
-        'plan-wall': '#9cc6e0', 'plan-line': '#5f666e', 'plan-door': '#4a5058', 'plan-unit': '#9cc6e0', scrim: 'rgba(241,243,244,.97)'
+        'plan-wall': '#9cc6e0', 'plan-line': '#5f666e', 'plan-door': '#4a5058', 'plan-unit': '#9cc6e0'
       },
       gl: { bg: 0xf1f3f4, floor: 0xf1f3f4, shadow: 0.16, room: 0x4a5058, case: 0x8dbad8, wedge: 0xe4002b, caseRough: 0.6, sheen: 0x9cc6e0, rim: 0xffffff, envSide: 0xffffff, envBack: 0x9cc6e0, fan: 0xe4002b, cardInk: '#1c1d20', cardWaves: '#e4002b' }
     }
@@ -1331,13 +1344,11 @@ void updateState() {
     <section class="slide" data-scene="ai" data-shade="left" data-kap="9" data-kapname="Fazit und Ausblick" data-who="Hugo" data-sec="fazit" data-min="0.6" data-title="KI-Einsatz">
       <div class="in col">
         <h1>KI-Einsatz</h1>
-        <table class="t">
-          <tr><th>Wir</th><th>Claude Code</th></tr>
-          <tr><td>Idee, Anforderungen</td><td>Firmware</td></tr>
-          <tr><td>Aufbau, Verkabelung</td><td>Fehlersuche</td></tr>
-          <tr><td>Jede Version getestet</td><td>Gehäuse, 3D-Modell</td></tr>
-          <tr><td>Entscheidungen</td><td>Grafiken, Protokoll</td></tr>
-        </table>
+        <figure class="mascot">
+          <!-- Claude Code mascot, pixel for pixel after the block art in its start screen (block pixels are 1:2) -->
+          <svg viewBox="0 0 18 10" role="img" aria-label="Maskottchen von Claude Code" shape-rendering="crispEdges"><g fill="#d97757"><rect x="3" y="0" width="12" height="2"/><rect x="3" y="2" width="2" height="2"/><rect x="6" y="2" width="6" height="2"/><rect x="13" y="2" width="2" height="2"/><rect x="1" y="4" width="16" height="2"/><rect x="3" y="6" width="12" height="2"/><rect x="4" y="8" width="1" height="2"/><rect x="6" y="8" width="1" height="2"/><rect x="11" y="8" width="1" height="2"/><rect x="13" y="8" width="1" height="2"/></g></svg>
+          <figcaption>Claude Code</figcaption>
+        </figure>
         <ul class="list tight">
           <li>KI ohne Zugriff auf die Hardware</li>
           <li>Geprüfte Fakten in <code>CLAUDE.md</code></li>
@@ -2878,7 +2889,7 @@ vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
     g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
     fan.geometry.dispose();
     fan.geometry = g;
-    fanMat.opacity = alpha;
+    fanMat.opacity = alpha * (TH.fanAlpha != null ? TH.fanAlpha : 1);
   }
 
   // floor: soft pool of light that fades into black
@@ -3667,6 +3678,7 @@ vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
   if (!HAS_NOTES) $$('[data-vortrag]').forEach((el) => el.remove());
   let pw = null, pdoc = null, mirror = null, mirrorN = 0;
   const ACC = (window.GAS_THEME && window.GAS_THEME.css.accent) || '#ff8a1f';
+  const STAGE = (window.GAS_THEME && window.GAS_THEME.css.bg) || '#000';
   const PRES_CSS = `
 body.pres { margin: 0; height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #000; color: #f5f5f7; overflow: hidden;
   font: 16px/1.4 "GAS Sans", Calibri, Carlito, "Segoe UI", Arial, sans-serif; }
@@ -3686,7 +3698,7 @@ body.pres { margin: 0; height: 100vh; display: grid; grid-template-rows: auto mi
 .pres .lab { font-size: 15px; color: #a1a1a6; }
 .pres .lab b { color: #f5f5f7; }
 .pres .lab .clicks { color: #e3b341; font-weight: 700; }
-.pres .pv { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 2px solid ${ACC}; border-radius: 4px; cursor: pointer; }
+.pres .pv { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: ${STAGE}; border: 2px solid ${ACC}; border-radius: 4px; cursor: pointer; }
 .pres .pv.next { width: 62%; border-color: #3a3a3c; }
 .pres .pv canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pres .pv .fr { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
