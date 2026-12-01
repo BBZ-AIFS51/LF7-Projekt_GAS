@@ -12,8 +12,11 @@ Beide werden aus `src/` gebaut, nicht von Hand ändern.
 
 **Farbvarianten** zum Vergleichen, jeweils mit Sprechernotizen, in
 [`varianten/`](varianten/): `Signal` (Gehäuse und Akzent orange), `Polar`
-(weißes Gehäuse, Akzent eisblau wie das Display) und `Indigo` (dunkles
-Indigo-Gehäuse, Akzent helles Indigo). Die beiden Dateien oben nutzen die
+(weißes Gehäuse, Akzent eisblau wie das Display), `Indigo` (dunkles
+Indigo-Gehäuse, Akzent helles Indigo), dazu nach der 60/30/10-Regel `Storm`
+(Hintergrund Storm Grey, Gehäuse Matte Black, Akzent Safety Orange) und
+`Glacier` (heller Hintergrund Polar White, Gehäuse Glacier Blue, Akzent Racing
+Red). Die beiden Dateien oben nutzen die
 Variante, die in `build.mjs` als `DEFAULT_THEME` steht. Sobald ihr euch
 entschieden habt, dort eintragen und neu bauen.
 

@@ -86,8 +86,12 @@ Bewegungssensor erkennt Anwesenheit.
   Gedankenstriche. Farben (seit 01.12.2026, nicht mehr wie die Word-Doku):
   schwarzer Hintergrund, Oberfläche in neutralen Grautönen, **genau eine
   Akzentfarbe**, passend zur Gehäusefarbe im 3D-Modell; Rot heißt nur Alarm,
-  Grün nur ok; keine Verläufe, kein Glow. Drei Farbvarianten in
-  `src/themes.js` (Signal = Orange, Polar = Weiß/Eisblau, Indigo), `build.mjs`
+  Grün nur ok; keine Verläufe, kein Glow. Fünf Farbvarianten in
+  `src/themes.js`: Signal, Polar, Indigo (schwarzer Hintergrund, eine Akzentfarbe)
+  sowie Storm und Glacier (60/30/10: Storm Grey/Matte Black/Safety Orange bzw.
+  Polar White/Glacier Blue/Racing Red, 60 % = Hintergrund, 30 % = Gehäuse und
+  Flächen, 10 % = Akzent und Sensor-Keil; Glacier ist hell, alle Farben im
+  Stylesheet laufen deshalb über Variablen), `build.mjs`
   baut die beiden Hauptdateien mit `DEFAULT_THEME` und zusätzlich jede
   Variante nach `praesentation/varianten/`. Im Quellordner per
   `index.html?theme=polar` umschalten. Die Tastenfarben (blau/rot) zeigen das

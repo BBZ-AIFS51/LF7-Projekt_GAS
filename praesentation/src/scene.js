@@ -27,13 +27,13 @@
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
   const scene = new T.Scene();
-  scene.background = new T.Color(0x000000);
+  scene.background = new T.Color(TH.bg != null ? TH.bg : 0x000000);
   const camera = new T.PerspectiveCamera(28, 16 / 9, 1, 900);
 
   // environment for reflections: a dark room with a few soft boxes
   (function studio() {
     const env = new T.Scene();
-    const room = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ color: 0x020203, side: T.BackSide }));
+    const room = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ color: TH.room != null ? TH.room : 0x020203, side: T.BackSide }));
     room.scale.set(60, 30, 60);
     env.add(room);
     const box = (w, h, x, y, z, k, c) => {
@@ -834,8 +834,8 @@
   // Fine lines are only drawn while they are larger than a couple of pixels;
   // further away they hand over to coarser cues that survive the distance:
   // gloss streaks along the extrusion lines, slight z banding, filament mottling.
-  function plaMaterial() {
-    const m = phys(TH.case, { roughness: TH.caseRough, sheen: 0.35, sheenRoughness: 0.7, sheenColor: new T.Color(TH.sheen), transparent: false });
+  function plaMaterial(color) {
+    const m = phys(color, { roughness: TH.caseRough, sheen: 0.35, sheenRoughness: 0.7, sheenColor: new T.Color(TH.sheen), transparent: false });
     m.onBeforeCompile = (sh) => {
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;\nvarying vec3 vObjN;')
@@ -913,7 +913,8 @@ vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
   const housing = [];
   function housingPart(name, parent) {
     const geo = decode(name);
-    const solid = plaMaterial();
+    // the sensor wedge is a separate print; some variants print it in the accent colour
+    const solid = plaMaterial(name === 'sensor_wedge' && TH.wedge != null ? TH.wedge : TH.case);
     const m = mesh(geo, solid, 0, 0, 0, parent);
     const h = { name, m, solid, op: 1 };
     housing.push(h);
@@ -1214,7 +1215,10 @@ vec3 gasLayerBump(vec3 surfPos, vec3 surfNorm, float h) {
     c.fillStyle = gr;
     c.fillRect(0, 0, w, h);
   }, { linear: true });
-  const floorMat = phys(0x07080a, { roughness: 1, metalness: 0, specularIntensity: 0, envMapIntensity: 0, alphaMap: floorTex, transparent: true, depthWrite: false });
+  // on a coloured stage a lit floor shows its own edge, so there only the shadow is drawn
+  const floorMat = TH.floor != null
+    ? new T.ShadowMaterial({ color: 0x000000, opacity: TH.shadow != null ? TH.shadow : 0.22, transparent: true, depthWrite: false })
+    : phys(0x07080a, { roughness: 1, metalness: 0, specularIntensity: 0, envMapIntensity: 0, alphaMap: floorTex, transparent: true, depthWrite: false });
   const floor = new T.Mesh(new T.PlaneGeometry(1, 1), floorMat);
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;

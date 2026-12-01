@@ -12,7 +12,7 @@ dabei herauskam.
 > [MDs/entwicklungsverlauf.md](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md).
 > Unter jeder Karte führt ein Link direkt zum passenden Eintrag.
 
-| **38** | **12** | **5** | **2** |
+| **39** | **12** | **5** | **2** |
 |:---:|:---:|:---:|:---:|
 | Arbeitsschritte | Sitzungen | Fehler gefunden und behoben | Anregungen der Lehrkraft umgesetzt |
 
@@ -66,6 +66,7 @@ timeline
         01.12. : S36 Neue Farben
                : S37 Drei Farbvarianten
                : S38 Druckstruktur im 3D-Modell
+               : S39 Varianten Storm und Glacier
 ```
 
 ### Wie die Schritte aufeinander aufbauen
@@ -114,6 +115,7 @@ flowchart LR
     P36["🎨 S36<br/>Farben"]
     P37["🎨 S37<br/>Farbvarianten"]
     P38["🎨 S38<br/>Druckstruktur"]
+    P39["🎨 S39<br/>60/30/10"]
 
     P1 -- "Test am Gerät" --> P2 -- "zu wenig SRAM" --> P4
     P1 -. "Lehrkraft" .-> P5 --> P6
@@ -136,6 +138,7 @@ flowchart LR
     P27 --> P30 --> P31 --> P32 --> P33 --> P34
     P34 -- "Test am Notebook" --> P35
     P34 --> P36 -- "wirkte generisch" --> P37 --> P38
+    P37 --> P39
     P13 --> P32
 
     classDef fw fill:#d0e7ff,stroke:#0969da,color:#0a3069
@@ -147,7 +150,7 @@ flowchart LR
     class P1,P6,P7,P28 fw
     class P2,P4,P16,P21,P35 bug
     class P5 info
-    class P8,P9,P13,P14,P15,P32,P33,P34,P36,P37,P38 vis
+    class P8,P9,P13,P14,P15,P32,P33,P34,P36,P37,P38,P39 vis
     class P10,P11,P12,P20 box
     class P3,P17,P18,P19,P22,P23,P24,P25,P26,P27,P29,P30,P31 doc
 ```
@@ -165,7 +168,7 @@ flowchart LR
 | 💻 | Firmware-Funktionen | 1, 6, 7, 28 |
 | 🐞 | Fehlerbehebung | 2, 4, 16, 21, 35 |
 | 💡 | Erklärung / Wissen | 5 |
-| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36, 37, 38 |
+| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36, 37, 38, 39 |
 | 📦 | Gehäuse | 10, 11, 12, 20 |
 | 📝 | Dokumentation | 3, 17, 18, 19, 22, 23, 24, 25, 26, 27, 29, 30, 31 |
 
@@ -177,7 +180,7 @@ pie
     "Firmware" : 4
     "Fehlerbehebung" : 5
     "Erklärung" : 1
-    "Darstellung" : 11
+    "Darstellung" : 12
     "Gehäuse" : 4
     "Dokumentation" : 13
 ```
@@ -751,6 +754,22 @@ Bewusst nur erklärt, nicht umgesetzt. Die Umsetzung folgte in Schritt 6.
 > **Offen:** am Beamer prüfen, ob beim Drehen etwas flimmert.
 
 <sub>📄 [`scene.js`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/praesentation/src/scene.js) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#38-prompt--druckstruktur-am-3d-gehäuse-01122026)</sub>
+
+### 🎨 Schritt 39 — Zwei Farbvarianten nach der 60/30/10-Regel
+
+**Anlass:** Zwei weitere Farbvarianten mit vorgegebenen Paletten, verteilt nach der 60/30/10-Regel: Storm Grey, Matte Black und Safety Orange sowie Polar White, Glacier Blue und Racing Red.
+
+**Ergebnis**
+- 60 % Hintergrund, 30 % Gehäuse und Flächen wie Tabellenköpfe und Zustandsboxen, 10 % Akzent für Kapitelnummer, Aufzählungspunkte, markierte Codezeilen und den Sensor-Keil
+- **Storm:** grauer Hintergrund, schwarzes Gehäuse wie beim echten Gerät, orange Akzente
+- **Glacier:** heller Hintergrund, eisblaues Gehäuse, rote Akzente. Dafür laufen jetzt alle Farben über Variablen
+- Kontraste nachgerechnet: Orange nie als Schrift auf Grau, Rot nur in großer, fetter Schrift
+- Im 3D-Modell auf farbigem Hintergrund nur noch der Schatten, ohne sichtbare Bodenkante
+
+> [!WARNING]
+> **Offen:** Variante auswählen, helle Variante am Beamer prüfen.
+
+<sub>📁 [`varianten/`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/tree/main/praesentation/varianten) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#39-prompt--zwei-farbvarianten-nach-der-603010-regel-01122026)</sub>
 
 ---
 

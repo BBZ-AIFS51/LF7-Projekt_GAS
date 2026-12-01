@@ -24,7 +24,7 @@ const dataUri = (file) => `data:${MIME[extname(file).toLowerCase()]};base64,${re
 const read = (file) => readFileSync(file, 'utf8');
 
 const DEFAULT_THEME = 'signal';
-const THEMES = { signal: 'Signal', polar: 'Polar', indigo: 'Indigo' };
+const THEMES = { signal: 'Signal', polar: 'Polar', indigo: 'Indigo', storm: 'Storm', glacier: 'Glacier' };
 
 let html = read(join(SRC, 'index.html'));
 

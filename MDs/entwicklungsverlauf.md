@@ -1773,6 +1773,54 @@ neuen Commits.
 
 ---
 
+## 39. Prompt — Zwei Farbvarianten nach der 60/30/10-Regel (01.12.2026)
+
+> Mach nochmal 2 farbvarianten folgendermaßen:
+>
+> 1. Strom Grey (#5a6068), Matte Black (#1c1d20), Safety Orange (ff5f00). In der verteilung 60,30,10 %.
+> 2. polar white (f1f3f4), glacier blue (#9cc6e0), racing red (e4002b). Auch 60,30,10 % verteilung.
+
+### Antwort
+
+- Zwei neue Varianten in `praesentation/src/themes.js`, gebaut nach
+  `praesentation/varianten/Praesentation_GAS_Storm.html` und
+  `…_Glacier.html`. Die drei bisherigen bleiben.
+- **Umsetzung von 60/30/10:**
+
+  | Anteil | Storm | Glacier |
+  |---|---|---|
+  | 60 %: Hintergrund der Folien und der 3D-Szene | Storm Grey #5A6068 | Polar White #F1F3F4 |
+  | 30 %: Gehäuse im Modell, Tabellenköpfe, Zustandsboxen, Beschriftungen, Speicherbalken | Matte Black #1C1D20 (auch Code-Blöcke) | Glacier Blue #9CC6E0 |
+  | 10 %: Kapitelnummer, Fortschritt, Aufzählungspunkte, markierte Codezeilen, Schlüsselwörter, Sensor-Keil | Safety Orange #FF5F00 | Racing Red #E4002B |
+
+- **Kontraste nachgerechnet:** Weiß auf Storm Grey 6,4:1. Safety Orange auf
+  Storm Grey nur 2,1:1, deshalb dort nie als Schrift, nur als Fläche oder
+  auf Matte Black (5,5:1). Bei Glacier Schrift Mattschwarz auf Polar White
+  15:1, Racing Red 4,4:1 (nur große, fette Schrift) und Weiß auf Racing Red
+  4,9:1. Glacier Blue ist zu hell für Schrift und nur Fläche. Code-Blöcke
+  sind bei Glacier weiß, weil Rot auf Glacier Blue nur 2,7:1 hätte.
+- **Glacier ist eine helle Präsentation.** Dafür laufen jetzt alle Farben im
+  Stylesheet über Variablen (Hintergrund, Abdunklung hinter dem Text,
+  Code-Farben, Boxen, Speicherbalken, Draufsicht). Die bisherigen
+  Varianten sehen unverändert aus.
+- 3D-Szene: Hintergrund in der Variantenfarbe, der Sensor-Keil im Akzent
+  (wie ein zweifarbig gedrucktes Teil). Auf farbigem Hintergrund zeigte der
+  Boden eine harte Horizontlinie, dort wird jetzt nur noch der Schatten des
+  Modells gezeichnet.
+- In Glacier sind Akzent und Alarm dasselbe Rot. Der Alarm ist trotzdem
+  eindeutig, weil er immer mit Text („Alarm“) erscheint.
+- Mit Playwright in 1920 × 1080 angesehen (Deckblatt, Zustände,
+  Pin-Zuordnung, Code, Arbeitsspeicher), keine Fehler in der Konsole.
+
+**Offene Punkte:**
+
+- Variante auswählen (jetzt fünf), in `build.mjs` als `DEFAULT_THEME`
+  eintragen und neu bauen.
+- Glacier am Beamer prüfen: Helle Folien wirken im abgedunkelten Raum
+  grell, dafür sind sie bei Tageslicht besser lesbar.
+
+---
+
 ## Anhang — Stand der Dateien
 
 | Datei | Zweck |
