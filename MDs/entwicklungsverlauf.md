@@ -1867,6 +1867,11 @@ Während der Arbeit nachgeschoben:
 - Am Beamer prüfen (Storm Grey kann je nach Beamer heller oder bläulicher
   wirken), einmal komplett mit Referentenansicht durchproben.
 
+> auf main übernehmen
+
+Schritte 36 bis 40 als Fast-Forward nach `main` übernommen, `main` hatte
+keine eigenen neuen Commits.
+
 ---
 
 ## Anhang — Stand der Dateien
