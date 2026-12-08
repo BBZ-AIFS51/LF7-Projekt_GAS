@@ -1968,6 +1968,11 @@ keine eigenen neuen Commits.
 - Fallen die gestrichenen Folien doch auf (zum Beispiel die Ton-Buttons),
   lassen sie sich aus dem Git-Verlauf zurückholen.
 
+> auf main übernehmen
+
+Schritte 41 und 42 als Fast-Forward nach `main` übernommen, `main` hatte
+keine eigenen neuen Commits.
+
 ---
 
 ## Anhang — Stand der Dateien
