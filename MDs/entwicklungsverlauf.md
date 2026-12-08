@@ -1920,6 +1920,56 @@ keine eigenen neuen Commits.
 
 ---
 
+## 42. Prompt — Präsentation kürzer, weniger Klicks (08.12.2026)
+
+> uns ist aufgefallen, dass es relativ anstregend ist unsere präsentation vorzutragen, mit teilweise den kleinen einzelschritten auf folien. kann man das auf einigen folien reduzieren? Außerdem haben wir bei letzten testlauf fast 15 min länger gebraucht als geplant. was könnte man ändern?
+
+### Antwort
+
+- **Ursache der Überzeit:** Die gesprochenen Teile der Notizen hatten
+  zusammen gut 4000 Wörter, bei normalem Sprechtempo (rund 120 Wörter pro
+  Minute) über 30 Minuten plus Demo. Die Zielzeiten auf den Folien rechneten
+  mit 23 Minuten, passten also nicht zu den Notizen.
+- **6 Folien gestrichen, 34 → 28:**
+
+  | Folie | wohin der Inhalt ging |
+  |---|---|
+  | Symbole und Töne | Anforderungen, Live-Demo |
+  | Stromversorgung | Stichpunkt und Notizen beim Gehäuse |
+  | Töne ohne Warten | ein Satz und eine Rückfrage bei `loop()` |
+  | Admin-Menü | Notizen bei RFID und EEPROM, Live-Demo |
+  | Der Weg | entfällt, die Problem-Folien erzählen ihn selbst |
+  | Der RFID-Leser | Rückfragen bei „Zwei Bauteile, ein Pin“ |
+
+- **Klicks 48 → 9:** Bauteile, Pin-Tabelle, Gehäuse, Display und
+  Alarm-Bugfix zeigen alles auf einmal (3D-Modell mit neuen Szenen
+  `parts-all` mit Beschriftung, `pins-run`, `sh-cycle`). Pin-Konflikt und
+  Keil haben nur noch einen Klick (Keil: flach, dann 60°), „Dazu“ zu
+  `SPI.begin()` steht in den Rückfragen. Geblieben sind die 5 Klicks bei den
+  Zuständen (ein Zustand pro Klick, das ist die Erklärung), der Schaltplan
+  und der Speicherbalken.
+- **Notizen etwa halbiert**, gesprochen jetzt rund 2000 Wörter. Was nur für
+  Rückfragen gebraucht wird, steht unter „Falls jemand fragt“ (neu auch bei
+  Gehäuse und Pin-Konflikt). Stellen zum Selbstfüllen auf je einen Satz
+  begrenzt.
+- **Zielzeiten neu berechnet** aus der Länge der Notizen (120 Wörter pro
+  Minute plus 0,1 min pro Folie), Demo 3 Minuten: zusammen etwa 21,5
+  Minuten, Jan 8,8 und Hugo 9,0 plus die gemeinsamen Folien, also jeder über
+  10 Minuten. Ablauf-Folie: 3, 8, 4, 2 und 3 Minuten.
+- Beide Versionen neu gebaut, alle Folien durchgeklickt, Referentenansicht
+  geprüft, keine Fehler in der Konsole. README und Abschlussplan
+  (Foliennummern der eigenen Stellen) angepasst.
+
+**Offene Punkte:**
+
+- Einen Testlauf mit Stoppuhr machen. Wer frei spricht und ausschmückt, ist
+  schnell wieder 20 bis 30 % über der Zielzeit: Die Stoppuhr in der
+  Referentenansicht wird orange, sobald ihr 30 Sekunden drüber seid.
+- Fallen die gestrichenen Folien doch auf (zum Beispiel die Ton-Buttons),
+  lassen sie sich aus dem Git-Verlauf zurückholen.
+
+---
+
 ## Anhang — Stand der Dateien
 
 | Datei | Zweck |

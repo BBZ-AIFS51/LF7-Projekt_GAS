@@ -12,7 +12,7 @@ dabei herauskam.
 > [MDs/entwicklungsverlauf.md](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md).
 > Unter jeder Karte führt ein Link direkt zum passenden Eintrag.
 
-| **41** | **13** | **5** | **2** |
+| **42** | **13** | **5** | **2** |
 |:---:|:---:|:---:|:---:|
 | Arbeitsschritte | Sitzungen | Fehler gefunden und behoben | Anregungen der Lehrkraft umgesetzt |
 
@@ -69,6 +69,7 @@ timeline
                : S39 Varianten Storm und Glacier
                : S40 Storm gewählt, Feinschliff
         08.12. : S41 Code-Folien mit Vergleichen
+               : S42 Präsentation gekürzt
 ```
 
 ### Wie die Schritte aufeinander aufbauen
@@ -120,6 +121,7 @@ flowchart LR
     P39["🎨 S39<br/>60/30/10"]
     P40["🎨 S40<br/>Storm"]
     P41["🎨 S41<br/>Vergleiche"]
+    P42["🎨 S42<br/>Kürzer"]
 
     P1 -- "Test am Gerät" --> P2 -- "zu wenig SRAM" --> P4
     P1 -. "Lehrkraft" .-> P5 --> P6
@@ -144,6 +146,7 @@ flowchart LR
     P34 --> P36 -- "wirkte generisch" --> P37 --> P38
     P37 --> P39 --> P40
     P33 -- "zu tiefgründig" --> P41
+    P41 -- "Testlauf zu lang" --> P42
     P13 --> P32
 
     classDef fw fill:#d0e7ff,stroke:#0969da,color:#0a3069
@@ -155,7 +158,7 @@ flowchart LR
     class P1,P6,P7,P28 fw
     class P2,P4,P16,P21,P35 bug
     class P5 info
-    class P8,P9,P13,P14,P15,P32,P33,P34,P36,P37,P38,P39,P40,P41 vis
+    class P8,P9,P13,P14,P15,P32,P33,P34,P36,P37,P38,P39,P40,P41,P42 vis
     class P10,P11,P12,P20 box
     class P3,P17,P18,P19,P22,P23,P24,P25,P26,P27,P29,P30,P31 doc
 ```
@@ -173,7 +176,7 @@ flowchart LR
 | 💻 | Firmware-Funktionen | 1, 6, 7, 28 |
 | 🐞 | Fehlerbehebung | 2, 4, 16, 21, 35 |
 | 💡 | Erklärung / Wissen | 5 |
-| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36, 37, 38, 39, 40, 41 |
+| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42 |
 | 📦 | Gehäuse | 10, 11, 12, 20 |
 | 📝 | Dokumentation | 3, 17, 18, 19, 22, 23, 24, 25, 26, 27, 29, 30, 31 |
 
@@ -185,7 +188,7 @@ pie
     "Firmware" : 4
     "Fehlerbehebung" : 5
     "Erklärung" : 1
-    "Darstellung" : 14
+    "Darstellung" : 15
     "Gehäuse" : 4
     "Dokumentation" : 13
 ```
@@ -807,6 +810,22 @@ Bewusst nur erklärt, nicht umgesetzt. Die Umsetzung folgte in Schritt 6.
 > **Offen:** einmal laut durchsprechen und die Zeiten pro Folie prüfen.
 
 <sub>📄 [`index.html`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/praesentation/src/index.html) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#41-prompt--code-folien-einfacher-erklärt-mit-vergleichen-08122026)</sub>
+
+### 🎨 Schritt 42 — Präsentation kürzer, weniger Klicks
+
+**Anlass:** Beim Testlauf hat der Vortrag fast 15 Minuten länger gedauert als geplant, und die vielen einzelnen Klicks auf manchen Folien waren anstrengend.
+
+**Ergebnis**
+- Ursache: Die Sprechernotizen waren für über 30 Minuten Reden geschrieben, die Zielzeiten rechneten mit 23
+- 6 Folien gestrichen (34 → 28), ihr Inhalt steckt in anderen Folien, den Rückfragen oder der Live-Demo
+- Klicks von 48 auf 9: Die meisten Folien zeigen alles auf einmal, nur Zustände, Schaltplan, Speicherbalken, Pin-Konflikt und Keil haben noch Klicks
+- Sprechernotizen etwa halbiert, Rückfragen getrennt unter „Falls jemand fragt“
+- Zielzeiten aus der Länge der Notizen neu berechnet: etwa 21,5 Minuten mit Demo, jeder über 10 Minuten
+
+> [!WARNING]
+> **Offen:** Testlauf mit Stoppuhr wiederholen.
+
+<sub>📄 [`index.html`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/praesentation/src/index.html) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#42-prompt--präsentation-kürzer-weniger-klicks-08122026)</sub>
 
 ---
 

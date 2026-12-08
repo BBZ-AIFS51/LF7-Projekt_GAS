@@ -49,9 +49,14 @@
     'parts-4': m(FLAT, { mods: only(['uno', 'kp', 'oled', 'rc']), labels: [{ at: 'rc', text: 'RFID-RC522' }] }),
     'parts-5': m(FLAT, { mods: only(['uno', 'kp', 'oled', 'rc', 'pir']), labels: [{ at: 'pir', text: 'HC-SR501' }] }),
     'parts-6': m(FLAT, { mods: only(['uno', 'kp', 'oled', 'rc', 'pir', 'buz']), labels: [{ at: 'buz', text: 'Buzzer' }] }),
+    // all parts at once, labelled
+    'parts-all': m(FLAT, { mods: only(['uno', 'kp', 'oled', 'rc', 'pir', 'buz', 'mb', 'bat']), labels: [
+      { at: 'uno', text: 'Uno' }, { at: 'kp', text: 'Keypad' }, { at: 'oled', text: 'OLED' }, { at: 'rc', text: 'RC522' },
+      { at: 'pir', text: 'Melder' }, { at: 'buz', text: 'Buzzer' }, { at: 'mb', text: 'Breadboard', side: 'l' }, { at: 'bat', text: '9 V' }] }),
     'parts-7': m(FLAT, { mods: only(['uno', 'kp', 'oled', 'rc', 'pir', 'buz', 'mb', 'bat']), labels: [{ at: 'mb', text: 'Mini-Breadboard', side: 'l' }, { at: 'bat', text: '9-V-Block' }] }),
 
     'pins-all': m(FLAT, { wires: 1 }),
+    'pins-run': m(FLAT, { wires: 1, pulse: ['kp', 'i2c', 'spi', 'spis', 'pir', 'buz'], labels: [{ at: 'v33', text: '3,3 V', cls: 'warn' }] }),
     'pins-kp': m(FLAT, { wires: { kp: 1 }, hi: ['kp'], pulse: ['kp'] }),
     'pins-i2c': m(FLAT, { wires: { kp: 1, i2c: 1 }, hi: ['i2c'], pulse: ['i2c'] }),
     'pins-spi': m(FLAT, { wires: { kp: 1, i2c: 1, spi: 1 }, hi: ['spi'], pulse: ['spi'] }),
@@ -96,6 +101,7 @@
 
     'sh-0': m(OLEDCAM, { oled: 'stripes' }),
     'sh-1': m(OLEDCAM, { oled: 'heart' }),
+    'sh-cycle': m(OLEDCAM, { oled: cycle([['stripes', 3000], ['heart', 3000]]) }),
     'ram-0': m(OLEDCAM, { oled: 'garbage', cam: { az: -14, el: 6, dist: 26 } }),
     'ram-1': m(OLEDCAM, { oled: 'heart', cam: { az: -14, el: 6, dist: 26 } }),
     'bug-0': m(FRONT, { oled: 'alarm', buzz: 1, alarm: 1, secsFn: (t) => 30 - Math.floor((t % 30000) / 1000) }),

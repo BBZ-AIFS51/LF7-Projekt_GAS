@@ -417,14 +417,18 @@ dieselbe Logik.
 - [ ] **(Team)** Präsentation auf Jans Notebook **am Beamer im Raum**
       testen: Anschluss (HDMI/Adapter), Auflösung, Vollbild, läuft sie offline
 - [ ] **(Team)** Eigene Stellen auf den Folien füllen: Wie ihr den SH1106
-      erkannt habt (Folie 23), eigene Erfahrungen beim Bauen (Folie 29), euer
-      Fazit (Folie 30) und die Auswahl der Erweiterungen (Folie 31). In den
+      erkannt habt (Folie 18), eigene Erfahrungen beim Bauen (Folie 23), euer
+      Fazit (Folie 24) und was ihr mitnehmt (Folie 25), jeweils ein oder zwei
+      Sätze. In den
       Notizen (<kbd>N</kbd>) ist jeweils markiert, wo das hingehört
 - [ ] **(Team)** HTML-Datei abgeben, **Abgabe bis Di 24.11.**
 
 ## Phase 5 · Proben und Vortrag (25.11. – ab 01.12.)
 
-- [ ] **(Team)** Mindestens zwei komplette Durchläufe mit Stoppuhr (Ziel 21–23 min, nie unter 20)
+- [ ] **(Team)** Mindestens zwei komplette Durchläufe mit Stoppuhr (Ziel 21–23 min, nie unter 20).
+      Erster Testlauf dauerte rund 15 Minuten zu lang, daraufhin am
+      08.12.2026 auf 28 Folien gekürzt (Schritt 42), Zielzeit jetzt etwa
+      21,5 Minuten
 - [ ] **(Team)** Code-Folien mit den Sprechernotizen lernen (Abschnitte
       „So erklärt ihr es“ und „Zeile für Zeile“). In der Präsentation frei
       erklären, nicht ablesen: Die Lehrkraft prüft, ob jeder den Code versteht

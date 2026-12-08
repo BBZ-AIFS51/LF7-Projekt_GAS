@@ -17,7 +17,7 @@
   <main id="deck">
 
     <!-- ===================================================== 1 Titel -->
-    <section class="slide" data-scene="title" data-shade="left" data-kap="1" data-kapname="Deckblatt" data-who="Jan und Hugo" data-sec="idee" data-min="0.3" data-title="Titel">
+    <section class="slide" data-scene="title" data-shade="left" data-kap="1" data-kapname="Deckblatt" data-who="Jan und Hugo" data-sec="idee" data-min="0.5" data-title="Titel">
       <div class="in col">
         <h1 class="xl">Projekt GAS</h1>
         <p class="lead">Mini-Sicherheitssystem für eine Tür<br>auf dem Arduino Uno</p>
@@ -28,31 +28,31 @@
         </div>
       </div>
       <aside class="notes">
-<p>Hi, wir sind Jan und Hugo. Unser Projekt heißt GAS und ist eine kleine Alarmanlage für eine Tür, gebaut auf einem Arduino Uno.</p>
-<p>Rechts seht ihr das Gerät als 3D-Modell. Das Gehäuse im Modell ist aus denselben Dateien gebaut, mit denen wir gedruckt haben. Das echte Gerät zeigen wir am Ende live.</p>
+<p>Hi, wir sind Jan und Hugo. Unser Projekt heißt GAS, eine kleine Alarmanlage für eine Tür auf dem Arduino Uno.</p>
+<p>Rechts seht ihr das Gerät als 3D-Modell, gebaut aus denselben Dateien, mit denen wir gedruckt haben. Das echte Gerät zeigen wir am Ende live.</p>
       </aside>
     </section>
 
     <!-- ===================================================== 2 Ablauf -->
-    <section class="slide" data-scene="agenda" data-shade="left" data-kap="" data-kapname="Ablauf" data-who="Jan" data-sec="idee" data-min="0.3" data-title="Ablauf">
+    <section class="slide" data-scene="agenda" data-shade="left" data-kap="" data-kapname="Ablauf" data-who="Jan" data-sec="idee" data-min="0.5" data-title="Ablauf">
       <div class="in col">
         <h1>Ablauf</h1>
         <div class="agenda">
-          <div class="row"><span class="n">1</span><span>Idee und Funktion</span><span class="w">Jan</span><span class="m">4 min</span></div>
-          <div class="row"><span class="n">2</span><span>Aufbau und Code</span><span class="w">Hugo, Jan</span><span class="m">9 min</span></div>
-          <div class="row"><span class="n">3</span><span>Herausforderungen</span><span class="w">Jan, Hugo</span><span class="m">5 min</span></div>
+          <div class="row"><span class="n">1</span><span>Idee und Funktion</span><span class="w">Jan</span><span class="m">3 min</span></div>
+          <div class="row"><span class="n">2</span><span>Aufbau und Code</span><span class="w">Hugo, Jan</span><span class="m">8 min</span></div>
+          <div class="row"><span class="n">3</span><span>Herausforderungen</span><span class="w">Jan, Hugo</span><span class="m">4 min</span></div>
           <div class="row"><span class="n">4</span><span>Fazit</span><span class="w">Hugo</span><span class="m">2 min</span></div>
           <div class="row"><span class="n">5</span><span>Live-Demo</span><span class="w">beide</span><span class="m">3 min</span></div>
         </div>
       </div>
       <aside class="notes">
-<p>Wir machen das in fünf Teilen. Ich erzähle zuerst die Idee und wie die Anlage funktioniert. Dann zeigt Hugo Bauteile und Aufbau, danach teilen wir uns den Code und die Probleme, die wir unterwegs hatten. Hugo macht das Fazit, die Demo machen wir zusammen.</p>
-<p>Die Zahl oben links ist immer das Kapitel in unserer Doku. Wer später etwas nachlesen will, findet es dort unter derselben Nummer.</p>
+<p>Wir machen das in fünf Teilen: Ich erzähle die Idee und wie die Anlage funktioniert. Dann kommen Aufbau und Code, danach die Probleme, die wir unterwegs hatten. Hugo macht das Fazit, die Demo machen wir zusammen.</p>
+<p>Die Zahl oben links ist immer das Kapitel in unserer Doku.</p>
       </aside>
     </section>
 
     <!-- ===================================================== 3 Idee -->
-    <section class="slide" data-scene="idea" data-shade="left" data-kap="2" data-kapname="Idee und Zielsetzung" data-who="Jan" data-sec="idee" data-min="0.7" data-title="Ausgangsidee">
+    <section class="slide" data-scene="idea" data-shade="left" data-kap="2" data-kapname="Idee und Zielsetzung" data-who="Jan" data-sec="idee" data-min="0.6" data-title="Ausgangsidee">
       <div class="in col">
         <h1>Ein Raum, den nicht jeder betreten soll</h1>
         <ul class="list">
@@ -64,14 +64,14 @@
         </ul>
       </div>
       <aside class="notes">
-<p>Ausgangspunkt war ein Raum, in den nicht jeder reinkommen soll, zum Beispiel ein Lager oder ein Serverraum.</p>
-<p>Wer den Raum verlässt, schaltet die Anlage an der Tür scharf. Wer zurückkommt, schaltet sie wieder unscharf. Das geht mit einer PIN am Tastenfeld oder mit einer RFID-Karte. Läuft jemand in den Raum, während die Anlage scharf ist, geht eine laute Sirene los.</p>
-<p>Wir wollten nur mit Bauteilen arbeiten, die es bei uns in der Schule gibt, und etwas bauen, das man tatsächlich benutzen könnte.</p>
+<p>Ausgangspunkt war ein Raum, in den nicht jeder rein soll, zum Beispiel ein Lager oder ein Serverraum.</p>
+<p>Wer geht, schaltet die Anlage an der Tür scharf. Wer kommt, schaltet sie unscharf, mit PIN oder RFID-Karte. Läuft jemand in den Raum, während sie scharf ist, geht eine laute Sirene los.</p>
+<p>Gebaut haben wir nur mit Bauteilen, die es bei uns in der Schule gibt.</p>
       </aside>
     </section>
 
     <!-- ===================================================== 4 Anforderungen -->
-    <section class="slide" data-scene="reqs" data-shade="wide" data-kap="2" data-kapname="Idee und Zielsetzung" data-who="Jan" data-sec="idee" data-min="0.9" data-title="Anforderungen">
+    <section class="slide" data-scene="reqs" data-shade="wide" data-kap="2" data-kapname="Idee und Zielsetzung" data-who="Jan" data-sec="idee" data-min="0.7" data-title="Anforderungen">
       <div class="in wide">
         <h1>Anforderungen</h1>
         <div class="grid2" style="width:1420px">
@@ -103,9 +103,9 @@
         <p class="kpi">13 von 13 umgesetzt</p>
       </div>
       <aside class="notes">
-<p>Links stehen die Muss-Anforderungen. Die kommen aus unserer allerersten Beschreibung der Anlage: PIN mit Raute bestätigen, PIN nur als Sternchen anzeigen, Alarm nur im scharfen Zustand, 30 Sekunden Sirene, zwei verschiedene Töne für richtig und falsch, nach drei Fehlversuchen Alarm, und auf dem Display Herz oder Totenkopf.</p>
-<p>Rechts die Kann-Anforderungen, die unterwegs dazugekommen sind. Die RFID-Karte war unsere Idee. Die Ausgangsverzögerung von 10 Sekunden hat Claude Code vorgeschlagen, sonst löst man beim Rausgehen den eigenen Alarm aus. Karten am Gerät anlernen und den RFID-Reset hat unsere Lehrkraft angeregt. Gehäuse und 3D-Modell waren wieder unsere Ideen.</p>
-<p>Alle 13 sind umgesetzt. Bewusst weggelassen haben wir Netzwerk, App, ein Protokoll wer wann rein ist, und Dauerbetrieb.</p>
+<p>Links die sieben Muss-Anforderungen, also das, was die Anlage mindestens können sollte: PIN eingeben, scharf und unscharf schalten, Sirene, verschiedene Töne und Symbole.</p>
+<p>Rechts die Kann-Anforderungen, die unterwegs dazukamen. Die RFID-Karte war unsere Idee. Die 10 Sekunden Ausgangsverzögerung hat Claude Code vorgeschlagen, sonst löst man beim Rausgehen den eigenen Alarm aus. Karten am Gerät anlernen und den RFID-Reset hat unsere Lehrkraft angeregt.</p>
+<p>Alle 13 sind umgesetzt. Bewusst weggelassen haben wir Netzwerk, App und Dauerbetrieb.</p>
       </aside>
     </section>
 
@@ -138,13 +138,13 @@
         </svg>
       </div>
       <aside class="notes">
-<p>Die Anlage besteht aus zwei Gehäusen. Das Bedienteil hängt außen neben der Tür, da sind Tastenfeld, Display, Kartenleser und Buzzer drin. Das Sensorteil mit dem Bewegungsmelder sitzt innen im Raum. Verbunden sind beide über ein dreiadriges Kabel durch die Wand: 5 Volt, Masse und das Signal vom Sensor.</p>
-<p>Der Bewegungsmelder sieht nicht durch die Wand. Wer draußen steht und die PIN eintippt, löst also nichts aus. Erkannt wird nur, wer den Raum betritt. Die blaue Fläche in der Skizze ist der Bereich, den der Sensor erfasst. Warum der Sensor schräg auf einem Keil sitzt, erklärt Hugo später.</p>
+<p>Die Anlage hat zwei Gehäuse. Das Bedienteil hängt außen neben der Tür, mit Tastenfeld, Display, Kartenleser und Buzzer. Innen im Raum sitzt das Sensorteil mit dem Bewegungsmelder, verbunden über ein Kabel durch die Wand.</p>
+<p>Der Melder sieht nicht durch die Wand. Wer draußen die PIN tippt, löst also nichts aus. Die markierte Fläche in der Skizze ist das, was der Melder sieht.</p>
       </aside>
     </section>
 
     <!-- ===================================================== 6 Zustände -->
-    <section class="slide" data-scene="st-disarmed" data-shade="left" data-kap="3" data-kapname="Funktionsbeschreibung" data-who="Jan" data-sec="funktion" data-min="1.1" data-title="Zustände" id="s-states">
+    <section class="slide" data-scene="st-disarmed" data-shade="left" data-kap="3" data-kapname="Funktionsbeschreibung" data-who="Jan" data-sec="funktion" data-min="0.9" data-title="Zustände" id="s-states">
       <div class="in col">
         <h1>Fünf Zustände</h1>
         <div class="states">
@@ -178,136 +178,77 @@
         <span class="step" data-scene="st-admin" data-st="admin"></span>
       </div>
       <aside class="notes">
-<p>Die Anlage ist immer in genau einem von fünf Zuständen. Bei jedem Klick springen wir einen Zustand weiter, und das Display im Modell zeigt das Gleiche wie das echte Gerät.</p>
+<p>Die Anlage ist immer in genau einem von fünf Zuständen. Pro Klick ein Zustand, das Display im Modell zeigt dasselbe wie das echte Gerät.</p>
 <ul>
-<li>Unscharf: Herz auf dem Display, Bewegung ist egal.</li>
-<li>PIN und Raute oder Karte: Ausgangsverzögerung. 10 Sekunden Zeit zum Rausgehen, es piept jede Sekunde, Totenkopf mit Countdown.</li>
-<li>Scharf: Totenkopf, jetzt passt der Bewegungsmelder auf.</li>
-<li>Bewegung: Alarm. Sirene für 30 Sekunden, das Display blinkt und zeigt die Restzeit.</li>
-<li>Richtige PIN oder Karte beendet den Alarm sofort, wir sind wieder unscharf. Ohne Eingabe hört die Sirene nach 30 Sekunden auf, die Anlage bleibt aber scharf. Sonst müsste ein Einbrecher nur kurz warten.</li>
-<li>Admin-Menü: Aus dem unscharfen Zustand mit Taste A und der Admin-PIN. Da verwaltet man die Karten.</li>
+<li>Unscharf: Herz, Bewegung ist egal.</li>
+<li>Klick, PIN oder Karte: 10 Sekunden Zeit zum Rausgehen, es piept jede Sekunde.</li>
+<li>Klick, scharf: Totenkopf, jetzt passt der Melder auf.</li>
+<li>Klick, Bewegung: Alarm, 30 Sekunden Sirene.</li>
+<li>Klick, richtige PIN oder Karte: wieder unscharf. Ohne Eingabe bleibt die Anlage nach dem Alarm scharf.</li>
+<li>Klick, Admin-Menü: mit Taste A und der Admin-PIN, da verwaltet man die Karten.</li>
 </ul>
-<p>Außerdem: Drei falsche Eingaben hintereinander lösen sofort Alarm aus, auch wenn die Anlage gerade unscharf war.</p>
+<p>Und: Drei falsche Eingaben hintereinander lösen sofort Alarm aus.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 7 Rückmeldungen -->
-    <section class="slide" data-scene="feedback" data-shade="left" data-kap="3" data-kapname="Funktionsbeschreibung" data-who="Jan" data-sec="funktion" data-min="0.6" data-title="Rückmeldungen">
-      <div class="in col">
-        <h1>Symbole und Töne</h1>
-        <table class="t">
-          <tr><th>Ereignis</th><th>Display</th><th>Ton</th></tr>
-          <tr><td>Taste</td><td><code>*</code></td><td>Klick</td></tr>
-          <tr><td>PIN richtig</td><td>neues Symbol</td><td>hell, doppelt</td></tr>
-          <tr><td>PIN falsch</td><td>Kreuz</td><td>Brummen, 2 s</td></tr>
-          <tr><td>Verzögerung</td><td>Countdown</td><td>Piep pro Sekunde</td></tr>
-          <tr><td>Alarm</td><td>blinkt</td><td>Sirene</td></tr>
-        </table>
-        <div class="sounds">
-          <button class="snd" data-sound="ok"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>OK</button>
-          <button class="snd" data-sound="error"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Fehler</button>
-          <button class="snd" data-sound="beep"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Piep</button>
-          <button class="snd" data-sound="siren"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Sirene</button>
-        </div>
-      </div>
-      <aside class="notes">
-<p>Das Display zeigt absichtlich keinen Text, nur Symbole. Man soll im Vorbeigehen sehen, was los ist.</p>
-<p>Zu jeder Aktion gibt es einen eigenen Ton. Mit den Buttons können wir sie abspielen. Die Frequenzen sind dieselben wie in unserer Firmware, der echte Buzzer klingt aber rauer als die Lautsprecher hier.</p>
-<ul>
-<li>OK: zwei helle Töne hintereinander.</li>
-<li>Fehler: tiefes Brummen, 2 Sekunden lang.</li>
-<li>Piep: einmal pro Sekunde während der Ausgangsverzögerung.</li>
-<li>Sirene: geht schnell hoch und runter. Hier nur 3 Sekunden, echt sind es 30.</li>
-</ul>
-<p>Die PIN erscheint beim Tippen nur als Sternchen. Eine halb getippte PIN verschwindet nach 10 Sekunden von selbst.</p>
-      </aside>
-    </section>
-
-    <!-- ===================================================== 8 Bauteile -->
-    <section class="slide" data-scene="parts-0" data-shade="left" data-kap="4" data-kapname="Verwendete Bauteile" data-who="Hugo" data-sec="aufbau" data-min="0.9" data-title="Bauteile">
+    <!-- ===================================================== 7 Bauteile -->
+    <section class="slide" data-scene="parts-all" data-shade="left" data-kap="4" data-kapname="Verwendete Bauteile" data-who="Hugo" data-sec="aufbau" data-min="0.8" data-title="Bauteile">
       <div class="in col narrow">
         <h1>Bauteile</h1>
-        <ul class="list dim-past">
-          <li class="step shown" data-scene="parts-1"><b>Arduino Uno R3</b>, 2 KB SRAM</li>
-          <li class="step" data-scene="parts-2"><b>Keypad</b> 4x4</li>
-          <li class="step" data-scene="parts-3"><b>OLED</b> 1,3", SH1106</li>
-          <li class="step" data-scene="parts-4"><b>RFID-Leser</b> RC522, 3,3 V</li>
-          <li class="step" data-scene="parts-5"><b>Bewegungsmelder</b> HC-SR501</li>
-          <li class="step" data-scene="parts-6"><b>Passiver Buzzer</b></li>
-          <li class="step" data-scene="parts-7"><b>Mini-Breadboard</b>, 9-V-Block</li>
+        <ul class="list">
+          <li><b>Arduino Uno R3</b>, 2 KB SRAM</li>
+          <li><b>Keypad</b> 4x4</li>
+          <li><b>OLED</b> 1,3", SH1106</li>
+          <li><b>RFID-Leser</b> RC522, 3,3 V</li>
+          <li><b>Bewegungsmelder</b> HC-SR501</li>
+          <li><b>Passiver Buzzer</b></li>
+          <li><b>Mini-Breadboard</b>, 9-V-Block</li>
         </ul>
       </div>
       <aside class="notes">
-<p>Pro Klick fliegt ein Bauteil ins Bild.</p>
+<p>Das sind alle Bauteile, rechts im Modell beschriftet.</p>
 <ul>
-<li>Arduino Uno: das Gehirn. Verbaut ist ein Elegoo UNO R3, der ist baugleich zum Original. Prozessor ATmega328P mit 16 MHz, 32 KB Flash für das Programm, nur 2 KB Arbeitsspeicher und 1 KB EEPROM. Die 2 KB werden später noch ein Thema.</li>
-<li>Keypad: Folientastatur mit 16 Tasten und 8 Anschlüssen.</li>
-<li>OLED: 1,3 Zoll, 128 mal 64 Pixel. Der Controller heißt SH1106, dazu später mehr.</li>
-<li>RFID-Leser RC522: liest die Kennung, also die UID, von Karten und Schlüsselanhängern. Funkt auf 13,56 MHz und läuft nur mit 3,3 Volt.</li>
-<li>Bewegungsmelder HC-SR501: ein PIR-Sensor, der auf Wärmebewegung reagiert, zum Beispiel einen Menschen. Bei Bewegung gibt er HIGH aus.</li>
-<li>Passiver Buzzer: Er braucht ein Rechtecksignal vom Arduino und kann dadurch jede Tonhöhe spielen. Ein aktiver Buzzer kann nur einen festen Ton, damit wäre keine Sirene möglich.</li>
-<li>Mini-Breadboard und 9-Volt-Block: für die Stromverteilung im Gehäuse.</li>
+<li>Arduino Uno: das Gehirn. Er hat nur 2 KB Arbeitsspeicher, das wird später noch ein Thema.</li>
+<li>Keypad: 16 Tasten, aber nur 8 Anschlüsse.</li>
+<li>OLED-Display: 128 mal 64 Pixel, mit dem Controller SH1106.</li>
+<li>RFID-Leser RC522: liest die Nummer von Karten und läuft nur mit 3,3 Volt.</li>
+<li>Bewegungsmelder HC-SR501: reagiert auf Wärme, die sich bewegt, also auf Menschen.</li>
+<li>Passiver Buzzer: kann jede Tonhöhe spielen. Nur deshalb ist eine Sirene möglich.</li>
+<li>Mini-Breadboard und 9-Volt-Block: für den Strom im Gehäuse.</li>
 </ul>
       </aside>
     </section>
 
-    <!-- ===================================================== 9 Pins -->
-    <section class="slide" data-scene="pins-all" data-shade="left" data-kap="5" data-kapname="Aufbau und Schaltplan" data-who="Hugo" data-sec="aufbau" data-min="1.1" data-title="Pin-Zuordnung">
+    <!-- ===================================================== 8 Pins -->
+    <section class="slide" data-scene="pins-run" data-shade="left" data-kap="5" data-kapname="Aufbau und Schaltplan" data-who="Hugo" data-sec="aufbau" data-min="0.9" data-title="Pin-Zuordnung">
       <div class="in col">
         <h1>Pin-Zuordnung</h1>
         <table class="t">
           <tr><th>Bauteil</th><th>Pins</th><th>Bus</th></tr>
-          <tr class="step shown" data-scene="pins-kp"><td>Keypad</td><td>D2 bis D9</td><td>Matrix</td></tr>
-          <tr class="step" data-scene="pins-i2c"><td>OLED</td><td><b>A4</b>, <b>A5</b></td><td>I²C, fest</td></tr>
-          <tr class="step" data-scene="pins-spi"><td>RC522</td><td><b>D11</b>, <b>D12</b>, <b>D13</b></td><td>SPI, fest</td></tr>
-          <tr class="step" data-scene="pins-spi2"><td>RC522</td><td>A0, A1, <b>3,3 V</b></td><td>SS, RST</td></tr>
-          <tr class="step" data-scene="pins-io"><td>Melder, Buzzer</td><td>A2, D10</td><td>digital</td></tr>
+          <tr><td>Keypad</td><td>D2 bis D9</td><td>Matrix</td></tr>
+          <tr><td>OLED</td><td><b>A4</b>, <b>A5</b></td><td>I²C, fest</td></tr>
+          <tr><td>RC522</td><td><b>D11</b>, <b>D12</b>, <b>D13</b></td><td>SPI, fest</td></tr>
+          <tr><td>RC522</td><td>A0, A1, <b>3,3 V</b></td><td>SS, RST</td></tr>
+          <tr><td>Melder, Buzzer</td><td>A2, D10</td><td>digital</td></tr>
         </table>
-        <ul class="list tight step"><li>Frei: nur A3, D0/D1</li></ul>
+        <ul class="list tight"><li>Frei: nur A3, D0/D1</li></ul>
         <div class="schem step" data-scene="pins-schem"><img src="img/schaltplan.jpg" alt="Schaltplan aus Cirkit Designer: Uno mit Keypad, OLED, RC522, Buzzer, Bewegungsmelder und 9-V-Batterie"></div>
       </div>
       <aside class="notes">
-<p>So hängt alles am Uno. Pro Klick kommen die Kabel einer Gruppe dazu, und die Signale laufen im Modell über die Leitungen.</p>
+<p>So hängt alles am Uno. Im Modell laufen die Signale über die Leitungen.</p>
 <ul>
-<li>Keypad: braucht 8 Pins, D2 bis D9. Vier für die Reihen, vier für die Spalten. Wie das Abfragen funktioniert, zeigt Hugo beim Code.</li>
-<li>OLED über I²C: Das ist ein Bus mit nur zwei Leitungen, Daten (SDA) und Takt (SCL). Beim Uno liegen die fest auf A4 und A5, die kann man nicht frei wählen.</li>
-<li>RFID-Leser über SPI: schneller als I²C und mit getrennten Leitungen für hin (MOSI) und zurück (MISO) plus Takt (SCK). Die liegen beim Uno fest auf D11, D12 und D13.</li>
-<li>Dazu SS auf A0, damit wählt der Uno den Leser aus, und RST auf A1 zum Neustarten. Strom bekommt der Leser von 3,3 Volt.</li>
+<li>Das Keypad braucht 8 Pins, D2 bis D9.</li>
+<li>Das Display hängt am I²C-Bus, das sind nur zwei Leitungen. Die liegen beim Uno fest auf A4 und A5.</li>
+<li>Der Kartenleser hängt am SPI-Bus, fest auf D11 bis D13. Dazu A0 und A1 und die 3,3 Volt.</li>
 <li>Bewegungsmelder auf A2, Buzzer auf D10.</li>
 </ul>
-<p>Damit ist der Uno fast voll. Frei sind nur noch A3 und D0/D1, und D0/D1 brauchen wir für den Upload und den seriellen Monitor.</p>
-<p>Letzter Klick: der Schaltplan, gezeichnet mit Cirkit Designer. Der zeigt den ersten Aufbau auf dem großen Breadboard.</p>
+<p>Damit ist der Uno fast voll, frei ist nur noch A3. D0 und D1 brauchen wir zum Hochladen.</p>
+<p>Klick: der Schaltplan aus Cirkit Designer, vom ersten Aufbau auf dem großen Breadboard.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 10 Strom -->
-    <section class="slide" data-scene="power" data-shade="left" data-kap="5" data-kapname="Aufbau und Schaltplan" data-who="Hugo" data-sec="aufbau" data-min="0.6" data-title="Stromversorgung">
-      <div class="in col">
-        <h1>Stromversorgung</h1>
-        <ul class="list tight">
-          <li>9-V-Block an <b>VIN</b>, im Gehäuse</li>
-          <li>VIN ohne Verpolungsschutz</li>
-          <li>Laufzeit geschätzt: 3 bis 5 h</li>
-          <li>Vorführung über USB</li>
-        </ul>
-        <table class="t">
-          <tr><th>Spalte</th><th>Netz</th><th>für</th></tr>
-          <tr><td>13</td><td>+5 V</td><td>OLED, Buzzer, Melder</td></tr>
-          <tr><td>15</td><td>GND</td><td>alle Massen</td></tr>
-          <tr><td>17</td><td>+9 V</td><td>Batterie zu VIN</td></tr>
-        </table>
-      </div>
-      <aside class="notes">
-<p>Geplant war ein 9-Volt-Block im Gehäuse, angeschlossen an den Pin VIN. Den Hohlstecker haben wir nicht genommen, weil Stecker und Batterie dann außen am Gehäuse gehangen hätten.</p>
-<p>Der Spannungsregler auf dem Uno macht aus den 9 Volt die 5 Volt für alle Module. Der RFID-Leser bekommt 3,3 Volt vom Uno.</p>
-<p>Wichtig: VIN hat keinen Verpolungsschutz, die Schutzdiode sitzt nur hinter dem Hohlstecker. Plus und Minus vertauscht heißt Uno kaputt.</p>
-<p>Verteilt wird über das Mini-Breadboard. Spalte 13 ist 5 Volt, Spalte 15 Masse, Spalte 17 die 9 Volt von der Batterie zum VIN. Signale gehen alle direkt an den Uno.</p>
-<p>Ehrlich gesagt: Wir hatten keine Batterie. Die Laufzeit von 3 bis 5 Stunden ist geschätzt, die Schaltung zieht etwa 100 mA und ein 9-Volt-Block hat 400 bis 500 mAh. Heute läuft das Gerät über USB.</p>
-      </aside>
-    </section>
-
-    <!-- ===================================================== 11 echter Aufbau -->
-    <section class="slide" data-scene="real" data-shade="wide" data-kap="5" data-kapname="Aufbau und Schaltplan" data-who="Hugo" data-sec="aufbau" data-min="0.5" data-title="Der echte Aufbau">
+    <!-- ===================================================== 9 echter Aufbau -->
+    <section class="slide" data-scene="real" data-shade="wide" data-kap="5" data-kapname="Aufbau und Schaltplan" data-who="Hugo" data-sec="aufbau" data-min="0.4" data-title="Der echte Aufbau">
       <div class="in wide">
         <h1>Der echte Aufbau</h1>
         <div class="photos" style="grid-template-columns: 470px 470px; height: 680px">
@@ -316,33 +257,37 @@
         </div>
       </div>
       <aside class="notes">
-<p>So sieht das in echt aus.</p>
-<p>Links unser erster Versuchsaufbau auf dem großen Breadboard, da war der RFID-Leser noch nicht dabei. In der Mitte das Bedienteil offen: im Deckel Display, RFID-Leser und Buzzer, im Rückteil der Uno und das orange Mini-Breadboard. Rechts das Gleiche im 3D-Modell, so kann man es mit dem Steckplan vergleichen.</p>
+<p>So sieht das in echt aus. Links unser erster Versuchsaufbau auf dem großen Breadboard, noch ohne Kartenleser. In der Mitte das Bedienteil offen: im Deckel Display, Kartenleser und Buzzer, im Rückteil der Uno und das Mini-Breadboard. Rechts dasselbe als 3D-Modell.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 12 Gehäuse -->
-    <section class="slide" data-scene="case-0" data-shade="left" data-kap="5" data-kapname="Aufbau und Schaltplan" data-who="Hugo" data-sec="aufbau" data-min="0.8" data-title="Gehäuse">
+    <!-- ===================================================== 10 Gehäuse -->
+    <section class="slide" data-scene="case-4" data-shade="left" data-kap="5" data-kapname="Aufbau und Schaltplan" data-who="Hugo" data-sec="aufbau" data-min="0.8" data-title="Gehäuse">
       <div class="in col narrow">
         <h1>Gehäuse</h1>
         <ul class="list">
-          <li class="step shown" data-scene="case-1">5 Druckteile, PLA, OpenSCAD</li>
-          <li class="step" data-scene="case-2">Bedienteil: alle Module außer Melder</li>
-          <li class="step" data-scene="case-3">RFID liest durch 2,4 mm Kunststoff</li>
-          <li class="step" data-scene="case-4">Sensorteil: 60°-Keil, 3-adriges Kabel</li>
+          <li>5 Druckteile, PLA, OpenSCAD</li>
+          <li>RFID liest durch 2,4 mm Kunststoff</li>
+          <li>9-V-Block innen an <b>VIN</b></li>
+          <li>Sensorteil: 60°-Keil, 3-adriges Kabel</li>
         </ul>
       </div>
       <aside class="notes">
-<p>Das Gehäuse besteht aus fünf Druckteilen aus PLA: Rückteil und Frontplatte fürs Bedienteil, Rückteil, Deckel und Keil fürs Sensorteil. Geplant haben wir es zusammen mit Claude Code in OpenSCAD. Da beschreibt man das Modell mit Code statt mit der Maus, Maße lassen sich so leicht ändern.</p>
-<p>Klick für Klick: Die Module gehen ins Rückteil, dann schließt sich der Deckel. Im Bedienteil steckt alles außer dem Bewegungsmelder.</p>
-<p>Der RFID-Leser sitzt hinter der Frontplatte und liest durch 2,4 mm Kunststoff. Auf der Front ist das RFID-Feld markiert, da hält man die Karte hin.</p>
-<p>Zum Schluss das Sensorteil auf seinem Keil, verbunden über das dreiadrige Kabel.</p>
-<p>Die Maße der Module stammen aus Datenblättern. Beim Einbau hat trotzdem alles gepasst. Gedruckt haben wir auf dem Snapmaker Artisan der Schule, mit dem Slicer Luban.</p>
+<p>Das Gehäuse besteht aus fünf Druckteilen aus PLA, geplant mit Claude Code in OpenSCAD. Da beschreibt man das Modell mit Code statt mit der Maus, so lassen sich Maße leicht ändern.</p>
+<p>Im Bedienteil steckt alles außer dem Bewegungsmelder. Der Kartenleser liest durch 2,4 mm Kunststoff, auf der Front ist das Feld markiert.</p>
+<p>Strom soll ein 9-Volt-Block innen im Gehäuse liefern, angeschlossen an den Pin VIN. Heute läuft das Gerät über USB, eine Batterie hatten wir nicht.</p>
+<p>Das Sensorteil sitzt auf einem Keil, warum, zeige ich später.</p>
+<h4>Falls jemand fragt</h4>
+<ul>
+<li><i>Warum VIN und nicht der Hohlstecker?</i> Mit dem Hohlstecker hinge die Batterie außen am Gehäuse. Aber Achtung: VIN hat keinen Verpolungsschutz.</li>
+<li><i>Wie lange hält die Batterie?</i> Geschätzt 3 bis 5 Stunden. Die Schaltung zieht etwa 100 mA, ein 9-Volt-Block hat 400 bis 500 mAh.</li>
+<li><i>Wie ist der Strom verteilt?</i> Über das Mini-Breadboard: Spalte 13 ist 5 Volt, Spalte 15 Masse, Spalte 17 die 9 Volt zum VIN.</li>
+</ul>
       </aside>
     </section>
 
-    <!-- ===================================================== 13 Sourcecode -->
-    <section class="slide" data-scene="source" data-shade="left" data-kap="6" data-kapname="Sourcecode" data-who="Jan" data-sec="code" data-min="0.3" data-title="Sourcecode">
+    <!-- ===================================================== 11 Sourcecode -->
+    <section class="slide" data-scene="source" data-shade="left" data-kap="6" data-kapname="Sourcecode" data-who="Jan" data-sec="code" data-min="0.7" data-title="Sourcecode">
       <div class="in col">
         <h1>Sourcecode</h1>
         <table class="t">
@@ -358,15 +303,14 @@
         </ul>
       </div>
       <aside class="notes">
-<p>Jetzt zum Code. Wir haben vier Sketches. Ein Sketch ist bei Arduino einfach ein Programm.</p>
-<p>Die eigentliche Firmware ist <code>alarm_system</code>, gut 1000 Zeilen. Die drei anderen sind Tests: <code>hardware_test</code> prüft jedes Bauteil einzeln, <code>display_test</code> nur das Display und <code>rfid_test</code> nur den Kartenleser. Wie beim Auto in der Werkstatt: Erst jedes Teil einzeln prüfen, dann alles zusammen. So haben wir Fehler schneller gefunden.</p>
-<p>Dazu kommen Bibliotheken, also fertiger Code von anderen. Das ist wie beim Hausbau mit Fertigteilen: Wir sagen dem Display nur „zeichne ein Herz“ und müssen nicht wissen, wie jedes einzelne Pixel übertragen wird. Adafruit SH110X und GFX sind fürs Display, MFRC522 für den Kartenleser. Wire, SPI und EEPROM sind bei der Arduino IDE schon dabei.</p>
-<p>Der komplette Code liegt in unserem Repository. Dort stehen nur Beispiel-PINs, 1234 und 0000. Die echten tragen wir nur lokal ein, bevor wir hochladen.</p>
+<p>Jetzt zum Code. Ein Sketch ist bei Arduino ein Programm. Die eigentliche Firmware ist <code>alarm_system</code>, gut 1000 Zeilen. Die drei anderen sind Tests für einzelne Bauteile, damit haben wir Fehler eingegrenzt.</p>
+<p>Dazu kommen Bibliotheken, also fertiger Code von anderen. Wie Fertigteile beim Hausbau: Wir sagen dem Display nur „zeichne ein Herz“ und müssen nicht jedes Pixel selbst übertragen.</p>
+<p>Alles liegt im Repository, dort nur mit Beispiel-PINs.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 14 loop -->
-    <section class="slide" data-scene="loop" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.6" data-title="Programmablauf">
+    <!-- ===================================================== 12 loop -->
+    <section class="slide" data-scene="loop" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="1.0" data-title="Programmablauf">
       <div class="in col">
         <h1>Nichts darf blockieren</h1>
 <pre class="code" style="font-size:22px">void loop() {
@@ -389,13 +333,11 @@
       </div>
       <aside class="notes">
 <h4>Vergleich</h4>
-<p>Der Arduino arbeitet wie ein Wachmann auf Rundgang. Er geht immer dieselbe Runde ab: Tastenfeld, Kartenleser, Bewegungsmelder, Uhr, Lautsprecher, Display. An jeder Station schaut er nur kurz, ob etwas los ist, und geht weiter. Diese Runde schafft er tausende Male pro Sekunde.</p>
+<p>Der Arduino arbeitet wie ein Wachmann auf Rundgang: Tastenfeld, Kartenleser, Melder, Uhr, Lautsprecher, Display. Überall schaut er nur kurz nach und geht weiter, tausende Male pro Sekunde.</p>
 <h4>So erklärt ihr es</h4>
-<p>Das ist das Herz des Programms, die Funktion <code>loop()</code>. Sie läuft endlos, immer wieder von oben nach unten. Jede Zeile ist eine Station auf dem Rundgang.</p>
-<p>Die wichtigste Regel: Der Wachmann darf nirgends stehen bleiben. Würde er 30 Sekunden neben der Sirene warten, bis sie fertig ist, würde er in der Zeit niemanden bemerken, der die PIN eintippt. Man könnte den Alarm nicht ausschalten.</p>
-<p>Deshalb warten wir nie, sondern schauen auf die Uhr. Wie beim Nudelnkochen: Man stellt sich nicht zehn Minuten vor den Topf, sondern schaut zwischendurch auf die Uhr und macht nebenbei etwas anderes.</p>
-<p>Oben gibt es eine Abzweigung: Im Admin-Menü bedeuten Tasten und Karten etwas anderes, deshalb gehen sie dort an eigene Funktionen.</p>
-<p>Rechts im Modell: Gehäuse durchsichtig, alle Signale laufen gleichzeitig. Genau das schafft der Arduino, weil er nirgends wartet.</p>
+<p>Das ist <code>loop()</code>, das Herz des Programms. Sie läuft endlos, jede Zeile ist eine Station auf dem Rundgang.</p>
+<p>Die wichtigste Regel: nirgends stehen bleiben. Würde der Arduino 30 Sekunden auf die Sirene warten, könnte in der Zeit niemand den Alarm ausschalten. Deshalb schauen wir nur auf die Uhr, wie beim Nudelnkochen: Man steht nicht zehn Minuten vor dem Topf, man schaut zwischendurch auf die Uhr.</p>
+<p>So entsteht auch die Sirene: Bei jedem Rundgang wird nur kurz die Tonhöhe nachgestellt.</p>
 <h4>Zum Nachschlagen: Zeile für Zeile</h4>
 <p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
@@ -410,12 +352,13 @@
 <h4>Falls jemand fragt</h4>
 <ul>
 <li><i>Warum keine Interrupts?</i> Brauchen wir nicht. Der Rundgang ist so schnell, dass jede Eingabe sofort bemerkt wird.</li>
+<li><i>Wie klingt die Sirene genau?</i> Wie ein Martinshorn: in einer Viertelsekunde von 2500 auf 3700 Hz hoch, in der nächsten wieder runter. <code>updateSound()</code> rechnet bei jedem Rundgang aus der Uhrzeit die passende Tonhöhe aus. Der Fehlerton ist 2 Sekunden lang ein raues Brummen zwischen 95 und 135 Hz, der OK-Ton zwei helle Töne.</li>
 <li><i>Was passiert, wenn <code>millis()</code> überläuft?</i> Nach etwa 49 Tagen fängt die Uhr wieder bei 0 an. Unsere Zeitrechnung kommt damit klar, das steht auf der nächsten Folie.</li>
 </ul>
       </aside>
     </section>
 
-    <!-- ===================================================== 15 Zustandsautomat -->
+    <!-- ===================================================== 13 Zustandsautomat -->
     <section class="slide" data-scene="fsm" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.7" data-title="Zustandsautomat">
       <div class="in col">
         <h1>Zustandsautomat</h1>
@@ -438,11 +381,10 @@ void updateState() {
       </div>
       <aside class="notes">
 <h4>Vergleich</h4>
-<p>Eine Ampel ist immer genau rot, gelb oder grün, nie zwei Farben gleichzeitig. Und sie weiß, wann sie umschalten muss. Unsere Anlage funktioniert genauso, nur mit fünf Zuständen: unscharf, Ausgangsverzögerung, scharf, Alarm und Admin-Menü.</p>
+<p>Wie eine Ampel: immer genau ein Zustand, nie zwei gleichzeitig. Bei uns sind es fünf.</p>
 <h4>So erklärt ihr es</h4>
-<p>Eine Variable namens <code>state</code> merkt sich, in welchem Zustand wir gerade sind. Je nach Zustand reagiert die Anlage anders: Bewegung im Zustand unscharf ist egal, im Zustand scharf löst sie Alarm aus.</p>
-<p>Umgeschaltet wird immer über <code>setState()</code>. Dabei drücken wir sozusagen eine Stoppuhr und merken uns die Startzeit. Bei jedem Rundgang schaut <code>updateState()</code> auf diese Stoppuhr: Läuft der Alarm schon 30 Sekunden? Dann ist er vorbei.</p>
-<p>Und dann geht die Anlage wieder auf scharf, nicht auf unscharf. Wie ein Rauchmelder, der nach dem Piepen weiter aufpasst. Sonst müsste ein Einbrecher nur 30 Sekunden warten und wäre danach drin.</p>
+<p>Die Variable <code>state</code> merkt sich, in welchem Zustand wir sind. Umgeschaltet wird immer über <code>setState()</code>, dabei startet sozusagen eine Stoppuhr.</p>
+<p>Bei jedem Rundgang schaut <code>updateState()</code> auf diese Stoppuhr: Läuft der Alarm schon 30 Sekunden? Dann ist er vorbei. Und die Anlage geht wieder auf scharf, nicht auf unscharf. Sonst müsste ein Einbrecher nur kurz warten.</p>
 <h4>Zum Nachschlagen: Zeile für Zeile</h4>
 <p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
@@ -463,7 +405,7 @@ void updateState() {
       </aside>
     </section>
 
-    <!-- ===================================================== 16 Zugriff -->
+    <!-- ===================================================== 14 Zugriff -->
     <section class="slide" data-scene="access" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.7" data-title="Zugriff">
       <div class="in col">
         <h1 class="sm">Zugriff erlaubt oder verweigert</h1>
@@ -487,11 +429,10 @@ void updateState() {
       </div>
       <aside class="notes">
 <h4>Vergleich</h4>
-<p>Das kennt jeder vom Geldautomaten: Dreimal die falsche PIN, dann ist Schluss. Bei uns ist es genauso, nur dass dann die Sirene losgeht.</p>
+<p>Wie am Geldautomaten: dreimal falsch, dann ist Schluss. Bei uns geht dann die Sirene an.</p>
 <h4>So erklärt ihr es</h4>
-<p>Egal ob jemand eine PIN tippt oder eine Karte hinhält: Am Ende landet alles bei denselben zwei Funktionen, wie beim selben Türsteher. <code>accessGranted()</code> heißt „darf rein“, <code>accessDenied()</code> heißt „abgelehnt“. Dadurch gelten für PIN und Karte garantiert dieselben Regeln.</p>
-<p>Auf der Folie steht <code>accessDenied()</code>. Außerhalb des Alarms zählt sie die Fehlversuche mit, wie eine Strichliste. Beim ersten und zweiten gibt es nur den Fehlerton, beim dritten den Alarm.</p>
-<p>Läuft der Alarm schon, passiert bei einer falschen Eingabe nur eins: Die Stoppuhr springt zurück auf volle 30 Sekunden. Kein Fehlerton, die Sirene läuft weiter. Wer im Alarm wild Codes ausprobiert, macht ihn also nur länger.</p>
+<p>PIN und Karte landen in denselben zwei Funktionen: <code>accessGranted()</code> für richtig, <code>accessDenied()</code> für falsch. So gelten für beide dieselben Regeln.</p>
+<p><code>accessDenied()</code> zählt die Fehlversuche mit, beim dritten gibt es Alarm. Läuft der Alarm schon, springt die Stoppuhr bei jeder falschen Eingabe zurück auf 30 Sekunden. Raten macht den Alarm also nur länger.</p>
 <h4>Zum Nachschlagen: Zeile für Zeile</h4>
 <p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
@@ -512,55 +453,8 @@ void updateState() {
       </aside>
     </section>
 
-    <!-- ===================================================== 17 Töne -->
-    <section class="slide" data-scene="sound" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.6" data-title="Töne ohne Warten">
-      <div class="in col">
-        <h1>Töne ohne Warten</h1>
-<pre class="code" style="font-size:21px">case SOUND_ALARM: {
-  unsigned long phase = t % 500UL;              // 500 ms
-  unsigned long step  = (phase % 250UL) / 10UL; // 0..24
-  int freq = (phase &lt; 250UL) ? (2500 + (int)step * 50)
-                             : (3700 - (int)step * 50);
-  setFreq(freq);
-  break;
-}</pre>
-        <svg class="chart" viewBox="0 0 820 170" style="height:140px">
-          <line class="ax" x1="90" y1="150" x2="810" y2="150"/>
-          <line class="ax" x1="90" y1="10" x2="90" y2="150"/>
-          <text x="0" y="26">3700 Hz</text><text x="0" y="148">2500 Hz</text>
-          <path class="ln" d="M90 140 L 172 20 L 254 140 L 336 20 L 418 140 L 500 20 L 582 140 L 664 20 L 746 140"/>
-        </svg>
-        <div class="vgl"><b>Vergleich</b><span>Wie ein Martinshorn: hoch, runter, hoch, runter. Zweimal pro Sekunde.</span></div>
-        <div class="sounds">
-          <button class="snd" data-sound="siren"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Sirene</button>
-          <button class="snd" data-sound="error"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Fehlerton</button>
-        </div>
-      </div>
-      <aside class="notes">
-<h4>Vergleich</h4>
-<p>Die Sirene klingt wie ein Martinshorn: Der Ton geht hoch und wieder runter, zweimal pro Sekunde. Das ist die Zickzack-Kurve auf der Folie. Am besten einmal auf „Sirene“ klicken.</p>
-<h4>So erklärt ihr es</h4>
-<p>Unser Buzzer funktioniert wie eine Gitarrensaite: Je schneller er schwingt, desto höher der Ton. Der Arduino gibt ihm den Takt vor, bei der Sirene zwischen 2500 und 3700 Schwingungen pro Sekunde. In diesem Bereich ist der Buzzer am lautesten.</p>
-<p>Wichtig ist wieder: Wir spielen die Sirene nicht am Stück ab und warten, bis sie fertig ist. Bei jedem Rundgang schaut die Firmware auf die Uhr und rechnet aus, wo auf der Zickzack-Kurve wir gerade sind. Daraus ergibt sich die Tonhöhe für diesen Moment. Dazwischen bleibt Zeit für Tastenfeld und Kartenleser.</p>
-<p>Der Fehlerton dagegen ist absichtlich tief und rau: 2 Sekunden lang, schnell wechselnd zwischen 95 und 135 Hz. Der OK-Ton ist zwei helle Töne nacheinander, 1568 und 2093 Hz.</p>
-<h4>Zum Nachschlagen: Zeile für Zeile</h4>
-<p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
-<ul>
-<li><code>t</code> ist die Zeit in Millisekunden, seit der Ton angefangen hat.</li>
-<li><code>phase = t % 500UL</code>: <code>%</code> ist der Rest beim Teilen. Das wirkt wie ein Uhrzeiger: Er zählt von 0 bis 499 und fängt dann wieder bei 0 an, so wie der Minutenzeiger nach 60 Minuten. Ein Durchgang dauert eine halbe Sekunde. <code>UL</code> heißt nur, dass mit großen Ganzzahlen gerechnet wird.</li>
-<li><code>step = (phase % 250UL) / 10UL</code>: Innerhalb jeder Viertelsekunde eine Stufe von 0 bis 24, alle 10 ms eine Stufe weiter. Wie Treppenstufen.</li>
-<li><code>(phase &lt; 250UL) ? ... : ...</code>: Kurzform für wenn/sonst. Erste Viertelsekunde: <code>2500 + step * 50</code>, der Ton steigt. Zweite: <code>3700 - step * 50</code>, er fällt.</li>
-<li><code>setFreq(freq)</code>: Gibt die neue Tonhöhe nur weiter, wenn sie sich wirklich geändert hat. Sonst würde der Ton bei jedem Rundgang neu starten und knacken.</li>
-</ul>
-<h4>Falls jemand fragt</h4>
-<ul>
-<li><i>Warum kann nur ein Ton gleichzeitig laufen?</i> Ein Buzzer, ein Pin, eine Tonhöhe. Wie eine Flöte: Die spielt auch nur einen Ton auf einmal. Das war auch die Ursache für den Fehler, den ich gleich bei den Herausforderungen zeige.</li>
-</ul>
-      </aside>
-    </section>
-
-    <!-- ===================================================== 18 Keypad -->
-    <section class="slide" data-scene="keypad" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Hugo" data-sec="code" data-min="0.7" data-title="Tastenfeld abfragen">
+    <!-- ===================================================== 15 Keypad -->
+    <section class="slide" data-scene="keypad" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Hugo" data-sec="code" data-min="0.8" data-title="Tastenfeld abfragen">
       <div class="in" style="width:1010px">
         <h1>Tastenfeld selbst abfragen</h1>
         <div class="codegrid">
@@ -591,11 +485,10 @@ void updateState() {
       </div>
       <aside class="notes">
 <h4>Vergleich</h4>
-<p>Das Tastenfeld funktioniert wie Schiffe versenken. Die 16 Tasten liegen in einem Gitter aus 4 Reihen und 4 Spalten. Wir rufen Spalte für Spalte auf und schauen, in welcher Reihe es einen Treffer gibt. Spalte 2, Reihe 2: Treffer, das ist die 5.</p>
+<p>Wie Schiffe versenken: Die 16 Tasten liegen in einem Gitter aus 4 Reihen und 4 Spalten. Spalte 2, Reihe 2: Treffer, das ist die 5.</p>
 <h4>So erklärt ihr es</h4>
-<p>16 Tasten, aber nur 8 Leitungen: 4 für die Reihen, 4 für die Spalten. Drückt man eine Taste, verbindet sie ihre Reihe mit ihrer Spalte, wie eine kleine Brücke.</p>
-<p>Die Reihen stehen normal auf HIGH, also „an“. Jetzt ziehen wir eine Spalte nach der anderen auf LOW, also „aus“, und lesen dabei alle Reihen. Ist irgendwo eine Taste gedrückt, zieht die Brücke ihre Reihe mit auf LOW. Daran erkennen wir die Kreuzung. Rechts in der Tabelle und im Modell seht ihr, wie die Spalten durchlaufen, gedrückt ist gerade die 5.</p>
-<p>Für sowas gibt es eine fertige Keypad-Bibliothek. Die wäre aber wie ein ganzer Werkzeugkoffer, von dem wir nur einen Schraubenzieher brauchen, und der Koffer hätte rund 120 Byte von unserem knappen Arbeitsspeicher belegt. Deshalb haben wir die paar Zeilen selbst geschrieben.</p>
+<p>Wir schalten eine Spalte nach der anderen ein und schauen, in welcher Reihe dabei etwas ankommt. Eine gedrückte Taste verbindet ihre Reihe mit ihrer Spalte, so finden wir die Kreuzung. In der Tabelle seht ihr die Spalten durchlaufen.</p>
+<p>Eine fertige Bibliothek hätte rund 120 Byte von unserem knappen Speicher gekostet. Deshalb haben wir die paar Zeilen selbst geschrieben.</p>
 <h4>Zum Nachschlagen: Zeile für Zeile</h4>
 <p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
@@ -619,8 +512,8 @@ void updateState() {
       </aside>
     </section>
 
-    <!-- ===================================================== 19 Bewegung -->
-    <section class="slide" data-scene="motion" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Hugo" data-sec="code" data-min="0.4" data-title="Bewegung erkennen">
+    <!-- ===================================================== 16 Bewegung -->
+    <section class="slide" data-scene="motion" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Hugo" data-sec="code" data-min="0.6" data-title="Bewegung erkennen">
       <div class="in col">
         <h1>Bewegung erkennen</h1>
 <pre class="code" style="font-size:22px" data-hl="5">void handleMotion() {
@@ -640,10 +533,9 @@ void updateState() {
       </div>
       <aside class="notes">
 <h4>Vergleich</h4>
-<p>Denkt an die Glocke an einer Ladentür. Sie bimmelt einmal, wenn jemand reinkommt. Sie bimmelt nicht die ganze Zeit, solange der Kunde im Laden steht. Genau so reagiert unsere Anlage auf den Bewegungsmelder.</p>
+<p>Wie die Glocke an der Ladentür: Sie bimmelt einmal beim Reinkommen, nicht die ganze Zeit, die jemand im Laden steht.</p>
 <h4>So erklärt ihr es</h4>
-<p>Der Bewegungsmelder meldet „Bewegung“, solange er etwas sieht. Das kann ein paar Sekunden dauern. Würden wir bei jedem Rundgang Alarm auslösen, solange er Bewegung meldet, würde der Alarm tausendmal pro Sekunde neu starten.</p>
-<p>Deshalb merken wir uns, was der Sensor beim letzten Rundgang gemeldet hat. Nur wenn es vorher ruhig war und jetzt Bewegung ist, also genau im Moment, in dem die Tür aufgeht, gibt es Alarm. Fachlich heißt das steigende Flanke. Und das Ganze nur im Zustand scharf.</p>
+<p>Der Melder meldet Bewegung, solange er etwas sieht, oft ein paar Sekunden. Wir merken uns deshalb, was er beim letzten Rundgang gemeldet hat. Alarm gibt es nur in dem Moment, in dem Bewegung neu anfängt, und nur im Zustand scharf.</p>
 <h4>Zum Nachschlagen: Zeile für Zeile</h4>
 <p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
@@ -656,8 +548,8 @@ void updateState() {
       </aside>
     </section>
 
-    <!-- ===================================================== 20 RFID + EEPROM -->
-    <section class="slide" data-scene="rfid" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Hugo" data-sec="code" data-min="0.7" data-title="RFID und EEPROM">
+    <!-- ===================================================== 17 RFID + EEPROM -->
+    <section class="slide" data-scene="rfid" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Hugo" data-sec="code" data-min="0.9" data-title="RFID und EEPROM">
       <div class="in col">
         <h1>Karten lesen und speichern</h1>
 <pre class="code" style="font-size:20px" data-hl="2">bool readNewCardUid() {
@@ -679,11 +571,11 @@ void updateState() {
       </div>
       <aside class="notes">
 <h4>Vergleich</h4>
-<p>Der Arduino hat zwei Arten Speicher. Der Arbeitsspeicher ist wie ein Whiteboard: schnell beschrieben, aber beim Ausschalten weggewischt. Der EEPROM ist wie ein Notizbuch: Was drinsteht, bleibt, auch ohne Strom und auch, wenn wir das Programm neu hochladen. Dort stehen die erlaubten Karten.</p>
+<p>Der Arbeitsspeicher ist wie ein Whiteboard, beim Ausschalten ist alles weg. Der EEPROM ist ein Notizbuch: Die erlaubten Karten bleiben drin, auch ohne Strom.</p>
 <h4>So erklärt ihr es</h4>
-<p>Der Kartenleser ist ein langsamer Gesprächspartner. Fragt man ihn „Ist eine Karte da?“ und es ist keine da, wartet er etwa 25 ms auf eine Antwort. Würden wir ihn bei jedem Rundgang fragen, stünde unser Wachmann ständig herum: Das Tastenfeld wäre träge und die Sirene würde stocken.</p>
-<p>Deshalb fragen wir nur alle 200 ms, also fünfmal pro Sekunde. Das merkt niemand, eine Karte wird trotzdem praktisch sofort erkannt.</p>
-<p>Nach dem Lesen schicken wir die Karte schlafen. Bleibt sie auf dem Leser liegen, schaltet sie die Anlage nicht ständig hin und her. Wie ein Stempel: Einmal abgestempelt, zählt die Karte erst wieder, wenn man sie wegnimmt und neu hinhält.</p>
+<p>Der Kartenleser ist langsam: Ist keine Karte da, wartet er 25 ms auf eine Antwort. Würden wir ihn bei jedem Rundgang fragen, würde alles träge. Deshalb fragen wir nur alle 200 ms, das merkt niemand.</p>
+<p>Nach dem Lesen schicken wir die Karte schlafen, damit eine liegengelassene Karte nicht ständig umschaltet.</p>
+<p>Neue Karten lernen wir direkt am Gerät an, im Admin-Menü mit Taste A und der Admin-PIN. Das zeigen wir gleich in der Demo.</p>
 <h4>Zum Nachschlagen: Zeile für Zeile</h4>
 <p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
@@ -695,83 +587,34 @@ void updateState() {
 </ul>
 <p>PICC ist in der Bibliothek die Karte, PCD der Leser. Die UID ist die feste Nummer der Karte, bei uns 4 Byte.</p>
 <p>Aufbau im EEPROM (1 KB groß): An Adresse 0 steht ein Kennbyte <code>0xA5</code>. Fehlt es, ist der Chip neu, und die Firmware schreibt eine Startliste hinein. An Adresse 1 steht die Anzahl der Karten, höchstens 8, ab Adresse 2 je 4 Byte pro Karte. Geschrieben wird mit <code>EEPROM.update()</code>, das schreibt nur, wenn sich der Wert wirklich ändert. Jede Zelle hält nämlich nur etwa 100 000 Schreibvorgänge aus, wie ein Radiergummi, der irgendwann aufgebraucht ist.</p>
-      </aside>
-    </section>
-
-    <!-- ===================================================== 21 Admin -->
-    <section class="slide" data-scene="admin" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Hugo" data-sec="code" data-min="0.4" data-title="Admin-Menü">
-      <div class="in col narrow">
-        <h1>Admin-Menü</h1>
-        <ol class="steps">
-          <li><kbd class="fn">A</kbd>, Admin-PIN, <kbd class="fn">#</kbd></li>
-          <li class="step shown" data-scene="admin-add"><kbd>1</kbd> Karte anlernen</li>
-          <li class="step" data-scene="admin-list"><kbd>2</kbd> Liste, <kbd class="fn">D</kbd> löscht</li>
-          <li class="step" data-scene="admin"><kbd class="fn">*</kbd> zurück</li>
-        </ol>
-        <div class="vgl"><b>Vergleich</b><span>Wie an der Hotelrezeption: neue Karte anlernen, verlorene Karte löschen. Direkt am Gerät, ohne PC.</span></div>
-        <ul class="list tight">
-          <li>Höchstens 8 Karten</li>
-        </ul>
-      </div>
-      <aside class="notes">
-<p>Welche Karten die Anlage schalten dürfen, legen wir direkt am Gerät fest, ohne PC. Das funktioniert wie an einer Hotelrezeption: Neue Gäste bekommen eine Karte angelernt, eine verlorene Karte wird gelöscht und öffnet danach nichts mehr. Das war eine Anregung unserer Lehrkraft.</p>
+<h4>Falls jemand fragt</h4>
 <ul>
-<li>Im unscharfen Zustand A drücken, Admin-PIN eintippen, mit Raute bestätigen. Das Display zeigt das Menü.</li>
-<li>1: Karte anlernen. Einfach an den Leser halten. Das Display meldet Saved, Known, wenn sie schon drin ist, oder Full.</li>
-<li>2: Liste der Karten. Mit Raute blättern, mit D die angezeigte Karte löschen.</li>
-<li>Stern: zurück oder raus. Nach 20 Sekunden ohne Eingabe schließt das Menü von selbst, wie eine Bildschirmsperre.</li>
+<li><i>Wie funktioniert das Admin-Menü?</i> Im unscharfen Zustand A, Admin-PIN, Raute. Dann 1: Karte anlernen, einfach hinhalten. 2: Liste der Karten, Raute blättert, D löscht. Stern: raus. Nach 20 Sekunden ohne Eingabe schließt es von selbst. Eine falsche Admin-PIN zählt als Fehlversuch.</li>
+<li><i>Warum höchstens 8 Karten?</i> Die Liste wird beim Start in den knappen Arbeitsspeicher geladen.</li>
 </ul>
-<p>Eine falsche Admin-PIN zählt als Fehlversuch, genau wie eine falsche normale PIN. Mehr als 8 Karten gehen nicht, weil die Liste beim Start in den knappen Arbeitsspeicher geladen wird.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 22 Der Weg -->
-    <section class="slide" data-scene="way-0" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Jan" data-sec="huerden" data-min="0.8" data-title="Der Weg">
-      <div class="in col">
-        <h1>Der Weg</h1>
-        <div class="tl">
-          <div class="row step shown" data-scene="way-1"><span class="d">Sept.</span><span class="x"><b>Firmware</b>: Display leer, Neustarts</span></div>
-          <div class="row step" data-scene="way-2"><span class="d">Sept.</span><span class="x"><b>RFID</b>: Pin-Konflikt D11</span></div>
-          <div class="row step" data-scene="way-3"><span class="d">23.09.</span><span class="x"><b>Gehäuse</b>: wohin mit dem Melder?</span></div>
-          <div class="row step" data-scene="way-4"><span class="d">06.10.</span><span class="x"><b>Bugfix</b>: Alarm</span></div>
-          <div class="row step" data-scene="way-5"><span class="d">Nov.</span><span class="x"><b>Druck und Einbau</b></span></div>
-          <div class="row step" data-scene="way-6"><span class="d">17.11.</span><span class="x"><b>Tests</b> T1 bis T9 bestanden</span></div>
-        </div>
-      </div>
-      <aside class="notes">
-<p>Bevor wir auf einzelne Probleme eingehen, einmal der Weg von September bis heute. Pro Klick ein Abschnitt, rechts baut sich das Gerät in derselben Reihenfolge auf.</p>
-<ul>
-<li>September: Breadboard und erste Firmware. Das Display zeigt erst nichts, später Pixelmüll, dann startet der Arduino immer wieder neu.</li>
-<li>Dann kommt der RFID-Leser dazu. Der Bewegungsmelder hing da noch an D11, und genau den Pin braucht der Leser. Im Modell seht ihr das Kabel erst an D11.</li>
-<li>23.09.: Das Gehäuse entsteht. Die große Frage: Wohin mit dem Bewegungsmelder?</li>
-<li>06.10.: Ein Fehler im Alarm, dazu gleich mehr.</li>
-<li>28.10. bis 10.11.: Drucken und Einbauen. Ein Druck ging schief, Schraubzapfen sind abgebrochen, die Batterie passte nicht.</li>
-<li>17.11.: Alle Tests am fertigen Gerät bestanden.</li>
-</ul>
-<p>Ich erkläre jetzt Display, Speicher und den Fehler im Alarm. Danach übernimmt Hugo die Hardware und das Gehäuse.</p>
-      </aside>
-    </section>
-
-    <!-- ===================================================== 23 SH1106 -->
-    <section class="slide" data-scene="sh-0" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Jan" data-sec="huerden" data-min="0.5" data-title="Display bleibt leer">
+    <!-- ===================================================== 18 SH1106 -->
+    <section class="slide" data-scene="sh-cycle" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Jan" data-sec="huerden" data-min="0.7" data-title="Display bleibt leer">
       <div class="in col narrow">
         <h1>Display bleibt leer</h1>
         <dl class="pcs">
           <dt>Problem</dt><dd>Nichts oder Streifen</dd>
           <dt>Ursache</dt><dd>Anleitungen: SSD1306<br>Unser Display: SH1106</dd>
-          <dt class="step" data-scene="sh-1">Lösung</dt><dd class="step" data-scene="sh-1"><code>Adafruit_SH1106G</code>, <code>0x3C</code></dd>
+          <dt>Lösung</dt><dd><code>Adafruit_SH1106G</code>, <code>0x3C</code></dd>
         </dl>
       </div>
       <aside class="notes">
-<p>Das erste Problem hatten wir gleich am Anfang mit dem Display. Fast alle Anleitungen für solche 128x64-OLEDs nutzen den Controller SSD1306. Mit deren Code zeigt unser Display nichts oder nur Streifen, so wie gerade rechts im Modell.</p>
-<p>Der Grund: Unser 1,3-Zoll-Display hat einen anderen Controller, den SH1106. Von außen sehen beide gleich aus, angesteuert werden sie aber unterschiedlich.</p>
-<p>[Euer Teil: Erzählt hier kurz, wie ihr gemerkt habt, dass es ein SH1106 ist.]</p>
-<p>Klick: Die Lösung ist die Library Adafruit SH110X mit der Klasse <code>Adafruit_SH1106G</code>. Das Display hängt am I²C-Bus unter der Adresse <code>0x3C</code>. Damit kam das Herz.</p>
+<p>Jetzt zu den Problemen, die wir unterwegs hatten. Das erste kam gleich am Anfang: Das Display zeigte nichts oder nur Streifen.</p>
+<p>Fast alle Anleitungen nutzen den Controller SSD1306. Unser Display hat aber einen SH1106. Von außen sehen beide gleich aus, angesteuert werden sie unterschiedlich.</p>
+<p>[Euer Teil, ein Satz: wie ihr gemerkt habt, dass es ein SH1106 ist.]</p>
+<p>Mit der passenden Bibliothek, Adafruit SH110X, kam das Herz.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 24 SRAM -->
-    <section class="slide" data-scene="ram-0" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Jan" data-sec="huerden" data-min="0.8" data-title="Arbeitsspeicher">
+    <!-- ===================================================== 19 SRAM -->
+    <section class="slide" data-scene="ram-0" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Jan" data-sec="huerden" data-min="0.9" data-title="Arbeitsspeicher">
       <div class="in col">
         <h1>Arbeitsspeicher</h1>
         <ul class="list tight">
@@ -789,80 +632,59 @@ void updateState() {
         </ul>
       </div>
       <aside class="notes">
-<p>Das größte Problem war der Arbeitsspeicher. Erst zeigte das Display Pixelmüll statt Herz und Totenkopf, so wie rechts. Nach dem ersten Fix lief es zwar, aber nach einmal scharf und unscharf schalten war die richtige PIN plötzlich falsch. Im seriellen Monitor stand <code>free SRAM: 205</code>, und eine Ausgabe brach mitten im Wort ab, danach kam die Startmeldung. Der Arduino ist also neu gestartet.</p>
-<p>Zur Erklärung der Balken: Der Uno hat 2048 Byte Arbeitsspeicher. Allein das Display braucht 1024 davon, weil der Arduino jedes der 128 mal 64 Pixel als ein Bit im Speicher hält. Den Rest teilen sich Variablen, Libraries und der Stack. Der Stack wächst, wenn Funktionen aufgerufen werden. Wird es zu eng, schreibt er in fremde Daten. Dann gibt es Pixelmüll, Abstürze oder kaputte Variablen wie unsere PIN.</p>
-<p>Klick, was wir dagegen gemacht haben:</p>
-<ul>
-<li>Alle Texte mit <code>F()</code>. Dann bleiben sie im Flash, da ist mit 32 KB genug Platz, und werden nicht in den Arbeitsspeicher kopiert. Feste Tabellen wie die Tastenbelegung mit <code>PROGMEM</code>.</li>
-<li>Kein <code>snprintf</code> und keine Textpuffer mehr.</li>
-<li>Die Keypad-Library raus, das waren rund 120 Byte.</li>
-</ul>
-<p>Heute sind mit RFID und Admin-Menü 252 Byte frei, und alle Tests laufen stabil. Die Firmware schreibt den freien Speicher beim Start in den seriellen Monitor, so behalten wir das im Blick.</p>
+<p>Das größte Problem war der Arbeitsspeicher. Erst zeigte das Display Pixelmüll, dann startete der Arduino immer wieder neu, und die richtige PIN war plötzlich falsch.</p>
+<p>Der Uno hat nur 2048 Byte. Die Hälfte braucht allein das Display, für jedes Pixel ein Bit. Wird der Rest zu knapp, überschreibt das Programm seine eigenen Daten. Wie ein zu voller Schreibtisch, auf dem die Zettel übereinanderrutschen.</p>
+<p>Klick, was geholfen hat: Alle Texte bleiben mit <code>F()</code> im Flash statt im Arbeitsspeicher, und die Keypad-Bibliothek flog raus. Heute sind 252 Byte frei, und alles läuft stabil.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 25 Alarm-Bugfix -->
-    <section class="slide" data-scene="bug-0" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Jan" data-sec="huerden" data-min="0.5" data-title="Falsche Eingabe im Alarm">
+    <!-- ===================================================== 20 Alarm-Bugfix -->
+    <section class="slide" data-scene="bug-1" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Jan" data-sec="huerden" data-min="0.8" data-title="Falsche Eingabe im Alarm">
       <div class="in col narrow">
         <h1>Falsche PIN beendete Alarm</h1>
         <dl class="pcs">
           <dt>Problem</dt><dd>Fehlerton, danach Stille</dd>
           <dt>Ursache</dt><dd>Nur ein Ton gleichzeitig</dd>
           <dt>Lösung</dt><dd>Im Alarm kein Fehlerton</dd>
-          <dt class="step" data-scene="bug-1">Dazu</dt><dd class="step" data-scene="bug-1">Falsche Eingabe: 30 s neu</dd>
+          <dt>Dazu</dt><dd>Falsche Eingabe: 30 s neu</dd>
         </dl>
       </div>
       <aside class="notes">
-<p>Den Fehler haben wir beim Testen gefunden: Während der Sirene haben wir eine falsche PIN eingegeben. Kurz kam der Fehlerton, danach war Ruhe. Die Anlage war aber noch im Alarm.</p>
-<p>Die Ursache: Es kann immer nur ein Ton gleichzeitig laufen. Der Fehlerton hat die Sirene ersetzt, und als er vorbei war, kam nichts mehr.</p>
-<p>Die erste Lösung im Oktober: Im Alarm gibt es keinen Fehlerton mehr, die Sirene läuft einfach weiter.</p>
-<p>Klick: Beim Test am fertigen Gerät ist uns noch eine Lücke aufgefallen. Falsche Eingaben im Alarm hatten jetzt gar keine Folgen, man konnte während der Sirene in Ruhe Codes durchprobieren. Jetzt startet jede falsche Eingabe die 30 Sekunden neu. Das ist die eine Zeile <code>stateStart = millis()</code>, die wir bei <code>accessDenied()</code> gesehen haben. Im Modell seht ihr, wie die Restzeit nach der falschen Eingabe wieder auf 30 springt.</p>
+<p>Diesen Fehler haben wir beim Testen gefunden: Während der Sirene eine falsche PIN eingegeben. Kurz kam der Fehlerton, danach war Ruhe, obwohl die Anlage noch im Alarm war.</p>
+<p>Der Grund: Der Buzzer kann nur einen Ton gleichzeitig. Der Fehlerton hat die Sirene ersetzt.</p>
+<p>Jetzt gibt es im Alarm keinen Fehlerton mehr. Und jede falsche Eingabe startet die 30 Sekunden neu, das ist die Zeile, die wir bei <code>accessDenied()</code> gesehen haben. Im Modell springt die Restzeit gerade zurück auf 30.</p>
+<p>Ab hier übernimmt Hugo.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 26 Pin-Konflikt -->
+    <!-- ===================================================== 21 Pin-Konflikt -->
     <section class="slide" data-scene="pin-0" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Hugo" data-sec="huerden" data-min="0.6" data-title="Zwei Bauteile, ein Pin">
       <div class="in col narrow">
         <h1>Zwei Bauteile, ein Pin</h1>
         <dl class="pcs">
           <dt>Problem</dt><dd>Melder und RFID auf D11</dd>
           <dt class="step" data-scene="pin-1">Lösung</dt><dd class="step" data-scene="pin-1">Melder auf A2</dd>
-          <dt class="step" data-scene="pin-2">Dazu</dt><dd class="step" data-scene="pin-2"><code>SPI.begin()</code> setzt D10 auf HIGH</dd>
         </dl>
       </div>
       <aside class="notes">
-<p>Als der RFID-Leser dazukam, hatten wir einen Pin doppelt. Der Bewegungsmelder hing an D11, und der Leser braucht D11 als MOSI für SPI. Die SPI-Leitungen liegen beim Uno fest auf D11, D12 und D13, die kann man nicht verlegen. Im Modell seht ihr beide Kabel an D11.</p>
-<p>Klick: Den Bewegungsmelder haben wir auf A2 umgesteckt. Die analogen Pins kann man ganz normal als Digitalpins benutzen, A2 ist intern einfach Pin 16. Im Code steht dafür die Konstante <code>MOTION_PIN</code>.</p>
-<p>Klick: Und noch eine versteckte Falle. <code>SPI.begin()</code> schaltet D10 automatisch auf Ausgang und HIGH, weil D10 beim Uno der SS-Pin von SPI ist. Genau da hängt aber unser Buzzer. Deshalb ruft <code>setup()</code> zuerst <code>SPI.begin()</code> auf und setzt erst danach den Buzzer-Pin auf LOW. So startet der Buzzer immer still.</p>
+<p>Als der Kartenleser dazukam, war ein Pin doppelt belegt. Der Bewegungsmelder hing an D11, und genau den braucht der Leser für SPI. Diese Pins sind beim Uno fest, die kann man nicht verlegen. Im Modell seht ihr beide Kabel an D11.</p>
+<p>Klick: Wir haben den Melder auf A2 umgesteckt. Die analogen Pins funktionieren auch ganz normal als Digitalpins.</p>
+<h4>Falls jemand fragt</h4>
+<ul>
+<li><i>Gab es noch mehr Probleme mit SPI?</i> Ja. <code>SPI.begin()</code> setzt D10 automatisch auf HIGH, und da hängt der Buzzer. Deshalb setzt <code>setup()</code> den Buzzer-Pin erst danach auf LOW.</li>
+<li><i>Warum 3,3 Volt für den Leser?</i> Der RC522 ist dafür gebaut, 5 Volt zerstören ihn. Der 3,3-Volt-Pin vom Uno liefert 50 mA, der Leser braucht 13 bis 26 mA.</li>
+<li><i>Was macht Taste B?</i> Startet nur den Kartenleser neu, falls sich unser Nachbau aufhängt. Das hat unsere Lehrkraft angeregt. Der Nachbau meldet die Version <code>0xB2</code>, ein Original <code>0x91</code> oder <code>0x92</code>.</li>
+</ul>
       </aside>
     </section>
 
-    <!-- ===================================================== 27 RC522 -->
-    <section class="slide" data-scene="rc-0" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Hugo" data-sec="huerden" data-min="0.5" data-title="Der RFID-Leser">
-      <div class="in col narrow">
-        <h1>Der RFID-Leser</h1>
-        <dl class="pcs">
-          <dt>3,3 V</dt><dd>5 V zerstören den RC522</dd>
-          <dt class="step" data-scene="rc-1">Hängt</dt><dd class="step" data-scene="rc-1">Taste <kbd class="fn">B</kbd> startet ihn neu</dd>
-          <dt class="step" data-scene="rc-1">Nachbau</dt><dd class="step" data-scene="rc-1">Version <code>0xB2</code></dd>
-        </dl>
-      </div>
-      <aside class="notes">
-<p>Der RFID-Leser hatte zwei Besonderheiten.</p>
-<p>Erstens die Spannung. Alle anderen Module laufen mit 5 Volt, der RC522 ist für 3,3 Volt gebaut. 5 Volt würden ihn zerstören. Deshalb hängt er am 3,3-Volt-Pin vom Uno. Der liefert 50 mA, der Leser braucht 13 bis 26 mA, das reicht. Die Datenleitungen kommen trotzdem mit 5 Volt vom Uno. Laut Datenblatt ist das außerhalb der Spezifikation, in der Praxis läuft es.</p>
-<p>Klick: Zweitens hängen sich günstige Nachbauten manchmal auf. Dann werden keine Karten mehr gelesen. Darauf hat uns unsere Lehrkraft hingewiesen. Vorher half nur, den ganzen Arduino neu zu starten. Jetzt startet Taste B im unscharfen Zustand nur den Leser neu und prüft danach, ob er antwortet. Heller Ton heißt: wieder da, Brummen heißt: immer noch weg.</p>
-<p>Unser Leser ist so ein Nachbau. Er meldet als Version <code>0xB2</code>, ein Original meldet <code>0x91</code> oder <code>0x92</code>. Die Firmware wertet nur <code>0x00</code> und <code>0xFF</code> als Fehler, das bedeutet nämlich, dass gar keine Antwort kommt. Getestet haben wir das, indem wir den Leser kurz abgezogen und mit B wieder zurückgeholt haben.</p>
-      </aside>
-    </section>
-
-    <!-- ===================================================== 28 Keil -->
+    <!-- ===================================================== 22 Keil -->
     <section class="slide" data-scene="wedge-0" data-shade="left" data-kap="8" data-kapname="Herausforderungen" data-who="Hugo" data-sec="huerden" data-min="0.6" data-title="Wohin mit dem Bewegungsmelder">
       <div class="in col">
         <h1>Wohin mit dem Melder?</h1>
         <ul class="list tight">
           <li class="step shown" data-angle="0">Flach an der Wand: Tür nur am Rand</li>
-          <li class="step" data-scene="wedge-1" data-angle="30">30°-Keil: besser, nicht sicher</li>
-          <li class="step" data-scene="wedge-2" data-angle="60">60°-Keil: ganzer Eingang</li>
+          <li class="step" data-scene="wedge-2" data-angle="60">30° reicht nicht, 60°-Keil: ganzer Eingang</li>
         </ul>
         <svg class="plan" viewBox="0 0 820 370" data-angle="0" aria-label="Draufsicht: Bedienteil außen, Sensorteil innen auf einem Keil zur Tür gedreht, Erfassungsbereich deckt den Eingang ab">
           <defs><clipPath id="room-b"><rect x="0" y="141" width="820" height="229"/></clipPath></defs>
@@ -884,15 +706,14 @@ void updateState() {
         </svg>
       </div>
       <aside class="notes">
-<p>Wohin mit dem Bewegungsmelder? Im Bedienteil hätte er die Person gesehen, die gerade draußen die PIN eintippt. Deshalb sitzt er in einem eigenen Gehäuse innen im Raum, mit der Wand dazwischen.</p>
-<p>Flach an der Wand schaut er aber geradeaus in den Raum. Die Tür liegt dann nur am Rand des Erfassungsbereichs. Das seht ihr in der Skizze.</p>
-<p>Klick: Deshalb ein Keil, der den Sensor zur Tür dreht. Der erste hatte 30 Grad. Besser, aber noch nicht sicher.</p>
-<p>Klick: Mit 60 Grad reicht der Erfassungsbereich bis an die Wand und deckt den ganzen Eingang ab. Rechts im Modell dreht sich das Sensorteil mit.</p>
+<p>Wohin mit dem Bewegungsmelder? Im Bedienteil hätte er die Person gesehen, die draußen die PIN tippt. Deshalb sitzt er innen im Raum.</p>
+<p>Flach an der Wand sieht er die Tür aber nur am Rand, das zeigt die Skizze.</p>
+<p>Klick: Ein Keil dreht ihn zur Tür. 30 Grad haben nicht gereicht, mit 60 Grad deckt er den ganzen Eingang ab.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 29 Druck -->
-    <section class="slide" data-scene="print" data-shade="wide" data-kap="8" data-kapname="Herausforderungen" data-who="Hugo" data-sec="huerden" data-min="0.6" data-title="Druck und Einbau">
+    <!-- ===================================================== 23 Druck -->
+    <section class="slide" data-scene="print" data-shade="wide" data-kap="8" data-kapname="Herausforderungen" data-who="Hugo" data-sec="huerden" data-min="0.7" data-title="Druck und Einbau">
       <div class="in wide">
         <h1>Druck und Einbau</h1>
         <div style="display:grid;grid-template-columns:380px 380px 520px;gap:36px;align-items:start">
@@ -906,16 +727,15 @@ void updateState() {
         </div>
       </div>
       <aside class="notes">
-<p>Beim echten Bauen ist auch einiges schiefgegangen.</p>
-<p>Links ein misslungener Druck. Frontplatte und alle Teile vom Sensorteil sind im Filamentsalat geendet, warum genau, wissen wir nicht. Gedruckt haben wir auf dem Snapmaker Artisan der Schule, da funktioniert nur die rechte Düse. Also nochmal gedruckt.</p>
-<p>Am Deckel vom Sensorteil sind die Schraubzapfen für den Bewegungsmelder abgebrochen, schon bei kleinen Schrauben. Die Zapfen waren dünne Röhrchen mit nur 1,2 mm Wand, und das Loch war zu flach, die Schraube lief auf Grund und hat den Zapfen auseinandergedrückt. Jetzt ist jeder Zapfen ein 8 mm breiter Steg und das Loch 4,8 mm tief. Der neue Deckel hält, den seht ihr in der Mitte.</p>
-<p>Und die Batterie: Am Hohlstecker hätte sie außen am Gehäuse gehangen. Deshalb kommt sie innen an VIN, das hat Hugo vorhin bei der Stromversorgung gezeigt.</p>
-<p>[Euer Teil: eigene Erfahrungen beim Drucken und Einbauen.]</p>
+<p>Beim Drucken ging auch einiges schief. Links ein misslungener Druck, nur Filamentsalat. Am Drucker der Schule funktioniert nur eine Düse, also nochmal gedruckt.</p>
+<p>Am Sensordeckel sind die Schraubzapfen abgebrochen, die Wände waren zu dünn. Jetzt sind die Zapfen dicker und die Löcher tiefer, der neue Deckel in der Mitte hält.</p>
+<p>Die Batterie kommt innen an VIN, damit nichts außen am Gehäuse hängt.</p>
+<p>[Euer Teil, ein Satz: eigene Erfahrung beim Drucken.]</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 30 Fazit -->
-    <section class="slide" data-scene="final" data-shade="left" data-kap="9" data-kapname="Fazit und Ausblick" data-who="Hugo" data-sec="fazit" data-min="0.6" data-title="Fazit">
+    <!-- ===================================================== 24 Fazit -->
+    <section class="slide" data-scene="final" data-shade="left" data-kap="9" data-kapname="Fazit und Ausblick" data-who="Hugo" data-sec="fazit" data-min="0.5" data-title="Fazit">
       <div class="in col">
         <h1>Ergebnis</h1>
         <table class="t">
@@ -929,13 +749,13 @@ void updateState() {
         </table>
       </div>
       <aside class="notes">
-<p>Was am Ende steht: Alle sieben Muss- und alle sechs Kann-Anforderungen sind umgesetzt. Am 17.11. haben wir alle Tests am fertigen Gerät gemacht, T1 bis T9, alle bestanden. Das Gehäuse ist gedruckt und eingebaut.</p>
-<p>Nicht geschafft haben wir zwei Sachen. Die Montage auf einer Holzplatte, weil die Latten nicht rechtzeitig kamen. Das Gerät funktioniert aber auch lose. Und die Laufzeit mit Batterie konnten wir nicht messen, weil wir keine hatten. Die ist nur geschätzt.</p>
-<p>[Euer Teil: euer Fazit in zwei, drei Sätzen.]</p>
+<p>Am Ende sind alle sieben Muss- und alle sechs Kann-Anforderungen umgesetzt. Alle Tests am fertigen Gerät sind bestanden, das Gehäuse ist eingebaut.</p>
+<p>Nicht geschafft: die Holzplatte, die Latten kamen nicht rechtzeitig. Und die Laufzeit mit Batterie ist nur geschätzt.</p>
+<p>[Euer Teil, ein oder zwei Sätze: euer Fazit.]</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 31 Gelernt + Ausblick -->
+    <!-- ===================================================== 25 Gelernt + Ausblick -->
     <section class="slide" data-scene="outlook" data-shade="wide" data-kap="9" data-kapname="Fazit und Ausblick" data-who="Hugo" data-sec="fazit" data-min="0.7" data-title="Gelernt und Ausblick">
       <div class="in wide">
         <div class="grid2" style="width:1420px">
@@ -962,22 +782,14 @@ void updateState() {
         </div>
       </div>
       <aside class="notes">
-<p>Links, was wir gelernt haben:</p>
-<ul>
-<li>Erst ins Datenblatt schauen, dann Code schreiben. Siehe SH1106.</li>
-<li>2 KB Arbeitsspeicher sind schnell voll, jedes Byte zählt.</li>
-<li>Nie blockieren: <code>millis()</code> statt <code>delay()</code>.</li>
-<li>Feste Pins wie I²C und SPI früh einplanen, sonst muss man umstecken.</li>
-<li>Dünne Teile im 3D-Druck halten wenig aus.</li>
-</ul>
-<p>Rechts, was man noch erweitern könnte: eine Nachricht aufs Handy bei Alarm, dafür bräuchte es WLAN, zum Beispiel mit einem ESP32. Ein Protokoll, wer wann welche Karte benutzt hat. Ein Netzteil für Dauerbetrieb. Und einen Sabotagekontakt am Gehäuse.</p>
-<p>Für vieles davon ist der Uno zu klein. Es ist nur noch A3 frei und es sind 252 Byte Arbeitsspeicher übrig.</p>
-<p>[Euer Teil: was ihr persönlich mitnehmt. Die Reflexion schreibt ihr ohne KI.]</p>
+<p>Gelernt haben wir vor allem: erst ins Datenblatt schauen, dann Code schreiben, siehe Display. Jedes Byte Speicher zählt. Und nie warten, sondern auf die Uhr schauen.</p>
+<p>Erweitern könnte man eine Nachricht aufs Handy bei Alarm, ein Protokoll, wer wann reinkam, ein Netzteil für Dauerbetrieb oder einen Sabotagekontakt. Dafür bräuchte es aber einen größeren Controller, der Uno ist voll.</p>
+<p>[Euer Teil, ein Satz: was ihr persönlich mitnehmt.]</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 32 KI -->
-    <section class="slide" data-scene="ai" data-shade="left" data-kap="9" data-kapname="Fazit und Ausblick" data-who="Hugo" data-sec="fazit" data-min="0.6" data-title="KI-Einsatz">
+    <!-- ===================================================== 26 KI -->
+    <section class="slide" data-scene="ai" data-shade="left" data-kap="9" data-kapname="Fazit und Ausblick" data-who="Hugo" data-sec="fazit" data-min="0.7" data-title="KI-Einsatz">
       <div class="in col">
         <h1>KI-Einsatz</h1>
         <figure class="mascot">
@@ -991,16 +803,14 @@ void updateState() {
         </ul>
       </div>
       <aside class="notes">
-<p>Wir haben Claude Code benutzt, einen KI-Assistenten fürs Programmieren. Das ist laut Vorgabe als Hilfsmittel erlaubt.</p>
-<p>Unser Teil: die Idee und die Anforderungen, Aufbau und Verkabelung, und jede Version selbst kompiliert, hochgeladen und am Gerät getestet. Entschieden haben wir.</p>
-<p>Claude Code hat nach unseren Anforderungen die Firmware geschrieben, Fehler aus unseren Beschreibungen und Logs gesucht, das Gehäuse in OpenSCAD geplant, das 3D-Modell und die Grafiken gebaut und ein Protokoll geführt.</p>
-<p>Die KI hatte keinen Zugriff auf die Hardware und hat nie selbst getestet. Fehler wie der mit dem Fehlerton sind erst bei unseren Tests aufgefallen. Damit sie keine Pins erfindet, gibt es die Datei <code>CLAUDE.md</code>. Da stehen die am Gerät geprüften Fakten drin, zum Beispiel Pinbelegung, Display-Controller und Speicher, und die liest sie bei jedem Schritt.</p>
-<p>Die Prompts stehen nicht in der Doku. Das Protokoll liegt im Repository.</p>
+<p>Wir haben Claude Code benutzt, einen KI-Assistenten fürs Programmieren. Das ist als Hilfsmittel erlaubt.</p>
+<p>Von uns kamen Idee, Anforderungen und Aufbau. Jede Version haben wir selbst hochgeladen und am Gerät getestet. Claude Code hat nach unseren Vorgaben Firmware, Gehäuse und 3D-Modell geschrieben und Fehler aus unseren Beschreibungen gesucht.</p>
+<p>Die KI hatte keinen Zugriff auf die Hardware. Damit sie keine Pins erfindet, stehen die am Gerät geprüften Fakten in der Datei <code>CLAUDE.md</code>.</p>
       </aside>
     </section>
 
-    <!-- ===================================================== 33 Demo -->
-    <section class="slide" data-scene="demo" data-shade="left" data-kap="" data-kapname="Live-Demo" data-who="Jan und Hugo" data-sec="demo" data-min="2.5" data-title="Live-Demo">
+    <!-- ===================================================== 27 Demo -->
+    <section class="slide" data-scene="demo" data-shade="left" data-kap="" data-kapname="Live-Demo" data-who="Jan und Hugo" data-sec="demo" data-min="3.0" data-title="Live-Demo">
       <div class="in col narrow">
         <h1>Live-Demo</h1>
         <ol class="steps">
@@ -1027,7 +837,7 @@ void updateState() {
       </aside>
     </section>
 
-    <!-- ===================================================== 34 Fragen -->
+    <!-- ===================================================== 28 Fragen -->
     <section class="slide" data-scene="end" data-shade="left" data-kap="10" data-kapname="Quellen" data-who="Jan und Hugo" data-sec="demo" data-min="0.3" data-title="Fragen">
       <div class="in col">
         <h1 class="xl">Fragen?</h1>
@@ -1037,16 +847,17 @@ void updateState() {
       </div>
       <aside class="notes">
 <p>Danke fürs Zuhören. Habt ihr Fragen?</p>
-<p>Über die QR-Codes kommt ihr ins Repository mit Code, Doku und Wiki und zum 3D-Modell, das man im Browser ausprobieren kann. Die Quellen stehen in Kapitel 10 der Doku.</p>
+<p>Über die QR-Codes kommt ihr ins Repository und zum 3D-Modell im Browser.</p>
 <h4>Antworten auf typische Fragen</h4>
 <ul>
 <li><i>Warum keine Keypad-Library?</i> Kostet rund 120 Byte Arbeitsspeicher. Mit ihr waren nur 205 Byte frei, und der Arduino ist abgestürzt.</li>
 <li><i>Warum <code>millis()</code> statt <code>delay()</code>?</i> <code>delay()</code> hält alles an. Während einer Pause könnte niemand den Alarm ausschalten.</li>
+<li><i>Wie funktioniert das Admin-Menü?</i> Steht in den Notizen der Folie RFID und EEPROM.</li>
 <li><i>Warum hängt der Bewegungsmelder an A2?</i> D11 ist beim Uno fest der MOSI-Pin für SPI, den braucht der RFID-Leser.</li>
 <li><i>Warum 3,3 Volt für den Leser?</i> Der Chip ist dafür gebaut, 5 Volt zerstören ihn.</li>
 <li><i>Wo sind die Karten gespeichert?</i> Im EEPROM des Uno. Sie bleiben ohne Strom und beim Neu-Hochladen erhalten.</li>
 <li><i>Wie sicher ist das Ding?</i> Für ein Schulprojekt ok, für echt zu wenig. Es gibt keinen Sabotagekontakt, und wer das Kabel abzieht, schaltet die Anlage aus.</li>
-<li><i>Was hat die KI gemacht?</i> Siehe Folie 32: Code, Gehäuse und Grafiken mit ihr, Aufbau, Tests und Entscheidungen von uns.</li>
+<li><i>Was hat die KI gemacht?</i> Siehe Folie KI-Einsatz: Code, Gehäuse und Grafiken mit ihr, Aufbau, Tests und Entscheidungen von uns.</li>
 </ul>
       </aside>
     </section>

@@ -83,8 +83,12 @@ dann aber auch das Publikum).
 | <kbd>M</kbd> | Animationen aus, jede Folie steht sofort komplett da |
 | <kbd>H</kbd> | Hilfe |
 
-Die Töne auf den Folien 7 und 17 (OK, Fehler, Piep, Sirene) haben die
-Frequenzen aus der Firmware. Lautstärke am Notebook vorher prüfen.
+28 Folien, Zielzeit etwa 21,5 Minuten mit Demo. Die Zielzeit pro Folie ist
+aus der Länge der Notizen berechnet (120 Wörter pro Minute), Klicks gibt es
+nur noch auf 5 Folien: Zustände (ein Klick pro Zustand), Pin-Zuordnung
+(Schaltplan), Arbeitsspeicher, Pin-Konflikt und Keil. In den Notizen wird
+nur bis „Zum Nachschlagen“ oder „Falls jemand fragt“ gesprochen, der Rest ist
+für Rückfragen.
 
 ## Ändern
 
