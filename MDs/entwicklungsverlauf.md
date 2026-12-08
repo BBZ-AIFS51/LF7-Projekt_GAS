@@ -1874,6 +1874,52 @@ keine eigenen neuen Commits.
 
 ---
 
+## 41. Prompt — Code-Folien einfacher erklärt, mit Vergleichen (08.12.2026)
+
+> So, guten Morgen, Claude. Pass doch mal bitte unsere Präsentation an. Und zwar die Code-Folien in der Präsentation. Die sind ein bisschen zu tiefgründig. Das erklärt das Ganze mal so ein bisschen simpler, einfacher. Stell Vergleiche auf, irgendwie sowas, damit das einfach verständlich ist für einen Zuschauer, der sich mit dem Code vielleicht nicht so auskennt, was der Code da an den Stellen macht. Denk an die Sprechernotizen und die beiden Versionen von der Präsentation, also die normale und unsere Vortragsversion.
+
+### Antwort
+
+- **Folien 13 bis 21** (Sourcecode bis Admin-Menü): Jede Folie hat jetzt
+  einen schwarzen Kasten „Vergleich“ mit einem Bild aus dem Alltag. Die
+  Code-Auszüge bleiben (die Lehrkraft prüft, ob wir den Code erklären
+  können), die Stichpunkte darunter sind ohne Fachbegriffe formuliert.
+
+  | Folie | Vergleich |
+  |---|---|
+  | 13 Sourcecode | Bibliotheken sind Fertigteile |
+  | 14 `loop()` | Wachmann auf Rundgang: überall kurz nachsehen, nirgends stehen bleiben |
+  | 15 Zustandsautomat | Ampel: immer genau ein Zustand, beim Umschalten läuft eine Stoppuhr |
+  | 16 Zugriff | Geldautomat: dreimal falsch, dann ist Schluss |
+  | 17 Töne | Martinshorn: hoch, runter, zweimal pro Sekunde |
+  | 18 Tastenfeld | Schiffe versenken: Spalte 2, Reihe 2 ist die 5 |
+  | 19 Bewegung | Glocke an der Ladentür: bimmelt einmal beim Reinkommen |
+  | 20 RFID/EEPROM | EEPROM als Notizbuch, das ohne Strom nichts vergisst |
+  | 21 Admin-Menü | Hotelrezeption: Karten anlernen und löschen |
+
+- Folie 17: Stichpunkt zum Fehlerton durch den Vergleich ersetzt (die
+  Frequenzen stehen weiter in den Notizen). Folie 20: EEPROM-Tabelle durch
+  den Vergleich ersetzt, der Aufbau des EEPROM steht in den Notizen. Einige
+  Code-Blöcke etwas kleiner gesetzt, damit der Kasten Platz hat.
+- **Sprechernotizen** neu gegliedert: zuerst „Vergleich“, dann „So erklärt
+  ihr es“ in einfacher Sprache mit weiteren Bildern (Nudelnkochen statt
+  `delay()`, Uhrzeiger für Modulo, Gitarrensaite für den Buzzer, springender
+  Ball fürs Entprellen, Whiteboard und Notizbuch für Arbeitsspeicher und
+  EEPROM). „Zeile für Zeile“ heißt jetzt „Zum Nachschlagen“, ist einfacher
+  formuliert und mit „Nicht vorlesen“ markiert. „Falls jemand fragt“ bleibt.
+- Neue CSS-Klasse `.vgl` in `deck.css` (Storm: Matte Black mit orangem
+  Rand, Orange nur auf Schwarz).
+- Beide Dateien neu gebaut. Die Abgabe-Version hat die Kästen, aber keine
+  Notizen; die Vortragsversion hat beides. Alle neun Folien in 1920 × 1080
+  geprüft (Admin-Menü auch mit allen Klicks), nichts überlappt.
+
+**Offene Punkte:**
+
+- Einmal laut durchsprechen: Die Notizen sind einfacher, aber die Zeiten pro
+  Folie (`data-min`) sind unverändert.
+
+---
+
 ## Anhang — Stand der Dateien
 
 | Datei | Zweck |

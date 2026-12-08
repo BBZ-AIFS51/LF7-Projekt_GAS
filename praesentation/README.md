@@ -50,8 +50,10 @@ Die Referentenansicht zeigt:
 - links groß die aktuelle Folie mit dem 3D-Modell, darunter den nächsten
   Klick oder die nächste Folie (gelb: „Klick 2 von 5“ heißt, auf dieser Folie
   kommen noch Punkte)
-- rechts die Sprechernotizen. Bei den Code-Folien steht zuerst, wie ihr es
-  erklärt, dann jede Zeile einzeln und am Ende Antworten auf mögliche Fragen
+- rechts die Sprechernotizen. Bei den Code-Folien steht zuerst ein Vergleich
+  aus dem Alltag, dann wie ihr es in einfachen Worten erklärt, dann jede Zeile
+  einzeln (nur zum Nachschlagen, nicht vorlesen) und am Ende Antworten auf
+  mögliche Fragen
 - oben Stoppuhr, Zielzeit bis zum Ende der Folie (wird orange, wenn ihr mehr
   als 30 Sekunden drüber seid), Uhrzeit, Liste zum Springen bei Fragen,
   „Bild schwarz“ und Schriftgröße der Notizen

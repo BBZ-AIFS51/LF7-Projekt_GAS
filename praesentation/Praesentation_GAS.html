@@ -290,6 +290,12 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
 .qr b { display: block; font-size: 42px; }
 .qr span { font-size: 32px; color: var(--ink-2); }
 
+/* "Vergleich" box on the code slides: one everyday comparison per slide */
+.vgl { margin: 0 0 24px; padding: 16px 26px 20px; background: var(--box); border-left: 6px solid var(--accent); border-radius: 10px; }
+.vgl b { display: block; margin-bottom: 4px; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.vgl span { display: block; font-size: 32px; line-height: 1.3; color: var(--box-ink); }
+.vgl.sm span { font-size: 27px; }
+
 /* ---------- notes, overview, help ---------- */
 #notes { position: absolute; left: 0; right: 0; bottom: 0; height: 360px; padding: 28px 120px 30px; background: var(--bg); border-top: 1px solid var(--edge); display: none; grid-template-columns: 1fr 360px; gap: 50px; }
 #notes.on { display: grid; }
@@ -652,9 +658,9 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
           <tr><td><code>display_test</code></td><td>nur OLED</td></tr>
           <tr><td><code>rfid_test</code></td><td>nur RC522</td></tr>
         </table>
+        <div class="vgl"><b>Vergleich</b><span>Bibliotheken sind Fertigteile: Display und Kartenleser mussten wir nicht von Grund auf ansteuern.</span></div>
         <ul class="list tight">
           <li>Komplett im Repository, Ordner <code>Code/</code></li>
-          <li>SH110X, GFX, MFRC522, EEPROM</li>
         </ul>
       </div>
     </section>
@@ -663,7 +669,7 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
     <section class="slide" data-scene="loop" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.6" data-title="Programmablauf">
       <div class="in col">
         <h1>Nichts darf blockieren</h1>
-<pre class="code" style="font-size:25px">void loop() {
+<pre class="code" style="font-size:22px">void loop() {
   if (state == STATE_ADMIN) {
     handleAdminKeypad();
     handleAdminRfid();
@@ -676,9 +682,9 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
   updateSound();
   updateDisplay();
 }</pre>
+        <div class="vgl"><b>Vergleich</b><span>Ein Wachmann auf Rundgang: überall kurz nachsehen, nirgends stehen bleiben.</span></div>
         <ul class="list tight">
-          <li>Kein <code>delay()</code>, Zeiten mit <code>millis()</code></li>
-          <li>Jede Funktion kehrt sofort zurück</li>
+          <li>Auf die Uhr schauen statt warten</li>
         </ul>
       </div>
     </section>
@@ -687,7 +693,7 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
     <section class="slide" data-scene="fsm" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.7" data-title="Zustandsautomat">
       <div class="in col">
         <h1>Zustandsautomat</h1>
-<pre class="code" style="font-size:24px" data-hl="3,10,12">void setState(SystemState next) {
+<pre class="code" style="font-size:21px" data-hl="3,10,12">void setState(SystemState next) {
   state = next;
   stateStart = millis();     // when this state began
 }
@@ -702,7 +708,7 @@ void updateState() {
     }
   }
 }</pre>
-        <ul class="list tight"><li>Nach dem Alarm: wieder scharf</li></ul>
+        <div class="vgl"><b>Vergleich</b><span>Wie eine Ampel: immer genau ein Zustand. Beim Umschalten läuft eine Stoppuhr los.</span></div>
       </div>
     </section>
 
@@ -710,7 +716,7 @@ void updateState() {
     <section class="slide" data-scene="access" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.7" data-title="Zugriff">
       <div class="in col">
         <h1 class="sm">Zugriff erlaubt oder verweigert</h1>
-<pre class="code" style="font-size:24px" data-hl="2,3">void accessDenied(const __FlashStringHelper *reason) {
+<pre class="code" style="font-size:21px" data-hl="2,3">void accessDenied(const __FlashStringHelper *reason) {
   if (state == STATE_ALARM) {
     stateStart = millis();    // restart the 30 s
     return;                   // no error tone
@@ -723,9 +729,9 @@ void updateState() {
     startSound(SOUND_ERROR);
   }
 }</pre>
+        <div class="vgl"><b>Vergleich</b><span>Wie am Geldautomaten: dreimal falsch, dann ist Schluss. Bei uns geht dann die Sirene an.</span></div>
         <ul class="list tight">
-          <li>Gegenstück: <code>accessGranted()</code></li>
-          <li>PIN und Karte: dieselben Funktionen</li>
+          <li>Im Alarm: Raten verlängert nur die Sirene</li>
         </ul>
       </div>
     </section>
@@ -734,7 +740,7 @@ void updateState() {
     <section class="slide" data-scene="sound" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.6" data-title="Töne ohne Warten">
       <div class="in col">
         <h1>Töne ohne Warten</h1>
-<pre class="code">case SOUND_ALARM: {
+<pre class="code" style="font-size:21px">case SOUND_ALARM: {
   unsigned long phase = t % 500UL;              // 500 ms
   unsigned long step  = (phase % 250UL) / 10UL; // 0..24
   int freq = (phase &lt; 250UL) ? (2500 + (int)step * 50)
@@ -742,15 +748,13 @@ void updateState() {
   setFreq(freq);
   break;
 }</pre>
-        <svg class="chart" viewBox="0 0 820 170">
+        <svg class="chart" viewBox="0 0 820 170" style="height:140px">
           <line class="ax" x1="90" y1="150" x2="810" y2="150"/>
           <line class="ax" x1="90" y1="10" x2="90" y2="150"/>
           <text x="0" y="26">3700 Hz</text><text x="0" y="148">2500 Hz</text>
           <path class="ln" d="M90 140 L 172 20 L 254 140 L 336 20 L 418 140 L 500 20 L 582 140 L 664 20 L 746 140"/>
         </svg>
-        <ul class="list tight">
-          <li>Fehlerton: 95 und 135 Hz, 2 s</li>
-        </ul>
+        <div class="vgl"><b>Vergleich</b><span>Wie ein Martinshorn: hoch, runter, hoch, runter. Zweimal pro Sekunde.</span></div>
         <div class="sounds">
           <button class="snd" data-sound="siren"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Sirene</button>
           <button class="snd" data-sound="error"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Fehlerton</button>
@@ -778,11 +782,14 @@ void updateState() {
   }
   return found;
 }</pre>
-          <div class="matrix" id="matrix"></div>
+          <div>
+            <div class="matrix" id="matrix"></div>
+            <div class="vgl sm" style="width:348px"><b>Vergleich</b><span>Wie Schiffe versenken: Spalte 2, Reihe 2 ist ein Treffer. Das ist die 5.</span></div>
+          </div>
         </div>
         <ul class="list tight">
-          <li>Spalte auf LOW, Reihen lesen</li>
-          <li>Keypad-Library hätte 120 Byte gekostet</li>
+          <li>16 Tasten, aber nur 8 Leitungen</li>
+          <li>Selbst geschrieben, spart 120 Byte Speicher</li>
         </ul>
       </div>
     </section>
@@ -800,8 +807,9 @@ void updateState() {
   }
   lastMotion = motion;
 }</pre>
+        <div class="vgl"><b>Vergleich</b><span>Wie die Glocke an der Ladentür: Sie bimmelt einmal beim Reinkommen, nicht die ganze Zeit im Laden.</span></div>
         <ul class="list tight">
-          <li>Nur Wechsel LOW auf HIGH</li>
+          <li>Nur der Moment, in dem Bewegung anfängt</li>
           <li>Nur im Zustand scharf</li>
         </ul>
       </div>
@@ -823,12 +831,10 @@ void updateState() {
   mfrc522.PICC_HaltA();            // send the card to sleep
   return true;
 }</pre>
-        <table class="t compact">
-          <tr><th>EEPROM</th><th>Inhalt</th></tr>
-          <tr><td>0</td><td>Kennbyte <code>0xA5</code></td></tr>
-          <tr><td>1</td><td>Anzahl, max. 8</td></tr>
-          <tr><td>ab 2</td><td>4 Byte pro Karte</td></tr>
-        </table>
+        <ul class="list tight">
+          <li>Nur alle 200 ms nachfragen</li>
+        </ul>
+        <div class="vgl"><b>Vergleich</b><span>Der EEPROM ist ein Notizbuch: Die Karten bleiben gespeichert, auch ohne Strom.</span></div>
       </div>
     </section>
 
@@ -842,8 +848,8 @@ void updateState() {
           <li class="step" data-scene="admin-list"><kbd>2</kbd> Liste, <kbd class="fn">D</kbd> löscht</li>
           <li class="step" data-scene="admin"><kbd class="fn">*</kbd> zurück</li>
         </ol>
+        <div class="vgl"><b>Vergleich</b><span>Wie an der Hotelrezeption: neue Karte anlernen, verlorene Karte löschen. Direkt am Gerät, ohne PC.</span></div>
         <ul class="list tight">
-          <li>Ohne PC, direkt am Gerät</li>
           <li>Höchstens 8 Karten</li>
         </ul>
       </div>

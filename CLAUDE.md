@@ -73,6 +73,8 @@ Bewegungssensor erkennt Anwesenheit.
   Folien, ohne Notizen) und `Praesentation_GAS_Vortrag.html` (zum Vortragen:
   Sprechernotizen, Taste P öffnet die Referentenansicht im zweiten Fenster mit
   aktueller und nächster Folie, Notizen, Stoppuhr). Folien nur mit Stichpunkten,
+  Code-Folien zusätzlich mit einem Kasten „Vergleich“ (Alltagsbild für
+  Zuschauer ohne Programmierkenntnisse, Klasse `.vgl`),
   ausführliche Erklärungen (Code Zeile für Zeile, für das Team, das den
   Arduino-Code nicht selbst geschrieben hat) in den Notizen. Quelle in
   `praesentation/src/`: `index.html` (Folien, Sprechernotizen in

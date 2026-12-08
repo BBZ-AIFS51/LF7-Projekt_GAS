@@ -12,7 +12,7 @@ dabei herauskam.
 > [MDs/entwicklungsverlauf.md](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md).
 > Unter jeder Karte führt ein Link direkt zum passenden Eintrag.
 
-| **40** | **12** | **5** | **2** |
+| **41** | **13** | **5** | **2** |
 |:---:|:---:|:---:|:---:|
 | Arbeitsschritte | Sitzungen | Fehler gefunden und behoben | Anregungen der Lehrkraft umgesetzt |
 
@@ -68,6 +68,7 @@ timeline
                : S38 Druckstruktur im 3D-Modell
                : S39 Varianten Storm und Glacier
                : S40 Storm gewählt, Feinschliff
+        08.12. : S41 Code-Folien mit Vergleichen
 ```
 
 ### Wie die Schritte aufeinander aufbauen
@@ -118,6 +119,7 @@ flowchart LR
     P38["🎨 S38<br/>Druckstruktur"]
     P39["🎨 S39<br/>60/30/10"]
     P40["🎨 S40<br/>Storm"]
+    P41["🎨 S41<br/>Vergleiche"]
 
     P1 -- "Test am Gerät" --> P2 -- "zu wenig SRAM" --> P4
     P1 -. "Lehrkraft" .-> P5 --> P6
@@ -141,6 +143,7 @@ flowchart LR
     P34 -- "Test am Notebook" --> P35
     P34 --> P36 -- "wirkte generisch" --> P37 --> P38
     P37 --> P39 --> P40
+    P33 -- "zu tiefgründig" --> P41
     P13 --> P32
 
     classDef fw fill:#d0e7ff,stroke:#0969da,color:#0a3069
@@ -152,7 +155,7 @@ flowchart LR
     class P1,P6,P7,P28 fw
     class P2,P4,P16,P21,P35 bug
     class P5 info
-    class P8,P9,P13,P14,P15,P32,P33,P34,P36,P37,P38,P39,P40 vis
+    class P8,P9,P13,P14,P15,P32,P33,P34,P36,P37,P38,P39,P40,P41 vis
     class P10,P11,P12,P20 box
     class P3,P17,P18,P19,P22,P23,P24,P25,P26,P27,P29,P30,P31 doc
 ```
@@ -170,7 +173,7 @@ flowchart LR
 | 💻 | Firmware-Funktionen | 1, 6, 7, 28 |
 | 🐞 | Fehlerbehebung | 2, 4, 16, 21, 35 |
 | 💡 | Erklärung / Wissen | 5 |
-| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36, 37, 38, 39, 40 |
+| 🎨 | Darstellung (README, 3D-Modell, Grafiken, Präsentation) | 8, 9, 13, 14, 15, 32, 33, 34, 36, 37, 38, 39, 40, 41 |
 | 📦 | Gehäuse | 10, 11, 12, 20 |
 | 📝 | Dokumentation | 3, 17, 18, 19, 22, 23, 24, 25, 26, 27, 29, 30, 31 |
 
@@ -182,7 +185,7 @@ pie
     "Firmware" : 4
     "Fehlerbehebung" : 5
     "Erklärung" : 1
-    "Darstellung" : 13
+    "Darstellung" : 14
     "Gehäuse" : 4
     "Dokumentation" : 13
 ```
@@ -787,6 +790,23 @@ Bewusst nur erklärt, nicht umgesetzt. Die Umsetzung folgte in Schritt 6.
 > **Offen:** am Beamer prüfen und einmal komplett mit Referentenansicht proben.
 
 <sub>📁 [`praesentation/`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/tree/main/praesentation) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#40-prompt--storm-als-farbschema-feinschliff-maskottchen-auf-der-ki-folie-01122026)</sub>
+
+## 📆 08.12.2026 · Code einfacher erklärt
+
+### 🎨 Schritt 41 — Code-Folien mit Vergleichen aus dem Alltag
+
+**Anlass:** Die Code-Folien der Präsentation waren für Zuschauer ohne Programmierkenntnisse zu tiefgründig. Sie sollten einfacher werden, mit Vergleichen, in beiden Versionen und in den Sprechernotizen.
+
+**Ergebnis**
+- Jede Code-Folie hat einen Kasten „Vergleich“: Wachmann auf Rundgang (`loop()`), Ampel mit Stoppuhr (Zustände), Geldautomat (drei Fehlversuche), Martinshorn (Sirene), Schiffe versenken (Tastenfeld), Ladenglocke (Bewegung), Notizbuch (EEPROM), Hotelrezeption (Admin-Menü)
+- Code-Auszüge bleiben, Stichpunkte ohne Fachbegriffe
+- Sprechernotizen: zuerst der Vergleich, dann die Erklärung in einfacher Sprache, die Erklärung Zeile für Zeile nur noch zum Nachschlagen
+- Abgabe- und Vortragsversion neu gebaut
+
+> [!WARNING]
+> **Offen:** einmal laut durchsprechen und die Zeiten pro Folie prüfen.
+
+<sub>📄 [`index.html`](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/praesentation/src/index.html) · 🔗 [Vollständiger Eintrag](https://github.com/BBZ-AIFS51/LF7-Projekt_GAS/blob/main/MDs/entwicklungsverlauf.md#41-prompt--code-folien-einfacher-erklärt-mit-vergleichen-08122026)</sub>
 
 ---
 

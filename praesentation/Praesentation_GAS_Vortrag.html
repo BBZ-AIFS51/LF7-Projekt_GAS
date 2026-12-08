@@ -290,6 +290,12 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
 .qr b { display: block; font-size: 42px; }
 .qr span { font-size: 32px; color: var(--ink-2); }
 
+/* "Vergleich" box on the code slides: one everyday comparison per slide */
+.vgl { margin: 0 0 24px; padding: 16px 26px 20px; background: var(--box); border-left: 6px solid var(--accent); border-radius: 10px; }
+.vgl b { display: block; margin-bottom: 4px; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.vgl span { display: block; font-size: 32px; line-height: 1.3; color: var(--box-ink); }
+.vgl.sm span { font-size: 27px; }
+
 /* ---------- notes, overview, help ---------- */
 #notes { position: absolute; left: 0; right: 0; bottom: 0; height: 360px; padding: 28px 120px 30px; background: var(--bg); border-top: 1px solid var(--edge); display: none; grid-template-columns: 1fr 360px; gap: 50px; }
 #notes.on { display: grid; }
@@ -739,15 +745,15 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
           <tr><td><code>display_test</code></td><td>nur OLED</td></tr>
           <tr><td><code>rfid_test</code></td><td>nur RC522</td></tr>
         </table>
+        <div class="vgl"><b>Vergleich</b><span>Bibliotheken sind Fertigteile: Display und Kartenleser mussten wir nicht von Grund auf ansteuern.</span></div>
         <ul class="list tight">
           <li>Komplett im Repository, Ordner <code>Code/</code></li>
-          <li>SH110X, GFX, MFRC522, EEPROM</li>
         </ul>
       </div>
       <aside class="notes">
 <p>Jetzt zum Code. Wir haben vier Sketches. Ein Sketch ist bei Arduino einfach ein Programm.</p>
-<p>Die eigentliche Firmware ist <code>alarm_system</code>, gut 1000 Zeilen. Die drei anderen sind Tests: <code>hardware_test</code> prüft jedes Bauteil einzeln, <code>display_test</code> nur das Display und <code>rfid_test</code> nur den Kartenleser. Die haben uns geholfen, Fehler einzugrenzen.</p>
-<p>Dazu kommen Bibliotheken, also fertiger Code von anderen: Adafruit SH110X und GFX fürs Display, MFRC522 für den Kartenleser. Wire, SPI und EEPROM sind bei der Arduino IDE schon dabei.</p>
+<p>Die eigentliche Firmware ist <code>alarm_system</code>, gut 1000 Zeilen. Die drei anderen sind Tests: <code>hardware_test</code> prüft jedes Bauteil einzeln, <code>display_test</code> nur das Display und <code>rfid_test</code> nur den Kartenleser. Wie beim Auto in der Werkstatt: Erst jedes Teil einzeln prüfen, dann alles zusammen. So haben wir Fehler schneller gefunden.</p>
+<p>Dazu kommen Bibliotheken, also fertiger Code von anderen. Das ist wie beim Hausbau mit Fertigteilen: Wir sagen dem Display nur „zeichne ein Herz“ und müssen nicht wissen, wie jedes einzelne Pixel übertragen wird. Adafruit SH110X und GFX sind fürs Display, MFRC522 für den Kartenleser. Wire, SPI und EEPROM sind bei der Arduino IDE schon dabei.</p>
 <p>Der komplette Code liegt in unserem Repository. Dort stehen nur Beispiel-PINs, 1234 und 0000. Die echten tragen wir nur lokal ein, bevor wir hochladen.</p>
       </aside>
     </section>
@@ -756,7 +762,7 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
     <section class="slide" data-scene="loop" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.6" data-title="Programmablauf">
       <div class="in col">
         <h1>Nichts darf blockieren</h1>
-<pre class="code" style="font-size:25px">void loop() {
+<pre class="code" style="font-size:22px">void loop() {
   if (state == STATE_ADMIN) {
     handleAdminKeypad();
     handleAdminRfid();
@@ -769,31 +775,35 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
   updateSound();
   updateDisplay();
 }</pre>
+        <div class="vgl"><b>Vergleich</b><span>Ein Wachmann auf Rundgang: überall kurz nachsehen, nirgends stehen bleiben.</span></div>
         <ul class="list tight">
-          <li>Kein <code>delay()</code>, Zeiten mit <code>millis()</code></li>
-          <li>Jede Funktion kehrt sofort zurück</li>
+          <li>Auf die Uhr schauen statt warten</li>
         </ul>
       </div>
       <aside class="notes">
+<h4>Vergleich</h4>
+<p>Der Arduino arbeitet wie ein Wachmann auf Rundgang. Er geht immer dieselbe Runde ab: Tastenfeld, Kartenleser, Bewegungsmelder, Uhr, Lautsprecher, Display. An jeder Station schaut er nur kurz, ob etwas los ist, und geht weiter. Diese Runde schafft er tausende Male pro Sekunde.</p>
 <h4>So erklärt ihr es</h4>
-<p>Jedes Arduino-Programm hat zwei Funktionen. <code>setup()</code> läuft einmal beim Start. <code>loop()</code> läuft danach immer wieder, endlos, tausende Male pro Sekunde.</p>
-<p>Unsere <code>loop()</code> macht nichts anderes, als der Reihe nach kurze Funktionen aufzurufen. Jede schaut nach, ob es für sie gerade etwas zu tun gibt, und ist sofort wieder fertig.</p>
-<p>Die wichtigste Regel: kein <code>delay()</code>. <code>delay()</code> hält das komplette Programm an. Würden wir für die Sirene <code>delay(30000)</code> schreiben, wäre der Arduino 30 Sekunden lang taub. Keine Taste, keine Karte, man könnte den Alarm nicht ausschalten.</p>
-<p>Stattdessen nehmen wir <code>millis()</code>. Das sind die Millisekunden seit dem Start. Wir merken uns, wann etwas angefangen hat, und schauen bei jedem Durchlauf, ob die Zeit schon um ist. Wie wenn man auf die Uhr schaut, statt 30 Sekunden vor dem Ofen zu stehen.</p>
-<h4>Zeile für Zeile</h4>
+<p>Das ist das Herz des Programms, die Funktion <code>loop()</code>. Sie läuft endlos, immer wieder von oben nach unten. Jede Zeile ist eine Station auf dem Rundgang.</p>
+<p>Die wichtigste Regel: Der Wachmann darf nirgends stehen bleiben. Würde er 30 Sekunden neben der Sirene warten, bis sie fertig ist, würde er in der Zeit niemanden bemerken, der die PIN eintippt. Man könnte den Alarm nicht ausschalten.</p>
+<p>Deshalb warten wir nie, sondern schauen auf die Uhr. Wie beim Nudelnkochen: Man stellt sich nicht zehn Minuten vor den Topf, sondern schaut zwischendurch auf die Uhr und macht nebenbei etwas anderes.</p>
+<p>Oben gibt es eine Abzweigung: Im Admin-Menü bedeuten Tasten und Karten etwas anderes, deshalb gehen sie dort an eigene Funktionen.</p>
+<p>Rechts im Modell: Gehäuse durchsichtig, alle Signale laufen gleichzeitig. Genau das schafft der Arduino, weil er nirgends wartet.</p>
+<h4>Zum Nachschlagen: Zeile für Zeile</h4>
+<p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
-<li><code>if (state == STATE_ADMIN)</code>: Sind wir im Admin-Menü? Dann gelten Tasten und Karten fürs Menü (<code>handleAdminKeypad</code>, <code>handleAdminRfid</code>).</li>
+<li><code>if (state == STATE_ADMIN)</code>: Sind wir im Admin-Menü? Dann gehen Tasten und Karten ans Menü (<code>handleAdminKeypad</code>, <code>handleAdminRfid</code>).</li>
 <li><code>else</code>: Sonst ganz normal. <code>handleKeypad()</code> liest das Tastenfeld, <code>handleRfid()</code> fragt den Kartenleser.</li>
 <li><code>handleMotion()</code>: Schaut auf den Bewegungsmelder.</li>
-<li><code>updateState()</code>: Prüft Zeiten, zum Beispiel ob die 30 Sekunden Alarm um sind.</li>
-<li><code>updateSound()</code>: Stellt die Tonhöhe des Buzzers ein, zum Beispiel für die Sirene.</li>
+<li><code>updateState()</code>: Schaut auf die Uhr, zum Beispiel ob die 30 Sekunden Alarm um sind.</li>
+<li><code>updateSound()</code>: Stellt die Tonhöhe des Buzzers nach.</li>
 <li><code>updateDisplay()</code>: Zeichnet das Display neu, wenn sich etwas geändert hat.</li>
+<li>Das Warten heißt in Arduino <code>delay()</code> und hält das ganze Programm an. Die Uhr heißt <code>millis()</code>: Millisekunden seit dem Einschalten.</li>
 </ul>
-<p>Rechts im Modell: Gehäuse durchsichtig, alle Signale laufen gleichzeitig. Genau das schafft der Arduino, weil nichts blockiert.</p>
 <h4>Falls jemand fragt</h4>
 <ul>
-<li><i>Warum keine Interrupts?</i> Brauchen wir nicht. <code>loop()</code> ist so schnell, dass jede Eingabe sofort bemerkt wird.</li>
-<li><i>Was passiert, wenn <code>millis()</code> überläuft?</i> Das passiert nach etwa 49 Tagen. Unsere Zeitrechnung kommt damit klar, das steht auf der nächsten Folie.</li>
+<li><i>Warum keine Interrupts?</i> Brauchen wir nicht. Der Rundgang ist so schnell, dass jede Eingabe sofort bemerkt wird.</li>
+<li><i>Was passiert, wenn <code>millis()</code> überläuft?</i> Nach etwa 49 Tagen fängt die Uhr wieder bei 0 an. Unsere Zeitrechnung kommt damit klar, das steht auf der nächsten Folie.</li>
 </ul>
       </aside>
     </section>
@@ -802,7 +812,7 @@ svg.plan { display: block; width: 820px; height: 370px; margin-top: 10px; overfl
     <section class="slide" data-scene="fsm" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.7" data-title="Zustandsautomat">
       <div class="in col">
         <h1>Zustandsautomat</h1>
-<pre class="code" style="font-size:24px" data-hl="3,10,12">void setState(SystemState next) {
+<pre class="code" style="font-size:21px" data-hl="3,10,12">void setState(SystemState next) {
   state = next;
   stateStart = millis();     // when this state began
 }
@@ -817,27 +827,30 @@ void updateState() {
     }
   }
 }</pre>
-        <ul class="list tight"><li>Nach dem Alarm: wieder scharf</li></ul>
+        <div class="vgl"><b>Vergleich</b><span>Wie eine Ampel: immer genau ein Zustand. Beim Umschalten läuft eine Stoppuhr los.</span></div>
       </div>
       <aside class="notes">
+<h4>Vergleich</h4>
+<p>Eine Ampel ist immer genau rot, gelb oder grün, nie zwei Farben gleichzeitig. Und sie weiß, wann sie umschalten muss. Unsere Anlage funktioniert genauso, nur mit fünf Zuständen: unscharf, Ausgangsverzögerung, scharf, Alarm und Admin-Menü.</p>
 <h4>So erklärt ihr es</h4>
-<p>Der Zustandsautomat entscheidet, was die Anlage tut. Eine Variable <code>state</code> merkt sich, in welchem der fünf Zustände wir sind. Je nach Zustand reagiert die Anlage anders auf Tasten, Karten und Bewegung.</p>
-<p>Jeder Wechsel läuft über <code>setState()</code>. Dort merken wir uns auch, wann der neue Zustand angefangen hat. In <code>updateState()</code> rechnen wir dann: jetzt minus Startzeit. Das ist, wie lange der Zustand schon läuft. Sind es beim Alarm 30 Sekunden oder mehr, ist der Alarm vorbei.</p>
-<p>Und dann geht die Anlage auf scharf, nicht auf unscharf. Sonst könnte ein Einbrecher einfach 30 Sekunden warten und wäre danach drin.</p>
-<h4>Zeile für Zeile</h4>
+<p>Eine Variable namens <code>state</code> merkt sich, in welchem Zustand wir gerade sind. Je nach Zustand reagiert die Anlage anders: Bewegung im Zustand unscharf ist egal, im Zustand scharf löst sie Alarm aus.</p>
+<p>Umgeschaltet wird immer über <code>setState()</code>. Dabei drücken wir sozusagen eine Stoppuhr und merken uns die Startzeit. Bei jedem Rundgang schaut <code>updateState()</code> auf diese Stoppuhr: Läuft der Alarm schon 30 Sekunden? Dann ist er vorbei.</p>
+<p>Und dann geht die Anlage wieder auf scharf, nicht auf unscharf. Wie ein Rauchmelder, der nach dem Piepen weiter aufpasst. Sonst müsste ein Einbrecher nur 30 Sekunden warten und wäre danach drin.</p>
+<h4>Zum Nachschlagen: Zeile für Zeile</h4>
+<p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
-<li><code>void setState(SystemState next)</code>: Funktion, die den nächsten Zustand bekommt. <code>void</code> heißt, sie gibt nichts zurück. <code>SystemState</code> ist ein <code>enum</code>, also eine Liste mit Namen: <code>STATE_DISARMED</code>, <code>STATE_EXIT_DELAY</code>, <code>STATE_ARMED</code>, <code>STATE_ALARM</code>, <code>STATE_ADMIN</code>. Lesbarer als Zahlen.</li>
-<li><code>state = next;</code> Neuer Zustand gilt ab jetzt.</li>
-<li><code>stateStart = millis();</code> Startzeit merken.</li>
-<li><code>unsigned long now = millis();</code> Aktuelle Zeit holen. <code>unsigned long</code> ist eine Ganzzahl mit 32 Bit ohne Vorzeichen, da passen knapp 50 Tage in Millisekunden rein.</li>
-<li>Der Kommentar mit <code>...</code> steht für die Ausgangsverzögerung. Die funktioniert genauso, nur mit 10 Sekunden, und danach geht es auf scharf.</li>
+<li><code>void setState(SystemState next)</code>: Bekommt den nächsten Zustand. <code>SystemState</code> ist eine Liste mit Namen für die fünf Zustände, lesbarer als Zahlen.</li>
+<li><code>state = next;</code> Der neue Zustand gilt ab jetzt.</li>
+<li><code>stateStart = millis();</code> Stoppuhr starten, also die Startzeit merken.</li>
+<li><code>unsigned long now = millis();</code> Aktuelle Zeit holen. <code>unsigned long</code> ist eine große Ganzzahl ohne Minus, da passen knapp 50 Tage in Millisekunden hinein.</li>
+<li>Die Zeile mit <code>...</code> steht für die Ausgangsverzögerung. Die funktioniert genauso, nur mit 10 Sekunden.</li>
 <li><code>if (state == STATE_ALARM)</code>: Nur wenn gerade Alarm ist.</li>
-<li><code>if (now - stateStart &gt;= ALARM_MS)</code>: Läuft der Alarm schon 30 000 ms oder länger? <code>ALARM_MS</code> ist eine Konstante oben im Sketch.</li>
+<li><code>if (now - stateStart &gt;= ALARM_MS)</code>: Jetzt minus Startzeit ergibt, wie lange der Alarm schon läuft. Sind das 30 000 ms oder mehr?</li>
 <li><code>stopSound();</code> Sirene aus. <code>setState(STATE_ARMED);</code> zurück auf scharf.</li>
 </ul>
 <h4>Falls jemand fragt</h4>
 <ul>
-<li><i>Warum <code>now - stateStart &gt;= ALARM_MS</code> und nicht <code>now &gt;= stateStart + ALARM_MS</code>?</i> Nach etwa 49 Tagen springt <code>millis()</code> wieder auf 0. Die Subtraktion rechnet dann trotzdem richtig, die Addition nicht.</li>
+<li><i>Warum <code>now - stateStart &gt;= ALARM_MS</code> und nicht <code>now &gt;= stateStart + ALARM_MS</code>?</i> Nach etwa 49 Tagen springt <code>millis()</code> wieder auf 0, wie ein Kilometerzähler, der überläuft. Die Subtraktion rechnet dann trotzdem richtig, die Addition nicht.</li>
 <li><i>Wo werden die anderen Zustände behandelt?</i> In den Funktionen für Tasten, Karten und Bewegung. Die fragen jeweils <code>state</code> ab.</li>
 </ul>
       </aside>
@@ -847,7 +860,7 @@ void updateState() {
     <section class="slide" data-scene="access" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.7" data-title="Zugriff">
       <div class="in col">
         <h1 class="sm">Zugriff erlaubt oder verweigert</h1>
-<pre class="code" style="font-size:24px" data-hl="2,3">void accessDenied(const __FlashStringHelper *reason) {
+<pre class="code" style="font-size:21px" data-hl="2,3">void accessDenied(const __FlashStringHelper *reason) {
   if (state == STATE_ALARM) {
     stateStart = millis();    // restart the 30 s
     return;                   // no error tone
@@ -860,31 +873,34 @@ void updateState() {
     startSound(SOUND_ERROR);
   }
 }</pre>
+        <div class="vgl"><b>Vergleich</b><span>Wie am Geldautomaten: dreimal falsch, dann ist Schluss. Bei uns geht dann die Sirene an.</span></div>
         <ul class="list tight">
-          <li>Gegenstück: <code>accessGranted()</code></li>
-          <li>PIN und Karte: dieselben Funktionen</li>
+          <li>Im Alarm: Raten verlängert nur die Sirene</li>
         </ul>
       </div>
       <aside class="notes">
+<h4>Vergleich</h4>
+<p>Das kennt jeder vom Geldautomaten: Dreimal die falsche PIN, dann ist Schluss. Bei uns ist es genauso, nur dass dann die Sirene losgeht.</p>
 <h4>So erklärt ihr es</h4>
-<p>Egal ob jemand eine PIN tippt oder eine Karte hinhält: Am Ende landet alles in zwei Funktionen. <code>accessGranted()</code> für richtig, <code>accessDenied()</code> für falsch. Dadurch verhalten sich PIN und Karte garantiert gleich.</p>
-<p>Auf der Folie steht <code>accessDenied()</code>, die ist spannender. Wenn gerade Alarm ist, passiert bei einer falschen Eingabe nur eins: Die 30 Sekunden fangen von vorne an. Kein Fehlerton, die Sirene läuft weiter. Wer im Alarm Codes durchprobiert, macht ihn also nur länger.</p>
-<p>Außerhalb des Alarms zählen wir die Fehlversuche. Beim dritten gibt es Alarm, vorher nur den Fehlerton.</p>
-<h4>Zeile für Zeile</h4>
+<p>Egal ob jemand eine PIN tippt oder eine Karte hinhält: Am Ende landet alles bei denselben zwei Funktionen, wie beim selben Türsteher. <code>accessGranted()</code> heißt „darf rein“, <code>accessDenied()</code> heißt „abgelehnt“. Dadurch gelten für PIN und Karte garantiert dieselben Regeln.</p>
+<p>Auf der Folie steht <code>accessDenied()</code>. Außerhalb des Alarms zählt sie die Fehlversuche mit, wie eine Strichliste. Beim ersten und zweiten gibt es nur den Fehlerton, beim dritten den Alarm.</p>
+<p>Läuft der Alarm schon, passiert bei einer falschen Eingabe nur eins: Die Stoppuhr springt zurück auf volle 30 Sekunden. Kein Fehlerton, die Sirene läuft weiter. Wer im Alarm wild Codes ausprobiert, macht ihn also nur länger.</p>
+<h4>Zum Nachschlagen: Zeile für Zeile</h4>
+<p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
-<li><code>accessDenied(const __FlashStringHelper *reason)</code>: <code>reason</code> ist ein Text, warum abgelehnt wurde, zum Beispiel "wrong PIN". Der landet im seriellen Monitor. Der komische Typ heißt nur, dass der Text im Flash liegt und nicht im knappen Arbeitsspeicher.</li>
+<li><code>accessDenied(const __FlashStringHelper *reason)</code>: <code>reason</code> ist ein kurzer Text, warum abgelehnt wurde, zum Beispiel "wrong PIN". Der landet im seriellen Monitor. Der lange Typname heißt nur, dass der Text im Flash liegt und nicht im knappen Arbeitsspeicher.</li>
 <li><code>if (state == STATE_ALARM)</code>: Läuft gerade der Alarm?</li>
-<li><code>stateStart = millis();</code> Startzeit des Alarms auf jetzt setzen. Damit sind es wieder volle 30 Sekunden, siehe letzte Folie.</li>
+<li><code>stateStart = millis();</code> Stoppuhr des Alarms neu starten, also wieder volle 30 Sekunden.</li>
 <li><code>return;</code> Funktion sofort verlassen. Alles darunter wird übersprungen, also auch der Fehlerton.</li>
-<li><code>wrongTries++;</code> Fehlversuche plus eins.</li>
-<li><code>if (wrongTries &gt;= MAX_WRONG_TRIES)</code>: Sind es drei oder mehr? Dann Zähler auf 0 und <code>triggerAlarm(reason)</code>, also Zustand Alarm und Sirene an.</li>
+<li><code>wrongTries++;</code> Ein Strich mehr auf der Strichliste.</li>
+<li><code>if (wrongTries &gt;= MAX_WRONG_TRIES)</code>: Drei oder mehr Striche? Dann Liste auf 0 und <code>triggerAlarm(reason)</code>: Zustand Alarm, Sirene an.</li>
 <li><code>else startSound(SOUND_ERROR);</code> Sonst nur der Fehlerton.</li>
 </ul>
-<p>Das Gegenstück <code>accessGranted()</code> setzt den Zähler auf 0, schaltet um (aktiv wird unscharf, unscharf startet die Ausgangsverzögerung) und spielt den OK-Ton.</p>
+<p>Das Gegenstück <code>accessGranted()</code> setzt die Strichliste auf 0, schaltet um (aktiv wird unscharf, unscharf startet die Ausgangsverzögerung) und spielt den OK-Ton.</p>
 <h4>Falls jemand fragt</h4>
 <ul>
 <li><i>Wie wird die PIN geprüft?</i> Mit <code>strcmp()</code>. Das vergleicht die getippte Eingabe Zeichen für Zeichen mit der gespeicherten PIN.</li>
-<li><i>Und die Karte?</i> Die UID der Karte wird Byte für Byte mit der Liste der erlaubten Karten verglichen.</li>
+<li><i>Und die Karte?</i> Jede Karte hat eine feste Nummer, die UID. Die wird Byte für Byte mit der Liste der erlaubten Karten verglichen.</li>
 </ul>
       </aside>
     </section>
@@ -893,7 +909,7 @@ void updateState() {
     <section class="slide" data-scene="sound" data-shade="left" data-kap="7" data-kapname="Wichtige Codeabschnitte" data-who="Jan" data-sec="code" data-min="0.6" data-title="Töne ohne Warten">
       <div class="in col">
         <h1>Töne ohne Warten</h1>
-<pre class="code">case SOUND_ALARM: {
+<pre class="code" style="font-size:21px">case SOUND_ALARM: {
   unsigned long phase = t % 500UL;              // 500 ms
   unsigned long step  = (phase % 250UL) / 10UL; // 0..24
   int freq = (phase &lt; 250UL) ? (2500 + (int)step * 50)
@@ -901,36 +917,37 @@ void updateState() {
   setFreq(freq);
   break;
 }</pre>
-        <svg class="chart" viewBox="0 0 820 170">
+        <svg class="chart" viewBox="0 0 820 170" style="height:140px">
           <line class="ax" x1="90" y1="150" x2="810" y2="150"/>
           <line class="ax" x1="90" y1="10" x2="90" y2="150"/>
           <text x="0" y="26">3700 Hz</text><text x="0" y="148">2500 Hz</text>
           <path class="ln" d="M90 140 L 172 20 L 254 140 L 336 20 L 418 140 L 500 20 L 582 140 L 664 20 L 746 140"/>
         </svg>
-        <ul class="list tight">
-          <li>Fehlerton: 95 und 135 Hz, 2 s</li>
-        </ul>
+        <div class="vgl"><b>Vergleich</b><span>Wie ein Martinshorn: hoch, runter, hoch, runter. Zweimal pro Sekunde.</span></div>
         <div class="sounds">
           <button class="snd" data-sound="siren"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Sirene</button>
           <button class="snd" data-sound="error"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>Fehlerton</button>
         </div>
       </div>
       <aside class="notes">
+<h4>Vergleich</h4>
+<p>Die Sirene klingt wie ein Martinshorn: Der Ton geht hoch und wieder runter, zweimal pro Sekunde. Das ist die Zickzack-Kurve auf der Folie. Am besten einmal auf „Sirene“ klicken.</p>
 <h4>So erklärt ihr es</h4>
-<p>Töne laufen nach demselben Prinzip wie die Zustände: Bei jedem Durchlauf rechnet die Firmware aus, welcher Ton gerade dran ist. Pausen gibt es keine.</p>
-<p>Unser Buzzer ist passiv. Mit <code>tone()</code> legt der Arduino ein Rechtecksignal auf D10, und der Buzzer schwingt genau mit dieser Frequenz. Für die Sirene ändern wir die Frequenz ständig: in einer Viertelsekunde von 2500 auf 3700 Hz hoch, in der nächsten wieder runter. Das ist die Zickzack-Kurve. In dem Bereich ist der Buzzer am lautesten.</p>
-<h4>Zeile für Zeile</h4>
+<p>Unser Buzzer funktioniert wie eine Gitarrensaite: Je schneller er schwingt, desto höher der Ton. Der Arduino gibt ihm den Takt vor, bei der Sirene zwischen 2500 und 3700 Schwingungen pro Sekunde. In diesem Bereich ist der Buzzer am lautesten.</p>
+<p>Wichtig ist wieder: Wir spielen die Sirene nicht am Stück ab und warten, bis sie fertig ist. Bei jedem Rundgang schaut die Firmware auf die Uhr und rechnet aus, wo auf der Zickzack-Kurve wir gerade sind. Daraus ergibt sich die Tonhöhe für diesen Moment. Dazwischen bleibt Zeit für Tastenfeld und Kartenleser.</p>
+<p>Der Fehlerton dagegen ist absichtlich tief und rau: 2 Sekunden lang, schnell wechselnd zwischen 95 und 135 Hz. Der OK-Ton ist zwei helle Töne nacheinander, 1568 und 2093 Hz.</p>
+<h4>Zum Nachschlagen: Zeile für Zeile</h4>
+<p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
 <li><code>t</code> ist die Zeit in Millisekunden, seit der Ton angefangen hat.</li>
-<li><code>phase = t % 500UL</code>: <code>%</code> ist Modulo, also der Rest beim Teilen. Dadurch zählt <code>phase</code> immer wieder von 0 bis 499 hoch, ein Durchgang dauert eine halbe Sekunde. <code>UL</code> heißt nur, dass die Zahl als <code>unsigned long</code> gerechnet wird.</li>
-<li><code>step = (phase % 250UL) / 10UL</code>: Innerhalb jeder Viertelsekunde eine Stufe von 0 bis 24, alle 10 ms eine Stufe weiter.</li>
-<li><code>(phase &lt; 250UL) ? ... : ...</code>: Kurzform für if/else. Erste Hälfte: <code>2500 + step * 50</code>, die Frequenz steigt. Zweite Hälfte: <code>3700 - step * 50</code>, sie fällt.</li>
-<li><code>setFreq(freq)</code>: Ruft <code>tone()</code> nur auf, wenn sich die Frequenz wirklich geändert hat. Sonst würde der Ton bei jedem Durchlauf neu starten und knacken.</li>
+<li><code>phase = t % 500UL</code>: <code>%</code> ist der Rest beim Teilen. Das wirkt wie ein Uhrzeiger: Er zählt von 0 bis 499 und fängt dann wieder bei 0 an, so wie der Minutenzeiger nach 60 Minuten. Ein Durchgang dauert eine halbe Sekunde. <code>UL</code> heißt nur, dass mit großen Ganzzahlen gerechnet wird.</li>
+<li><code>step = (phase % 250UL) / 10UL</code>: Innerhalb jeder Viertelsekunde eine Stufe von 0 bis 24, alle 10 ms eine Stufe weiter. Wie Treppenstufen.</li>
+<li><code>(phase &lt; 250UL) ? ... : ...</code>: Kurzform für wenn/sonst. Erste Viertelsekunde: <code>2500 + step * 50</code>, der Ton steigt. Zweite: <code>3700 - step * 50</code>, er fällt.</li>
+<li><code>setFreq(freq)</code>: Gibt die neue Tonhöhe nur weiter, wenn sie sich wirklich geändert hat. Sonst würde der Ton bei jedem Rundgang neu starten und knacken.</li>
 </ul>
-<p>Der Fehlerton wechselt alle 35 ms zwischen 95 und 135 Hz, 2 Sekunden lang. Deshalb klingt er so rau. Der OK-Ton ist 1568 Hz und danach 2093 Hz.</p>
 <h4>Falls jemand fragt</h4>
 <ul>
-<li><i>Warum kann nur ein Ton gleichzeitig laufen?</i> Ein Buzzer, ein Pin, eine Frequenz. Das war auch die Ursache für den Fehler, den ich gleich bei den Herausforderungen zeige.</li>
+<li><i>Warum kann nur ein Ton gleichzeitig laufen?</i> Ein Buzzer, ein Pin, eine Tonhöhe. Wie eine Flöte: Die spielt auch nur einen Ton auf einmal. Das war auch die Ursache für den Fehler, den ich gleich bei den Herausforderungen zeige.</li>
 </ul>
       </aside>
     </section>
@@ -955,35 +972,41 @@ void updateState() {
   }
   return found;
 }</pre>
-          <div class="matrix" id="matrix"></div>
+          <div>
+            <div class="matrix" id="matrix"></div>
+            <div class="vgl sm" style="width:348px"><b>Vergleich</b><span>Wie Schiffe versenken: Spalte 2, Reihe 2 ist ein Treffer. Das ist die 5.</span></div>
+          </div>
         </div>
         <ul class="list tight">
-          <li>Spalte auf LOW, Reihen lesen</li>
-          <li>Keypad-Library hätte 120 Byte gekostet</li>
+          <li>16 Tasten, aber nur 8 Leitungen</li>
+          <li>Selbst geschrieben, spart 120 Byte Speicher</li>
         </ul>
       </div>
       <aside class="notes">
+<h4>Vergleich</h4>
+<p>Das Tastenfeld funktioniert wie Schiffe versenken. Die 16 Tasten liegen in einem Gitter aus 4 Reihen und 4 Spalten. Wir rufen Spalte für Spalte auf und schauen, in welcher Reihe es einen Treffer gibt. Spalte 2, Reihe 2: Treffer, das ist die 5.</p>
 <h4>So erklärt ihr es</h4>
-<p>Das Tastenfeld hat 16 Tasten, aber nur 8 Leitungen. Die Tasten sitzen wie in einem Gitter auf 4 Reihen und 4 Spalten. Drückt man eine Taste, verbindet sie ihre Reihe mit ihrer Spalte.</p>
-<p>Zum Abfragen machen wir Folgendes: Die Reihen haben einen eingebauten Pull-up-Widerstand und stehen deshalb normal auf HIGH. Jetzt ziehen wir eine Spalte nach der anderen auf LOW und lesen dabei alle Reihen. Liest eine Reihe plötzlich LOW, ist die Taste an genau dieser Kreuzung gedrückt. Rechts im Modell und in der Tabelle seht ihr, wie die Spalten durchlaufen, gedrückt ist gerade die 5.</p>
-<p>Für sowas gibt es eine fertige Keypad-Library. Die hätte uns aber rund 120 Byte Arbeitsspeicher gekostet, und davon hatten wir zu wenig. Deshalb haben wir das selbst geschrieben.</p>
-<h4>Zeile für Zeile</h4>
+<p>16 Tasten, aber nur 8 Leitungen: 4 für die Reihen, 4 für die Spalten. Drückt man eine Taste, verbindet sie ihre Reihe mit ihrer Spalte, wie eine kleine Brücke.</p>
+<p>Die Reihen stehen normal auf HIGH, also „an“. Jetzt ziehen wir eine Spalte nach der anderen auf LOW, also „aus“, und lesen dabei alle Reihen. Ist irgendwo eine Taste gedrückt, zieht die Brücke ihre Reihe mit auf LOW. Daran erkennen wir die Kreuzung. Rechts in der Tabelle und im Modell seht ihr, wie die Spalten durchlaufen, gedrückt ist gerade die 5.</p>
+<p>Für sowas gibt es eine fertige Keypad-Bibliothek. Die wäre aber wie ein ganzer Werkzeugkoffer, von dem wir nur einen Schraubenzieher brauchen, und der Koffer hätte rund 120 Byte von unserem knappen Arbeitsspeicher belegt. Deshalb haben wir die paar Zeilen selbst geschrieben.</p>
+<h4>Zum Nachschlagen: Zeile für Zeile</h4>
+<p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
 <li><code>char scanKeypad()</code>: Gibt die gedrückte Taste als Zeichen zurück, zum Beispiel '5'. <code>found = 0</code> heißt: noch nichts gefunden.</li>
 <li><code>for (byte c = 0; c &lt; 4 &amp;&amp; found == 0; c++)</code>: Schleife über die 4 Spalten. Hört auf, sobald eine Taste gefunden wurde.</li>
-<li><code>pinMode(COL_PINS[c], OUTPUT)</code>: Die Spalte wird zum Ausgang. Ihr Pegel ist vorher auf LOW gestellt, also liegt die Spalte jetzt auf LOW.</li>
-<li><code>delayMicroseconds(5)</code>: 5 Mikrosekunden warten, bis die Leitung stabil ist. Das ist so kurz, dass es nichts blockiert.</li>
+<li><code>pinMode(COL_PINS[c], OUTPUT)</code>: Diese Spalte wird aktiv und liegt jetzt auf LOW.</li>
+<li><code>delayMicroseconds(5)</code>: 5 Millionstel Sekunden warten, bis die Leitung ruhig ist. So kurz, dass es nichts aufhält.</li>
 <li><code>for (byte r = 0; r &lt; 4; r++)</code>: Alle 4 Reihen durchgehen.</li>
-<li><code>if (digitalRead(ROW_PINS[r]) == LOW)</code>: Ist diese Reihe LOW? Dann ist die Taste an Reihe r und Spalte c gedrückt.</li>
-<li><code>found = pgm_read_byte(&amp;KEYS[r][c])</code>: Das Zeichen aus der Tastentabelle holen. Die Tabelle liegt im Flash (PROGMEM), deshalb braucht man <code>pgm_read_byte</code> zum Lesen.</li>
+<li><code>if (digitalRead(ROW_PINS[r]) == LOW)</code>: Ist diese Reihe auf LOW? Dann ist die Taste an Reihe r und Spalte c gedrückt: Treffer.</li>
+<li><code>found = pgm_read_byte(&amp;KEYS[r][c])</code>: In der Tastentabelle nachschauen, welches Zeichen an dieser Kreuzung steht. Die Tabelle liegt im Flash (PROGMEM), deshalb braucht man <code>pgm_read_byte</code> zum Lesen.</li>
 <li><code>break</code>: Raus aus der Reihen-Schleife.</li>
-<li><code>pinMode(COL_PINS[c], INPUT)</code>: Spalte wieder freigeben, damit sie die nächste Messung nicht stört.</li>
+<li><code>pinMode(COL_PINS[c], INPUT)</code>: Spalte wieder abschalten, damit sie die nächste nicht stört.</li>
 <li><code>return found</code>: Taste zurückgeben, oder 0, wenn keine gedrückt war.</li>
 </ul>
-<p>Dazu kommt Entprellen: Ein Kontakt flattert beim Drücken ein paar Millisekunden. Eine Taste zählt deshalb erst, wenn sie 20 ms stabil gedrückt ist, und nur einmal pro Druck. Das macht die Funktion <code>getKeyPress()</code>.</p>
+<p>Dazu kommt Entprellen: Ein Tastenkontakt flattert beim Drücken ein paar Millisekunden, wie ein Ball, der ein paarmal aufspringt, bevor er liegen bleibt. Eine Taste zählt deshalb erst, wenn sie 20 ms ruhig gedrückt ist, und nur einmal pro Druck. Das macht die Funktion <code>getKeyPress()</code>.</p>
 <h4>Falls jemand fragt</h4>
 <ul>
-<li><i>Warum heißt LOW gedrückt?</i> Wegen des Pull-ups steht die Reihe sonst auf HIGH. Die gedrückte Taste verbindet sie mit der Spalte, und die liegt auf LOW.</li>
+<li><i>Warum heißt LOW gedrückt?</i> Die Reihen hängen über einen eingebauten Pull-up-Widerstand an HIGH, wie an einer Feder. Erst die gedrückte Taste verbindet sie mit der Spalte, und die liegt auf LOW.</li>
 <li><i>Welche Pins?</i> Reihen D9 bis D6, Spalten D5 bis D2.</li>
 </ul>
       </aside>
@@ -1002,23 +1025,27 @@ void updateState() {
   }
   lastMotion = motion;
 }</pre>
+        <div class="vgl"><b>Vergleich</b><span>Wie die Glocke an der Ladentür: Sie bimmelt einmal beim Reinkommen, nicht die ganze Zeit im Laden.</span></div>
         <ul class="list tight">
-          <li>Nur Wechsel LOW auf HIGH</li>
+          <li>Nur der Moment, in dem Bewegung anfängt</li>
           <li>Nur im Zustand scharf</li>
         </ul>
       </div>
       <aside class="notes">
+<h4>Vergleich</h4>
+<p>Denkt an die Glocke an einer Ladentür. Sie bimmelt einmal, wenn jemand reinkommt. Sie bimmelt nicht die ganze Zeit, solange der Kunde im Laden steht. Genau so reagiert unsere Anlage auf den Bewegungsmelder.</p>
 <h4>So erklärt ihr es</h4>
-<p>Der Bewegungsmelder gibt HIGH aus, solange er Bewegung sieht. Das kann ein paar Sekunden dauern. Würden wir einfach bei HIGH Alarm auslösen, würde der Alarm in jedem Durchlauf von <code>loop()</code> neu starten.</p>
-<p>Deshalb reagieren wir nur auf den Moment, in dem das Signal von LOW auf HIGH springt. Das nennt man steigende Flanke. Eine lange Bewegung löst so genau einmal aus. Und das Ganze nur im Zustand scharf.</p>
-<h4>Zeile für Zeile</h4>
+<p>Der Bewegungsmelder meldet „Bewegung“, solange er etwas sieht. Das kann ein paar Sekunden dauern. Würden wir bei jedem Rundgang Alarm auslösen, solange er Bewegung meldet, würde der Alarm tausendmal pro Sekunde neu starten.</p>
+<p>Deshalb merken wir uns, was der Sensor beim letzten Rundgang gemeldet hat. Nur wenn es vorher ruhig war und jetzt Bewegung ist, also genau im Moment, in dem die Tür aufgeht, gibt es Alarm. Fachlich heißt das steigende Flanke. Und das Ganze nur im Zustand scharf.</p>
+<h4>Zum Nachschlagen: Zeile für Zeile</h4>
+<p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
 <li><code>bool motion = (digitalRead(MOTION_PIN) == HIGH)</code>: Sensor lesen. <code>motion</code> ist wahr, wenn er gerade Bewegung sieht. <code>MOTION_PIN</code> ist A2.</li>
 <li><code>if (motion &amp;&amp; !lastMotion &amp;&amp; state == STATE_ARMED)</code>: <code>&amp;&amp;</code> heißt UND, <code>!</code> heißt NICHT. Also: jetzt Bewegung, beim letzten Mal keine, und die Anlage ist scharf.</li>
 <li><code>triggerAlarm(F("motion detected"))</code>: Alarm auslösen. Der Text ist für den seriellen Monitor, <code>F()</code> lässt ihn im Flash.</li>
-<li><code>lastMotion = motion</code>: Den Wert für den nächsten Durchlauf merken.</li>
+<li><code>lastMotion = motion</code>: Für den nächsten Rundgang merken, was der Sensor gerade gemeldet hat.</li>
 </ul>
-<p>Noch ein Detail: Beim Scharfschalten wird <code>lastMotion</code> auf den aktuellen Wert gesetzt. Sieht der Sensor in dem Moment noch die Person, die gerade rausgegangen ist, zählt das nicht als neue Bewegung.</p>
+<p>Noch ein Detail: Beim Scharfschalten merken wir uns den aktuellen Wert des Sensors. Sieht er in dem Moment noch die Person, die gerade rausgegangen ist, zählt das nicht als neues Reinkommen.</p>
       </aside>
     </section>
 
@@ -1038,27 +1065,29 @@ void updateState() {
   mfrc522.PICC_HaltA();            // send the card to sleep
   return true;
 }</pre>
-        <table class="t compact">
-          <tr><th>EEPROM</th><th>Inhalt</th></tr>
-          <tr><td>0</td><td>Kennbyte <code>0xA5</code></td></tr>
-          <tr><td>1</td><td>Anzahl, max. 8</td></tr>
-          <tr><td>ab 2</td><td>4 Byte pro Karte</td></tr>
-        </table>
+        <ul class="list tight">
+          <li>Nur alle 200 ms nachfragen</li>
+        </ul>
+        <div class="vgl"><b>Vergleich</b><span>Der EEPROM ist ein Notizbuch: Die Karten bleiben gespeichert, auch ohne Strom.</span></div>
       </div>
       <aside class="notes">
+<h4>Vergleich</h4>
+<p>Der Arduino hat zwei Arten Speicher. Der Arbeitsspeicher ist wie ein Whiteboard: schnell beschrieben, aber beim Ausschalten weggewischt. Der EEPROM ist wie ein Notizbuch: Was drinsteht, bleibt, auch ohne Strom und auch, wenn wir das Programm neu hochladen. Dort stehen die erlaubten Karten.</p>
 <h4>So erklärt ihr es</h4>
-<p>Der Kartenleser hat einen Haken: Fragt man ihn, ob eine Karte da ist, und es ist keine da, wartet er etwa 25 ms auf eine Antwort. Würden wir ihn in jedem Durchlauf fragen, wäre das Tastenfeld träge und die Sirene würde stocken. Deshalb fragen wir nur alle 200 ms. Eine Karte wird trotzdem praktisch sofort erkannt, nach höchstens 200 ms.</p>
-<p>Die erlaubten Karten stehen im EEPROM. Das ist ein kleiner Speicher im Uno, 1 KB, der seinen Inhalt ohne Strom behält und auch beim Neu-Hochladen des Programms. Wer seine Karte einmal angelernt hat, bleibt drin.</p>
-<h4>Zeile für Zeile</h4>
+<p>Der Kartenleser ist ein langsamer Gesprächspartner. Fragt man ihn „Ist eine Karte da?“ und es ist keine da, wartet er etwa 25 ms auf eine Antwort. Würden wir ihn bei jedem Rundgang fragen, stünde unser Wachmann ständig herum: Das Tastenfeld wäre träge und die Sirene würde stocken.</p>
+<p>Deshalb fragen wir nur alle 200 ms, also fünfmal pro Sekunde. Das merkt niemand, eine Karte wird trotzdem praktisch sofort erkannt.</p>
+<p>Nach dem Lesen schicken wir die Karte schlafen. Bleibt sie auf dem Leser liegen, schaltet sie die Anlage nicht ständig hin und her. Wie ein Stempel: Einmal abgestempelt, zählt die Karte erst wieder, wenn man sie wegnimmt und neu hinhält.</p>
+<h4>Zum Nachschlagen: Zeile für Zeile</h4>
+<p><i>Nicht vorlesen, nur falls jemand nach einer bestimmten Zeile fragt.</i></p>
 <ul>
-<li><code>if (!rfidOk || millis() - lastRfidPoll &lt; RFID_POLL_MS)</code>: <code>||</code> heißt ODER. Antwortet der Leser nicht (<code>rfidOk</code> ist falsch) oder sind seit der letzten Abfrage noch keine 200 ms vergangen? Dann sofort <code>return false</code>, also keine Karte.</li>
-<li><code>lastRfidPoll = millis()</code>: Uhrzeit dieser Abfrage merken.</li>
-<li><code>PICC_IsNewCardPresent()</code>: Ist eine neue Karte im Feld? <code>PICC_ReadCardSerial()</code>: Ihre UID auslesen. Klappt eins davon nicht, gibt es <code>false</code>.</li>
-<li><code>PICC_HaltA()</code>: Schickt die Karte schlafen. Bleibt sie liegen, schaltet sie die Anlage nicht ständig hin und her. Erst wenn man sie wegnimmt und wieder hinhält, zählt sie neu.</li>
-<li><code>return true</code>: Karte gelesen. Danach wird die UID mit der Liste verglichen.</li>
+<li><code>if (!rfidOk || millis() - lastRfidPoll &lt; RFID_POLL_MS)</code>: <code>||</code> heißt ODER. Antwortet der Leser nicht, oder sind seit der letzten Frage noch keine 200 ms vergangen? Dann sofort <code>return false</code>, also keine Karte.</li>
+<li><code>lastRfidPoll = millis()</code>: Uhrzeit dieser Frage merken.</li>
+<li><code>PICC_IsNewCardPresent()</code>: Ist eine neue Karte da? <code>PICC_ReadCardSerial()</code>: Ihre Nummer (UID) auslesen. Klappt eins davon nicht, gibt es <code>false</code>.</li>
+<li><code>PICC_HaltA()</code>: Karte schlafen schicken.</li>
+<li><code>return true</code>: Karte gelesen. Danach wird ihre Nummer mit der Liste im EEPROM verglichen.</li>
 </ul>
-<p>PICC ist in der Library die Karte, PCD der Leser. UID ist die feste Kennung der Karte, bei uns 4 Byte.</p>
-<p>Aufbau im EEPROM: An Adresse 0 steht ein Kennbyte <code>0xA5</code>. Fehlt es, ist der Chip neu, und die Firmware schreibt eine Startliste hinein. An Adresse 1 steht die Anzahl der Karten, ab Adresse 2 je 4 Byte pro Karte. Geschrieben wird mit <code>EEPROM.update()</code>, das schreibt nur, wenn sich der Wert wirklich ändert. Jede Zelle hält nämlich nur etwa 100 000 Schreibvorgänge aus.</p>
+<p>PICC ist in der Bibliothek die Karte, PCD der Leser. Die UID ist die feste Nummer der Karte, bei uns 4 Byte.</p>
+<p>Aufbau im EEPROM (1 KB groß): An Adresse 0 steht ein Kennbyte <code>0xA5</code>. Fehlt es, ist der Chip neu, und die Firmware schreibt eine Startliste hinein. An Adresse 1 steht die Anzahl der Karten, höchstens 8, ab Adresse 2 je 4 Byte pro Karte. Geschrieben wird mit <code>EEPROM.update()</code>, das schreibt nur, wenn sich der Wert wirklich ändert. Jede Zelle hält nämlich nur etwa 100 000 Schreibvorgänge aus, wie ein Radiergummi, der irgendwann aufgebraucht ist.</p>
       </aside>
     </section>
 
@@ -1072,20 +1101,20 @@ void updateState() {
           <li class="step" data-scene="admin-list"><kbd>2</kbd> Liste, <kbd class="fn">D</kbd> löscht</li>
           <li class="step" data-scene="admin"><kbd class="fn">*</kbd> zurück</li>
         </ol>
+        <div class="vgl"><b>Vergleich</b><span>Wie an der Hotelrezeption: neue Karte anlernen, verlorene Karte löschen. Direkt am Gerät, ohne PC.</span></div>
         <ul class="list tight">
-          <li>Ohne PC, direkt am Gerät</li>
           <li>Höchstens 8 Karten</li>
         </ul>
       </div>
       <aside class="notes">
-<p>Welche Karten die Anlage schalten dürfen, legen wir direkt am Gerät fest, ohne PC. Das war eine Anregung unserer Lehrkraft.</p>
+<p>Welche Karten die Anlage schalten dürfen, legen wir direkt am Gerät fest, ohne PC. Das funktioniert wie an einer Hotelrezeption: Neue Gäste bekommen eine Karte angelernt, eine verlorene Karte wird gelöscht und öffnet danach nichts mehr. Das war eine Anregung unserer Lehrkraft.</p>
 <ul>
 <li>Im unscharfen Zustand A drücken, Admin-PIN eintippen, mit Raute bestätigen. Das Display zeigt das Menü.</li>
 <li>1: Karte anlernen. Einfach an den Leser halten. Das Display meldet Saved, Known, wenn sie schon drin ist, oder Full.</li>
 <li>2: Liste der Karten. Mit Raute blättern, mit D die angezeigte Karte löschen.</li>
-<li>Stern: zurück oder raus. Nach 20 Sekunden ohne Eingabe schließt das Menü von selbst.</li>
+<li>Stern: zurück oder raus. Nach 20 Sekunden ohne Eingabe schließt das Menü von selbst, wie eine Bildschirmsperre.</li>
 </ul>
-<p>Eine falsche Admin-PIN zählt als Fehlversuch, genau wie eine falsche normale PIN. Mehr als 8 Karten gehen nicht, weil die Liste im knappen Arbeitsspeicher liegt.</p>
+<p>Eine falsche Admin-PIN zählt als Fehlversuch, genau wie eine falsche normale PIN. Mehr als 8 Karten gehen nicht, weil die Liste beim Start in den knappen Arbeitsspeicher geladen wird.</p>
       </aside>
     </section>
 
